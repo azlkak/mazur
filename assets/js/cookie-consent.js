@@ -10,6 +10,15 @@
     });
     if(granted)window.gtag('event','page_view');
   };
+  // GA4 contact events. Marked as key events in GA4 (Admin > Events). Consent
+  // Mode decides what is stored, so these run whatever the visitor chose.
+  document.addEventListener('click',event=>{
+    if(typeof window.gtag!=='function')return;
+    const link=event.target.closest?.('a[href]');if(!link)return;
+    const href=link.getAttribute('href')||'';
+    const name=/^tel:/i.test(href)?'phone_click':/(?:wa\.me|whatsapp)/i.test(href)?'whatsapp_click':/^mailto:/i.test(href)?'email_click':'';
+    if(name)window.gtag('event',name,{link_url:href,page_language:window.MAZUR_LANG||document.documentElement.lang||'pl'});
+  },true);
   const storedChoice=localStorage.getItem(key);
   if(storedChoice)return;
   const lang=(window.MAZUR_LANG || new URLSearchParams(location.search).get('lang'))||document.documentElement.lang||'pl';
