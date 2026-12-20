@@ -32,6 +32,7 @@ SERVER_FILES = {
     "public/api/offer-source.php": "api/offer-source.php",
     "public/api/portal-visibility.php": "api/portal-visibility.php",
     "public/api/description-formatter.php": "api/description-formatter.php",
+    "public/api/offer-translation-read.php": "api/offer-translation-read.php",
 }
 
 

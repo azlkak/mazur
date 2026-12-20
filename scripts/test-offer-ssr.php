@@ -92,3 +92,13 @@ expectOffer(preg_match($path, 'en/oferta/') === 1 && preg_match($path, 'ru/ofert
 if (($argv[1] ?? '') === '--preview') {
     foreach (['pl' => $pl, 'en' => $enHtml, 'uk' => $ukHtml] as $lang => $html) file_put_contents(sys_get_temp_dir() . "/mazur-offer-$lang.html", $html);
 }
+
+// Every API file the offer page and sitemap load must ship in the Hostinger build.
+$build = (string)file_get_contents(__DIR__ . '/build-hostinger-site.py');
+foreach (['server/mls/public/oferta/index.php', 'server/mls/public/sitemap-oferty.php', 'server/mls/public/api/offer-seo-lib.php'] as $file) {
+    preg_match_all("/require_once __DIR__ \\. '[^']*?api\\/([a-z-]+\\.php)'|require_once __DIR__ \\. '\\/([a-z-]+\\.php)'/", (string)file_get_contents(__DIR__ . '/../' . $file), $requires, PREG_SET_ORDER);
+    foreach ($requires as $match) {
+        $name = $match[2] ?? '' ?: $match[1];
+        expectOffer(str_contains($build, '"public/api/' . $name . '"'), "$name is deployed with " . basename($file));
+    }
+}
