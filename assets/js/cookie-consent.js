@@ -15,6 +15,8 @@
   document.addEventListener('click',event=>{
     if(typeof window.gtag!=='function')return;
     const link=event.target.closest?.('a[href]');if(!link)return;
+    // Links that only open the contact-options dialog are not a call yet; the dialog's own links are.
+    if(link.matches('.contact-options-trigger,.mobile-menu-contact-link'))return;
     const href=link.getAttribute('href')||'';
     const name=/^tel:/i.test(href)?'phone_click':/(?:wa\.me|whatsapp)/i.test(href)?'whatsapp_click':/^mailto:/i.test(href)?'email_click':'';
     if(name)window.gtag('event',name,{link_url:href,page_language:window.MAZUR_LANG||document.documentElement.lang||'pl'});
