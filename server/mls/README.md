@@ -378,13 +378,23 @@ nie powodują alarmu; błąd włączonego importu może go spowodować.
 
 Dedup jest niezależny dla źródła, statusu/przyczyny i każdego adresata.
 Prawdziwy powrót do stanu poprawnego zamyka incydent. Kolejne kontrole tego
-samego problemu nie wysyłają ponownie; nieudana wysyłka jest ponawiana po
+samego problemu nie wysyłają ponownie przez 24 godziny; jeśli problem trwa,
+każdy adresat dostaje raz na dobę przypomnienie z datą początku awarii, żeby
+jeden przeoczony mail nie ukrył wielotygodniowej przerwy. Nieudana wysyłka jest ponawiana po
 5 minutach tylko dla adresata, któremu nie została przyjęta. Stan jest zapisany
 atomowo w prywatnym `mls/runtime/integration-alerts.json`, a oddzielna blokada
 zapobiega równoległym powiadomieniom. Nie kasuj tego pliku podczas trwającej
 awarii. Awaria odczytu/bazy powoduje osobny bezpieczny alert monitora bez
 szczegółów połączenia. PHP `mail()` potwierdza przyjęcie przez serwer pocztowy,
 nie dostarczenie do skrzynki.
+
+Publiczny `health.php` (sprawdzany co 15 minut przez GitHub Actions
+„Production health”) zwraca 503 także wtedy, gdy ostatnia paczka MLS w
+`mls_batches` jest starsza niż `mls_max_quiet_seconds` (domyślnie 24 godziny,
+minimum 3 godziny). Importer kończy się sukcesem, gdy nic nie przyszło przez
+FTP, więc bez tej kontroli zatrzymany eksport MLS był niewidoczny. Nieudany
+przebieg workflow powoduje mail GitHub do właściciela repozytorium, niezależny
+od poczty Hostinger.
 
 Dotychczasowe szczegółowe raporty paczek na `notification_emails` pozostają
 aktywne. Alert statusu opisuje całą integrację. Testy bez prawdziwej bazy i

@@ -114,6 +114,16 @@ try {
     assertAlert($attempts === [$recipients[0], $recipients[1], $recipients[1]], 'Only undelivered recipient retries');
     $notify('partial', ['mls' => $feed('error')], $now + 900, $partialSend);
     assertAlert(count($attempts) === 3, 'Successful retry persists dedup across checks');
+    $notify('partial', ['mls' => $feed('error')], $now + 86399, $partialSend);
+    assertAlert(count($attempts) === 3, 'Unresolved incident is not repeated within 24 hours');
+    $reminders = [];
+    $reminderSend = function($to, $subject, $body) use (&$attempts, &$reminders): bool { $attempts[] = $to; $reminders[] = [$subject, $body]; return true; };
+    $notify('partial', ['mls' => $feed('error')], $now + 86400, $reminderSend);
+    assertAlert(count($attempts) === 4 && str_ends_with($reminders[0][0], '(przypomnienie)') && str_starts_with($reminders[0][1], 'Problem trwa od: '), 'Unresolved incident is repeated daily as a reminder');
+    $notify('partial', ['mls' => $feed('error')], $now + 300 + 86400, $reminderSend);
+    assertAlert(count($attempts) === 5, 'Each recipient gets its own daily reminder');
+    $notify('partial', ['mls' => $feed('error')], $now + 300 + 86400 + 600, $reminderSend);
+    assertAlert(count($attempts) === 5, 'Reminder is not repeated right after it was sent');
     $state = json_decode(file_get_contents($root . '/partial.json'), true, 32, JSON_THROW_ON_ERROR);
     assertAlert(count($state['feeds']['mls']['recipients']) === 2 && !str_contains(file_get_contents($root . '/partial.json'), '@'), 'Private state tracks hashed recipient keys');
 

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+const MAZUR_INTEGRATION_REMINDER_SECONDS = 86400;
+
 function mazurIntegrationCliMode(array $arguments): string
 {
     if ($arguments === []) return 'monitor';
@@ -75,7 +77,7 @@ function mazurSaveIntegrationAlerts(string $path, array $state): void
 }
 
 /**
- * One notification per state/reason incident and recipient. Running is not recovery.
+ * One notification per state/reason incident and recipient, repeated daily while unresolved. Running is not recovery.
  * The lock is separate from the import lock, so this cannot delay package imports.
  * Injected mail and lock boundaries let tests run without delivery or an OS flock.
  */
@@ -125,12 +127,19 @@ function mazurNotifyIntegrationStatus(array $snapshot, string $path, array $reci
             foreach ($recipients as $recipient) {
                 $recipientKey = hash('sha256', $recipient);
                 $delivery = $state['feeds'][$source]['recipients'][$recipientKey] ?? [];
-                if (!empty($delivery['sent_at']) || (isset($delivery['attempted_at']) && $now - $delivery['attempted_at'] < 300)) continue;
+                // An unresolved incident is repeated daily, so one missed email cannot hide a long outage.
+                if (!empty($delivery['sent_at']) && $now - (int)$delivery['sent_at'] < MAZUR_INTEGRATION_REMINDER_SECONDS) continue;
+                if (isset($delivery['attempted_at']) && $now - $delivery['attempted_at'] < 300
+                    && (int)$delivery['attempted_at'] > (int)($delivery['sent_at'] ?? 0)) continue;
+                $reminder = !empty($delivery['sent_at']);
                 $delivery['attempted_at'] = $now;
                 $state['feeds'][$source]['recipients'][$recipientKey] = $delivery;
                 // Persist attempts before sending, then each successful recipient separately.
                 mazurSaveIntegrationAlerts($path, $state);
-                try { $sent = $send($recipient, $subject, $body) === true; }
+                $mailSubject = $reminder ? $subject . ' (przypomnienie)' : $subject;
+                $mailBody = $reminder ? 'Problem trwa od: ' . (new DateTimeImmutable('@' . (int)$state['feeds'][$source]['first_seen_at']))
+                    ->setTimezone(new DateTimeZone('Europe/Warsaw'))->format('d.m.Y H:i T') . "\n" . $body : $body;
+                try { $sent = $send($recipient, $mailSubject, $mailBody) === true; }
                 catch (Throwable $error) { $sent = false; }
                 if ($sent) {
                     $state['feeds'][$source]['recipients'][$recipientKey]['sent_at'] = $now;
