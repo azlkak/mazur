@@ -24,3 +24,6 @@ tmp/
 !.env.example
 server/mls/private/integration-notifications.php
 
+
+# Build-time tools
+node_modules/
