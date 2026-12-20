@@ -49,6 +49,13 @@ function mazurSeoPlainDescription(string $value): string
 
 function mazurSeoFindOffer(PDO $db, string $id): ?array
 {
+    $found = mazurSeoFindOfferWithFields($db, $id);
+    return $found === null ? null : $found['offer'];
+}
+
+/** Same lookup, but also returns the raw CRM fields for parameter translations. */
+function mazurSeoFindOfferWithFields(PDO $db, string $id): ?array
+{
     $parsedId = portalParseOfferId($id);
     if ($parsedId === null) return null;
     [$source, $sourceId] = $parsedId;
@@ -66,7 +73,7 @@ function mazurSeoFindOffer(PDO $db, string $id): ?array
     $fields['price'] = portalOfferPrice($fields, portalPriceOverrides($db), $source, $sourceId);
     [$hiddenIds, $hiddenProperties] = portalHiddenSets($db);
     if (portalIsHidden($hiddenIds, $hiddenProperties, $source, $sourceId, $fields)) return null;
-    return mazurSeoPublicOffer($row, $fields);
+    return ['offer' => mazurSeoPublicOffer($row, $fields), 'fields' => $fields, 'source' => $source, 'sourceId' => $sourceId];
 }
 
 function mazurSeoPublicOffer(array $row, array $fields): array
@@ -137,6 +144,7 @@ function mazurSeoVisibleOfferUrls(PDO $db): Generator
         if ($propertyKey !== '') $seenProperties[$propertyKey] = true;
         yield [
             'id' => portalPublicOfferId($source, $sourceId),
+            'key' => $source . ':' . $sourceId,
             'lastmod' => (string)($row['seo_modified_at'] ?? ''),
         ];
     }

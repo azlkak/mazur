@@ -40,7 +40,7 @@ The local implementation for translating Polish offer titles and descriptions in
 
 ## Repository conventions
 
-- Service pages use folder-based URLs and an `index.html` entry point. On Hostinger, `/oferta/?id=...` is rendered by `oferta/index.php` for active, non-hidden offers.
+- Service pages use folder-based URLs and an `index.html` entry point. On Hostinger, `/oferta/?id=...` is rendered by `oferta/index.php` for active, non-hidden offers. `/en|uk|ru/oferta/?id=...` is rewritten to the same script: with a published translation it is indexable with its own canonical and hreflang, otherwise it shows the Polish text with `noindex` and a canonical to the Polish offer. `scripts/test-offer-ssr.php` covers both cases.
 - Page-specific CSS and JavaScript stay next to the page they support.
 - Page-specific translations stay in the page folder as `i18n.js`; shared navigation and footer translations remain in `assets/js/`.
 - Reusable styles, scripts, translations and images belong in `assets/`.
