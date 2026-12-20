@@ -2,7 +2,11 @@
 declare(strict_types=1);
 
 /** Shared by the authenticated panel and the independent CLI monitor. */
-function mazurIntegrationState(string $source, bool $enabled, array $health, array $counts, array $oldest, array $batches, int $now): array
+/** MLS is expected to send packages throughout the day; 48 h without one is an incident that emails. */
+const MAZUR_MLS_STALLED_AFTER_SECONDS = 172800;
+
+function mazurIntegrationState(string $source, bool $enabled, array $health, array $counts, array $oldest, array $batches, int $now,
+    int $stalledAfter = MAZUR_MLS_STALLED_AFTER_SECONDS): array
 {
     $lastRun = (int)($health['last_run_at'] ?? 0);
     $result = (string)($health['result'] ?? '');
@@ -13,6 +17,7 @@ function mazurIntegrationState(string $source, bool $enabled, array $health, arr
     if (($oldest['incoming'] ?? 0) && $now - $oldest['incoming'] > 8100) return ['stale', 'incoming'];
     if (($oldest['processing'] ?? 0) && $now - $oldest['processing'] > 5400) return ['stale', 'processing'];
     if ($result === 'running') return ['running', ''];
+    if ($source === 'mls' && (!$batches || $now - (int)$batches[0]['imported_at'] > max(10800, $stalledAfter))) return ['stalled', ''];
     if ($source === 'mls' && (!$batches || $now - (int)$batches[0]['imported_at'] > 10800)) return ['quiet', ''];
     return ['ok', ''];
 }
@@ -61,7 +66,8 @@ function integrationStatus(PDO $db, array $config, ?string $root = null, ?int $n
             $oldest[$folder] = $files ? min(array_map('filemtime', $files)) : null;
         }
         $lastRun = (int)($health['last_run_at'] ?? 0);
-        [$state, $reason] = mazurIntegrationState($source, $enabled, $health ?? [], $counts, $oldest, $batches, $now);
+        $stalledAfter = max(10800, (int)($config['mls_stalled_alert_seconds'] ?? MAZUR_MLS_STALLED_AFTER_SECONDS));
+        [$state, $reason] = mazurIntegrationState($source, $enabled, $health ?? [], $counts, $oldest, $batches, $now, $stalledAfter);
         $feeds[$source] = [
             'state' => $state,
             'state_reason' => $reason,
@@ -76,6 +82,7 @@ function integrationStatus(PDO $db, array $config, ?string $root = null, ?int $n
             'processing' => $counts['processing'],
             'errors' => $counts['errors'],
             'batches' => $batches,
+            'stalled_after' => $stalledAfter,
         ];
     }
     // VixCRM is fetched as a full XML snapshot, without FTP ZIP folders.

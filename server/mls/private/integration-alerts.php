@@ -35,7 +35,7 @@ function mazurIntegrationAlertMessage(string $source, array $feed): array
     $name = ['mls' => 'MLS', 'esticrm' => 'EstiCRM', 'vixcrm' => 'VixCRM', 'monitor' => 'monitor integracji'][$source];
     $state = (string)$feed['state'];
     $reason = (string)($feed['state_reason'] ?? '');
-    $labels = ['error' => 'Wymaga uwagi', 'stale' => 'Sprawdź harmonogram', 'unknown' => 'Brak telemetrii', 'quiet' => 'Brak nowych paczek'];
+    $labels = ['error' => 'Wymaga uwagi', 'stale' => 'Sprawdź harmonogram', 'unknown' => 'Brak telemetrii', 'quiet' => 'Brak nowych paczek', 'stalled' => 'Brak nowych ofert MLS'];
     $description = match ($state) {
         'stale' => match ($reason) {
             'incoming' => 'Paczka oczekuje ponad 2 godziny i 15 minut na import.',
@@ -43,6 +43,8 @@ function mazurIntegrationAlertMessage(string $source, array $feed): array
             default => 'Brak potwierdzenia uruchomienia importera od ponad 2 godzin i 15 minut albo import trwa ponad 90 minut.',
         },
         'quiet' => 'Importer działa, ale nie zaimportował nowej paczki MLS od ponad trzech godzin.',
+        'stalled' => 'Od ponad ' . intdiv(max(10800, (int)($feed['stalled_after'] ?? 172800)), 3600) . ' godzin nie przyszła żadna nowa paczka z ofertami MLS. '
+            . 'Importer działa, więc problem jest po stronie wysyłki: sprawdź eksport w MLS oraz konto FTP u101822986.mls w hPanelu.',
         'unknown' => 'Brakuje poprawnych danych o uruchomieniu importera.',
         default => $source === 'monitor' ? 'Nie udało się sprawdzić statusu integracji. Sprawdź dostęp do bazy danych i plików monitorowania.'
             : 'Importer zgłosił błąd albo w katalogu błędów pozostały paczki wymagające sprawdzenia. Szczegółowe raporty są dostępne na serwerze.',
@@ -117,7 +119,7 @@ function mazurNotifyIntegrationStatus(array $snapshot, string $path, array $reci
                 unset($state['feeds'][$source]);
                 continue;
             }
-            $alertable = $source === 'vixcrm' ? $current === 'error' : in_array($current, ['error', 'stale', 'unknown', 'quiet'], true);
+            $alertable = $source === 'vixcrm' ? $current === 'error' : in_array($current, ['error', 'stale', 'unknown', 'stalled'], true);
             if (!$alertable) continue;
             $key = $current . ':' . (string)($feed['state_reason'] ?? '');
             $incident = $state['feeds'][$source] ?? [];

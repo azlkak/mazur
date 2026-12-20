@@ -372,7 +372,9 @@ zatrzymywać importu ani zmieniać jego kodu wyjścia.
 Mail jest wysyłany przy ostrzeżeniu lub błędzie włączonego MLS/EstiCRM: błąd
 importera/paczki, brak telemetrii, brak uruchomienia lub zaległa paczka ponad
 135 minut, przetwarzanie ponad 90 minut, a dla MLS brak nowej paczki ponad
-3 godziny. Stan „Import trwa” nie powoduje maila ani nie zamyka istniejącego
+48 godzin (`mls_stalled_alert_seconds`, minimum 3 godziny). Brak paczki MLS
+przez 3 godziny jest tylko ostrzeżeniem w panelu („Brak nowych paczek”), bez
+maila. Stan „Import trwa” nie powoduje maila ani nie zamyka istniejącego
 incydentu. VixCRM jest źródłem jednorazowym: wiek eksportu i planowe wyłączenie
 nie powodują alarmu; błąd włączonego importu może go spowodować.
 
