@@ -24,7 +24,7 @@ NAMES = {
     'mieszkania/': ['Mieszkania na sprzedaż i wynajem Warszawa', 'Apartments for sale and rent in Warsaw', 'Квартири на продаж і в оренду у Варшаві', 'Квартиры на продажу и в аренду в Варшаве'],
     'domy/': ['Zakup i wynajem domu Warszawa i okolice', 'Buy or rent a house in the Warsaw area', 'Купівля та оренда будинку у Варшаві й околицях', 'Покупка и аренда дома в Варшаве и окрестностях'],
     'dzialki/': ['Działki Warszawa i okolice — pomoc w wyborze', 'Land in the Warsaw area — selection support', 'Земельні ділянки у Варшаві й околицях', 'Земельные участки в Варшаве и окрестностях'],
-    'lokale-komercyjne/': ['Lokale komercyjne Warszawa — najem i zakup', 'Commercial property in Warsaw — rent and purchase', 'Комерційні приміщення у Варшаві — оренда й купівля', 'Коммерческие помещения в Варшаве — аренда и покупка'],
+    'lokale-komercyjne/': ['Agencja nieruchomości komercyjnych Warszawa — lokale', 'Commercial property in Warsaw — rent and purchase', 'Комерційні приміщення у Варшаві — оренда й купівля', 'Коммерческие помещения в Варшаве — аренда и покупка'],
     'polityka-prywatnosci/': ['Polityka prywatności', 'Privacy policy', 'Політика конфіденційності', 'Политика конфиденциальности'],
     'polityka-cookies/': ['Polityka ciasteczek', 'Cookie policy', 'Політика файлів cookie', 'Политика файлов cookie'],
     'regulamin/': ['Regulamin strony', 'Website terms', 'Правила користування сайтом', 'Правила использования сайта'],
@@ -32,7 +32,8 @@ NAMES = {
     'oferta/': ['Przykładowa oferta nieruchomości', 'Sample property listing', 'Приклад пропозиції нерухомості', 'Пример предложения недвижимости'],
 }
 DETAILS = {
-    '': ['Sprzedaż, zakup, wynajem i zarządzanie nieruchomościami w Warszawie. Obsługa w języku polskim, angielskim, ukraińskim i rosyjskim.', 'Property sales, purchases, rentals and management in Warsaw. Service in Polish, English, Ukrainian and Russian.', 'Продаж, купівля, оренда та управління нерухомістю у Варшаві. Обслуговування польською, англійською, українською й російською.', 'Продажа, покупка, аренда и управление недвижимостью в Варшаве. Обслуживание на польском, английском, украинском и русском.'],
+    '': ['Agencja nieruchomości w Warszawie: sprzedaż, zakup, wynajem i zarządzanie mieszkaniami, domami, działkami i lokalami. Obsługa w 4 językach.', 'Property sales, purchases, rentals and management in Warsaw. Service in Polish, English, Ukrainian and Russian.', 'Продаж, купівля, оренда та управління нерухомістю у Варшаві. Обслуговування польською, англійською, українською й російською.', 'Продажа, покупка, аренда и управление недвижимостью в Варшаве. Обслуживание на польском, английском, украинском и русском.'],
+    'lokale-komercyjne/': ['Najem i zakup lokali komercyjnych w Warszawie. Dobieramy lokal do profilu działalności, porównujemy koszty i lokalizacje, pomagamy negocjować umowę.', 'Rent or buy commercial property in Warsaw. We match premises to your business, compare costs and locations, and help negotiate lease or purchase terms.', 'Оренда й купівля комерційних приміщень у Варшаві. Підбираємо приміщення під Ваш бізнес, порівнюємо витрати й локації та допомагаємо узгодити умови договору.', 'Аренда и покупка коммерческих помещений в Варшаве. Подбираем помещение под ваш бизнес, сравниваем расходы и локации и помогаем согласовать условия договора.'],
     'lokal-medyczny/': ['Pomoc w wyborze lokalu pod gabinet lub klinikę. Weryfikacja możliwości adaptacji i koordynacja specjalistów przed podpisaniem umowy.', 'Find premises for a practice or clinic. Assess adaptation options and coordinate specialists before signing a lease.', 'Допомога з вибором приміщення для кабінету або клініки. Перевірка можливостей адаптації та координація фахівців до договору.', 'Помощь с выбором помещения для кабинета или клиники. Проверка возможностей адаптации и координация специалистов до договора.'],
     'lokal-gastronomiczny/': ['Znajdź lokal pod restaurację, kawiarnię lub bar. Sprawdź instalacje, logistykę i możliwości adaptacji z pomocą MazurEstate.', 'Find premises for a restaurant, café or bar. Review utilities, logistics and adaptation options with MazurEstate.', 'Знайдіть приміщення для ресторану, кафе або бару. Перевірте мережі, логістику й можливості адаптації з MazurEstate.', 'Найдите помещение для ресторана, кафе или бара. Проверьте сети, логистику и возможности адаптации с MazurEstate.'],
     'grunt-pod-budowe/': ['Pomagamy wybrać i sprawdzić grunt w Warszawie i okolicach: stan prawny, plan, dojazd, media oraz możliwości realizacji projektu.', 'We help select and assess land in the Warsaw area: title, planning, road access, utilities and project feasibility.', 'Допомагаємо обрати й перевірити землю у Варшаві та околицях: правовий стан, планування, під’їзд, мережі й можливості забудови.', 'Помогаем выбрать и проверить землю в Варшаве и окрестностях: правовой статус, планирование, подъезд, сети и возможности застройки.'],
@@ -74,7 +75,9 @@ for route, page in pages.items():
             for alternate in LANGS:
                 tags.append(f'<link rel="alternate" hreflang="{alternate}" href="{url_for(route, alternate)}">')
             tags.append(f'<link rel="alternate" hreflang="x-default" href="{url_for(route, "pl")}">')
-        tags += [f'<script src="{prefix}assets/js/language-routing.js?v=20261006-offer-translation"></script>',
+        # The homepage template links need the newer language-routing build.
+        routing_version = '20261013-template-links' if route == '' else '20261006-offer-translation'
+        tags += [f'<script src="{prefix}assets/js/language-routing.js?v={routing_version}"></script>',
                  f'<script src="{prefix}assets/js/seo-config.js"></script>',
                  f'<script src="{prefix}assets/js/seo.js?v=20261006-offer-translation"></script>', '<!-- SEO END -->']
         return '\n'.join(tags)
