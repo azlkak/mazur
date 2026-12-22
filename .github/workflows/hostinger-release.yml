@@ -34,9 +34,17 @@ jobs:
           node --check assets/js/language-routing.js
           node --test scripts/test-polish-offer-routing.mjs
           python3 scripts/check-language-routes.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright for prerendering
+        # Uses the Google Chrome that ships with the runner, so no browser download.
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
       - name: Build public files
         run: |
           python3 scripts/build-hostinger-site.py "$RUNNER_TEMP/mazur-build"
+          node --check scripts/prerender-translations.mjs
+          PRERENDER_CHROME_CHANNEL=chrome node scripts/prerender-translations.mjs "$RUNNER_TEMP/mazur-build/public"
           printf '{"source_sha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/mazur-build/public/release.json"
       - uses: actions/upload-artifact@v4
         with:

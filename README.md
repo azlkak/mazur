@@ -34,6 +34,8 @@ duplication.
 Public service content is available in Polish (`pl`), English (`en`), Ukrainian (`uk`)
 and Russian (`ru`) at separate paths: `/` for Polish and `/en/`, `/uk/`, `/ru/` for translations. The same prefixes apply to service pages. Old `?lang=` links are redirected in the browser to the corresponding path, preserving filters and fragments. MLS/EstiCRM descriptions remain Polish; offer URLs have one Polish canonical regardless of the UI language.
 
+During the release build, `scripts/prerender-translations.mjs` bakes the English, Ukrainian and Russian translations into the static HTML of the `/en/`, `/uk/` and `/ru/` pages, so search engines and other crawlers see translated text without running JavaScript. It loads each page in headless Chrome, records what the translation scripts change, writes those changes into the page and then checks that visitors see exactly the same text with no new script errors; a page that fails the check is left as it was and the build fails. Translations are still edited only in the `i18n.js` files. To try it locally: `python3 scripts/build-hostinger-site.py /tmp/mazur-build`, then `npm install --no-save playwright` and `node scripts/prerender-translations.mjs /tmp/mazur-build/public` (set `PRERENDER_CHROME_CHANNEL=chrome` to use an installed Google Chrome).
+
 The local implementation for translating Polish offer titles and descriptions into English, Ukrainian, and Russian through the OpenAI API is described in [offer translation architecture](docs/translation-architecture.md). It still needs the database migration, a private API key, a cron job, and deployment before it can translate live offers.
 
 ## Repository conventions
