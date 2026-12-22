@@ -3,27 +3,26 @@
 <head><base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="script" href="assets/vendor/react-18.3.1.production.min.js">
-<link rel="preload" as="script" href="assets/vendor/react-dom-18.3.1.production.min.js">
+<link rel="preload" as="script" fetchpriority="low" href="assets/vendor/react-18.3.1.production.min.js">
+<link rel="preload" as="script" fetchpriority="low" href="assets/vendor/react-dom-18.3.1.production.min.js">
 <script>window.__resources = {
   'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'assets/vendor/react-18.3.1.production.min.js',
   'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': 'assets/vendor/react-dom-18.3.1.production.min.js'
 };</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="assets/images/hero-home-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/hero-home-desktop.webp" media="(min-width: 769px)" fetchpriority="high">
 
 <link rel="icon" type="image/png" href="assets/images/mazur-icon-48.png">
 <link rel="apple-touch-icon" href="assets/images/mazur-icon-180.png">
-<script src="assets/js/support.js?v=20261003-mobile-layout"></script>
-  <link rel="stylesheet" href="assets/css/cookie-consent.css">
-  <link rel="stylesheet" href="assets/css/contact-form.css?v=5">
-  <link rel="stylesheet" href="assets/css/featured-offers.css?v=20261003-swipe">
-  <link rel="stylesheet" href="assets/css/contact-options.css?v=7">
-<!-- Google tag (gtag.js) with Consent Mode -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQDFZ9T9DC"></script>
+  <!-- data-inline: scripts/prerender-home-shell.mjs puts these files into the page during the build. -->
+  <link rel="stylesheet" href="assets/css/fonts.css" data-inline>
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222-home-shell" data-inline>
+  <link rel="stylesheet" href="assets/css/cookie-consent.css" data-inline>
+  <link rel="stylesheet" href="assets/css/contact-form.css?v=5" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/featured-offers.css?v=20261003-swipe" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/contact-options.css?v=7" media="print" onload="this.media='all'">
+  <style>x-dc{display:none!important}</style>
+<!-- Google tag (gtag.js) with Consent Mode. The library loads after the page; events wait in dataLayer. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
@@ -37,6 +36,16 @@
   });
   window.gtag('js', new Date());
   window.gtag('config', 'G-YQDFZ9T9DC', { send_page_view: mazurAnalyticsGranted });
+  window.addEventListener('load', () => {
+    const loadTag = () => {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-YQDFZ9T9DC';
+      document.head.appendChild(tag);
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadTag, { timeout: 3000 });
+    else setTimeout(loadTag, 1000);
+  });
 </script>
 
 <!-- SEO START -->
@@ -49,9 +58,9 @@
 <link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/">
 <link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/">
 <link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/">
-<script src="assets/js/language-routing.js?v=20261013-template-links"></script>
-<script src="assets/js/seo-config.js"></script>
-<script src="assets/js/seo.js?v=20261222-business-schema"></script>
+<script defer src="assets/js/language-routing.js?v=20261013-template-links"></script>
+<script defer src="assets/js/seo-config.js"></script>
+<script defer src="assets/js/seo.js?v=20261222-business-schema"></script>
 <!-- SEO END -->
 </head>
 <body id="top">
@@ -60,14 +69,14 @@
   <style id="__om-edit-overrides"></style>
   <style>
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Manrope', sans-serif; background: oklch(0.98 0.005 250); }
+    body { margin: 0; font-family: 'Manrope', 'Manrope Fallback', sans-serif; background: oklch(0.98 0.005 250); }
     #categories, #why-us, #faq, #testimonials { scroll-margin-top: 112px; }
     a { color: oklch(0.5 0.14 250); text-decoration: none; }
     a:hover { color: oklch(0.4 0.16 250); }
     * { box-sizing: border-box; }
     #page-root { user-select: text; -webkit-user-select: text; }
     #page-root button, #page-root svg, #page-root img { user-select: none; -webkit-user-select: none; }
-    .me-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: 'Manrope', sans-serif; font-size: 14.5px; line-height: 1; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+    .me-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14.5px; line-height: 1; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
     .me-cta:hover { transform: translateY(-1px); }
     .me-cta-primary { background: oklch(0.5 0.14 250); color: white; }
     .me-cta-primary:hover { background: oklch(0.44 0.15 250); color: white; }
@@ -78,23 +87,23 @@
     .me-cta-compact { min-height: 38px; padding: 0 16px; font-size: 12.5px; }
     .me-cta-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; font-weight: 700; color: oklch(0.5 0.14 250); }
     .me-cta-link:hover { color: oklch(0.4 0.16 250); }
-    .testimonial-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background-image: url('assets/images/testimonial-portraits-grid.webp'); background-size: 400% 200%; background-position: var(--avatar-position); box-shadow: inset 0 0 0 1px rgba(20,35,65,0.08); }
+    .testimonial-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background-image: url('assets/images/testimonial-portraits-grid-480.webp'); background-size: 400% 200%; background-position: var(--avatar-position); box-shadow: inset 0 0 0 1px rgba(20,35,65,0.08); }
     .location-combobox { position: relative; flex: 1.3; min-width: 0; }
     .location-field { display: flex; flex-direction: column; gap: 4px; padding: 10px 42px 10px 18px; border-radius: 16px; transition: background 0.18s ease; }
     .location-field:focus-within { background: oklch(0.97 0.008 250); }
-    .location-input { width: 100%; min-width: 0; border: none; outline: none; padding: 0; font: 600 15px/1.4 'Manrope', sans-serif; color: oklch(0.28 0.02 250); background: transparent; }
+    .location-input { width: 100%; min-width: 0; border: none; outline: none; padding: 0; font: 600 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; color: oklch(0.28 0.02 250); background: transparent; }
     .location-input::placeholder { color: oklch(0.58 0.018 250); opacity: 1; }
     .location-chevron { position: absolute; right: 15px; bottom: 14px; width: 20px; height: 20px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: oklch(0.5 0.025 250); cursor: pointer; }
     .location-menu { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 30; max-height: 290px; overflow-y: auto; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: rgba(255,255,255,0.98); box-shadow: 0 18px 44px rgba(20,35,65,0.18); backdrop-filter: blur(14px); scrollbar-width: thin; scrollbar-color: oklch(0.82 0.02 250) transparent; }
-    .location-option { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 11px 12px; background: transparent; color: oklch(0.31 0.025 250); font: 650 14px/1.3 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .location-option { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 11px 12px; background: transparent; color: oklch(0.31 0.025 250); font: 650 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .location-option:hover, .location-option:focus-visible { outline: none; background: oklch(0.95 0.02 250); color: oklch(0.43 0.14 250); }
     .location-option svg { flex-shrink: 0; }
     .transaction-combobox { position: relative; flex: .9; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; border-radius: 16px; }
-    .transaction-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: oklch(0.28 0.02 250); font: 700 15px/1.4 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: oklch(0.28 0.02 250); font: 700 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .transaction-trigger svg { flex-shrink: 0; transition: transform .18s ease; }
     .transaction-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
     .transaction-menu { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 31; min-width: 170px; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(20,35,65,.18); }
-    .transaction-menu button { width: 100%; padding: 12px 14px; border: 0; border-radius: 11px; background: transparent; color: oklch(0.28 0.02 250); font: 700 14px/1.3 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-menu button { width: 100%; padding: 12px 14px; border: 0; border-radius: 11px; background: transparent; color: oklch(0.28 0.02 250); font: 700 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .transaction-menu button:hover, .transaction-menu button[aria-selected="true"] { background: #e8f3fb; color: #0866a9; }
     /* The off-canvas navigation must never cover the desktop header. */
     #mobile-menu-panel { display: none !important; }
@@ -155,7 +164,7 @@
             <div style="width: 34px; height: 34px; border-radius: 10px; background: oklch(0.5 0.14 250); display: flex; align-items: center; justify-content: center;">
               <div style="width: 14px; height: 14px; border-radius: 3px; background: white;"></div>
             </div>
-            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px; color: oklch(0.28 0.03 250); letter-spacing: -0.01em;">MazurEstate</span>
+            <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-weight: 800; font-size: 19px; color: oklch(0.28 0.03 250); letter-spacing: -0.01em;">MazurEstate</span>
           </div>
         </a>
       </div>
@@ -200,7 +209,7 @@
   <div id="mobile-menu-panel" style="display: {{ mobileMenuDisplay }}; position: fixed; inset: 0; z-index: 100; background: rgba(15,25,50,0.4); flex-direction: column;" onClick="{{ closeMobileMenu }}">
     <div style="background: white; margin: 12px; border-radius: 24px; padding: 20px; max-height: calc(100dvh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 20px 50px rgba(15,25,50,0.25);" onClick="{{ stopPropagation }}">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: oklch(0.26 0.03 250);">Menu</span>
+        <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-weight: 800; font-size: 16px; color: oklch(0.26 0.03 250);">Menu</span>
         <button type="button" aria-label="Zamknij menu" onClick="{{ toggleMobileMenu }}" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: oklch(0.95 0.01 250); display: flex; align-items: center; justify-content: center; cursor: pointer;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -233,7 +242,7 @@
           <span style="width: 7px; height: 7px; border-radius: 50%; background: oklch(0.75 0.16 145);"></span>
           <span style="font-size: 13px; font-weight: 700; color: white; letter-spacing: 0.02em;">Agencja nieruchomości</span>
         </div>
-        <h1 id="hero-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 52px; line-height: 1.08; font-weight: 800; color: white; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: pretty;">
+        <h1 id="hero-title" style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 52px; line-height: 1.08; font-weight: 800; color: white; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: pretty;">
           Znajdź miejsce, którego szukasz
         </h1>
         <p id="hero-subtitle" style="font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.85); margin: 0 0 32px; max-width: 480px; text-wrap: pretty;">
@@ -246,7 +255,7 @@
 
       <!-- floating stat chip -->
       <div id="hero-stat-chip" style="position: absolute; top: 44px; right: 44px; z-index: 2; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(15,30,55,0.2);">
-        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: oklch(0.32 0.03 250);">500+</span>
+        <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 26px; font-weight: 800; color: oklch(0.32 0.03 250);">500+</span>
         <span style="font-size: 12.5px; font-weight: 600; color: oklch(0.5 0.02 250);">zadowolonych klientów</span>
       </div>
     </div>
@@ -332,7 +341,7 @@
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap;">
         <div>
           <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Wybierz typ nieruchomości</span>
-          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
+          <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 38px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
             Znajdź nieruchomość<br/>dopasowaną do <span style="color: oklch(0.5 0.14 250);">Twoich potrzeb</span>
           </h2>
         </div>
@@ -346,10 +355,10 @@
         <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
           <a href="{{ cat.href }}" aria-label="{{ cat.title }} — zobacz oferty" style="display: flex; flex-direction: column; color: inherit; transition: transform .2s ease;" style-hover="transform: translateY(-4px);">
             <div style="position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3;">
-              <img src="{{ cat.src }}" alt="{{ cat.title }}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover;" decoding="async">
+              <img src="{{ cat.src }}" srcset="{{ cat.srcset }}" sizes="(max-width: 650px) min(82vw, 310px), (max-width: 1050px) 46vw, 320px" alt="{{ cat.title }}" width="638" height="478" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover;" decoding="async">
             </div>
             <div style="padding: 24px 4px 0; display: flex; flex-direction: column; flex: 1;">
-              <h3 style="min-height: 28px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 6px; letter-spacing: -0.01em;">{{ cat.title }}</h3>
+              <h3 style="min-height: 28px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 19px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 6px; letter-spacing: -0.01em;">{{ cat.title }}</h3>
               <p style="min-height: 44px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.55; color: oklch(0.52 0.02 250); margin: 0;">{{ cat.subtitle }}</p>
             </div>
           </a>
@@ -367,7 +376,7 @@
       <div id="why-header-grid" style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; margin-bottom: 56px; padding-bottom: 48px; border-bottom: 1px solid oklch(0.9 0.01 250);">
         <div>
           <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 16px;">Dlaczego my</span>
-          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; line-height: 1.14; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
+          <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 40px; line-height: 1.14; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
             Dlaczego MazurEstate?
           </h2>
         </div>
@@ -378,42 +387,42 @@
 
       <div id="why-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, minmax(200px, auto)); gap: 20px;">
         <div id="why-tile-big" style="position: relative; grid-column: span 2; grid-row: span 2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 36px;">
-          <img id="why-us-photo-v2" src="assets/images/individual-approach-v2.webp" alt="Doradca MazurEstate rozmawia z klientem" loading="lazy" decoding="async" width="1536" height="1024" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+          <img id="why-us-photo-v2" src="assets/images/individual-approach-v2.webp" srcset="assets/images/individual-approach-v2-800.webp 800w, assets/images/individual-approach-v2.webp 1536w" sizes="(max-width: 1050px) 94vw, 670px" alt="Doradca MazurEstate rozmawia z klientem" loading="lazy" decoding="async" width="1536" height="1024" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,25,50,0.35) 0%, rgba(15,25,50,0.82) 100%); z-index: 1; pointer-events: none;"></div>
           <div style="position: relative; z-index: 2;">
-            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: pretty;">{{ why1.title }}</h3>
+            <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: pretty;">{{ why1.title }}</h3>
             <p style="font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.85); margin: 0; max-width: 420px;">{{ why1.text }}</p>
           </div>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V11C19 15.6 16.1 19.2 12 21C7.9 19.2 5 15.6 5 11V6L12 3Z M8.8 12L11 14.2L15.5 9.7" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Wsparcie na każdym etapie</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Wsparcie na każdym etapie</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Towarzyszymy Ci od pierwszej rozmowy, przez wybór lub przygotowanie nieruchomości, prezentacje i negocjacje, aż do finalizacji transakcji.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 19V13 M10 19V9 M16 19V5 M3 19H21 M5 9L10 5L14 8L20 3" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Znajomość rynku</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Znajomość rynku</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Analizujemy aktualne oferty, ceny i potencjał nieruchomości, pomagając podejmować decyzje oparte na realnych danych i sytuacji rynkowej.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 5H16V14H9L5 18V14H4V5Z M9 9H12 M18 8H20V17H17L14 20V17H12" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Jasna komunikacja</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Jasna komunikacja</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Dbamy o przejrzysty przebieg współpracy. Informujemy o kolejnych krokach, odpowiadamy na pytania i pozostajemy w stałym kontakcie przez cały proces.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21Z M3.5 9H20.5 M3.5 15H20.5 M12 3C14.2 5.45 15.4 8.45 15.4 12C15.4 15.55 14.2 18.55 12 21 M12 3C9.8 5.45 8.6 8.45 8.6 12C8.6 15.55 9.8 18.55 12 21" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Obsługa w wielu językach</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Obsługa w wielu językach</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Wspieramy zarówno klientów z Polski, jak i osoby z zagranicy, zapewniając sprawną komunikację oraz pomoc w zrozumieniu procesu zakupu, sprzedaży lub najmu.</p>
         </div>
       </div>
 
       <div id="services" style="scroll-margin-top:112px; margin-top: 48px; background: oklch(0.2 0.035 255); border-radius: 28px; padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
         <div>
-          <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 8px; letter-spacing: -0.01em; text-wrap: pretty;">Porozmawiajmy o Twojej nieruchomości</h3>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 8px; letter-spacing: -0.01em; text-wrap: pretty;">Porozmawiajmy o Twojej nieruchomości</h3>
           <p style="font-size: 15px; color: rgba(255,255,255,0.66); margin: 0; text-wrap: pretty;">Niezależnie od tego, czy chcesz kupić, sprzedać, wynająć czy zainwestować — zacznijmy od rozmowy.</p>
         </div>
         <a href="tel:+48503937749" class="me-cta me-cta-primary" style="flex-shrink: 0;" aria-label="Zadzwoń do MazurEstate: +48 503 937 749">Skontaktuj się z nami</a>
@@ -426,14 +435,14 @@
     <div style="width: 100%; max-width: 900px;">
       <div style="text-align: center; margin-bottom: 48px;">
         <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Masz pytania?</span>
-        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Najczęściej zadawane pytania</h2>
+        <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Najczęściej zadawane pytania</h2>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <sc-for list="{{ faqs }}" as="faq" hint-placeholder-count="5">
           <div style="border: 1px solid oklch(0.91 0.01 250); border-radius: 18px; background: white; overflow: hidden;">
             <button onClick="{{ toggleFaq }}" data-faq-id="{{ faq.id }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; background: none; border: none; cursor: pointer; text-align: left;">
-              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: oklch(0.26 0.03 250);">{{ faq.q }}</span>
+              <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 16.5px; font-weight: 700; color: oklch(0.26 0.03 250);">{{ faq.q }}</span>
               <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: oklch(0.96 0.012 250); display: flex; align-items: center; justify-content: center; transform: {{ faq.rotate }}; transition: transform 0.2s;">
                 <svg width="12" height="12" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="oklch(0.4 0.03 250)" stroke-width="1.6" stroke-linecap="round"/></svg>
               </span>
@@ -452,14 +461,14 @@
     <div style="width: 100%; max-width: 1360px;">
       <div style="text-align: center; margin-bottom: 48px;">
         <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Opinie klientów</span>
-        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Co nasi klienci mówią o nas</h2>
+        <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Co nasi klienci mówią o nas</h2>
       </div>
 
       <div style="position: relative;">
-        <button id="testi-arrow-left" onClick="{{ scrollLeftBtn }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
+        <button id="testi-arrow-left" type="button" aria-label="Poprzednia opinia" onClick="{{ scrollLeftBtn }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button id="testi-arrow-right" onClick="{{ scrollRightBtn }}" style="position: absolute; right: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
+        <button id="testi-arrow-right" type="button" aria-label="Następna opinia" onClick="{{ scrollRightBtn }}" style="position: absolute; right: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div id="testimonials-track" style="display: flex; gap: 24px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; cursor: auto; user-select: text; -webkit-user-select: text; -webkit-overflow-scrolling: touch;">
@@ -532,7 +541,7 @@
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Nawigacja</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Nawigacja</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
             <a href="#categories" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Wybierz nieruchomość</a>
             <a href="doradztwo/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Doradztwo</a>
@@ -543,7 +552,7 @@
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Oferty</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Oferty</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
             <a href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Mieszkania</a>
             <a href="wyniki-wyszukiwania/?type=domy&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Domy</a>
@@ -553,7 +562,7 @@
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Projekty</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Projekty</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
             <a data-seo-service="mieszkanie-pod-wynajem/" href="mieszkanie-pod-wynajem/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Zakup mieszkania pod wynajem</a>
             <a href="wyniki-wyszukiwania/?transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Wynajem</a>
@@ -565,7 +574,7 @@
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Kontakt</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Kontakt</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
             <span style="font-size: 14.5px; color: rgba(255,255,255,0.65); text-wrap: pretty;">ul. Franciszka Klimczaka 10A, lok. 5<br/>02-797 Warszawa</span>
             <a href="tel:+48503937749" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">+48 503 937 749</a>
@@ -575,11 +584,11 @@
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px;">
-        <span style="font-size: 13px; color: rgba(255,255,255,0.45);">© 2026 MazurEstate. Wszelkie prawa zastrzeżone.</span>
+        <span style="font-size: 13px; color: rgba(255,255,255,0.7);">© 2026 MazurEstate. Wszelkie prawa zastrzeżone.</span>
         <div style="display: flex; gap: 24px;">
-          <a href="polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Polityka prywatności</a>
-          <a href="polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Ciasteczka</a>
-          <a href="regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Regulamin</a>
+          <a href="polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Polityka prywatności</a>
+          <a href="polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Ciasteczka</a>
+          <a href="regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Regulamin</a>
         </div>
       </div>
     </div>
@@ -593,6 +602,8 @@ class Component extends DCLogic {
   state = { activeTab: 'mieszkania', transaction: 'sprzedaz', transactionOpen: false, locationQuery: '', locationOpen: false, availableLocations: [], langOpen: false, lang: (() => { const params = new URLSearchParams(window.location.search); const code = window.MAZUR_LANG || params.get('lang') || 'pl'; return ({ pl: 'PL', uk: 'UKR', en: 'ENG', ru: 'RU' }[code] || 'PL'); })(), openFaq: -1, mobileMenuOpen: false };
 
   componentDidMount() {
+    // The build puts a static copy of the header and hero in the page for a fast first paint.
+    document.getElementById('home-shell')?.remove();
     this._locationsAbort = new AbortController();
     fetch('https://api.mazurestate.pl/api/mls-locations.php', { signal: this._locationsAbort.signal })
       .then(response => response.ok ? response.json() : Promise.reject(new Error('MLS locations unavailable')))
@@ -681,10 +692,10 @@ class Component extends DCLogic {
     ];
     const categoryLang = ({ PL: 'pl', UKR: 'uk', ENG: 'en', RU: 'ru' }[this.state.lang] || 'pl');
     const categories = [
-      { src: 'assets/images/category-apartments.webp', title: 'Mieszkania', subtitle: 'Nowoczesne mieszkania', href: `wyniki-wyszukiwania/?type=mieszkania&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-houses.webp', title: 'Domy', subtitle: 'Komfortowe domy rodzinne', href: `wyniki-wyszukiwania/?type=domy&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-land.webp', title: 'Działki', subtitle: 'Grunty pod inwestycje', href: `wyniki-wyszukiwania/?type=dzialki&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-commercial.webp', title: 'Lokale komercyjne', subtitle: 'Przestrzeń dla biznesu', href: `wyniki-wyszukiwania/?type=lokale&transaction=wynajem&lang=${categoryLang}` },
+      { src: 'assets/images/category-apartments-638.webp', srcset: 'assets/images/category-apartments-420.webp 420w, assets/images/category-apartments-638.webp 638w', title: 'Mieszkania', subtitle: 'Nowoczesne mieszkania', href: `wyniki-wyszukiwania/?type=mieszkania&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-houses-638.webp', srcset: 'assets/images/category-houses-420.webp 420w, assets/images/category-houses-638.webp 638w', title: 'Domy', subtitle: 'Komfortowe domy rodzinne', href: `wyniki-wyszukiwania/?type=domy&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-land-638.webp', srcset: 'assets/images/category-land-420.webp 420w, assets/images/category-land-638.webp 638w', title: 'Działki', subtitle: 'Grunty pod inwestycje', href: `wyniki-wyszukiwania/?type=dzialki&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-commercial-638.webp', srcset: 'assets/images/category-commercial-420.webp 420w, assets/images/category-commercial-638.webp 638w', title: 'Lokale komercyjne', subtitle: 'Przestrzeń dla biznesu', href: `wyniki-wyszukiwania/?type=lokale&transaction=wynajem&lang=${categoryLang}` },
     ];
     const languageParams = new URLSearchParams(window.location.search);
     const detectedLanguage = window.MAZUR_LANG || languageParams.get('lang') || 'pl';
@@ -832,11 +843,13 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="assets/js/homepage-i18n.js?v=20261003-titles"></script>
-<script async src="assets/js/featured-offers.js?v=20261008-static-i18n"></script>
-<script src="assets/js/residual-i18n.js?v=20261003-titles"></script>
-<script async src="assets/js/enquiry.js?v=6"></script>
-<script async src="assets/js/contact-options.js?v=7"></script>
-<script async src="assets/js/cookie-consent.js?v=ga4-events-20261220b"></script>
+<!-- Deferred scripts run in this order. support.js must be last: it renders the page from the translated template. -->
+<script defer src="assets/js/homepage-i18n.js?v=20261003-titles"></script>
+<script defer src="assets/js/residual-i18n.js?v=20261003-titles"></script>
+<script defer src="assets/js/featured-offers.js?v=20261222-image-sizes"></script>
+<script defer src="assets/js/enquiry.js?v=7"></script>
+<script defer src="assets/js/contact-options.js?v=7"></script>
+<script defer src="assets/js/cookie-consent.js?v=20261222-dialog"></script>
+<script defer src="assets/js/support.js?v=20261222-home-shell"></script>
 </body>
 </html>

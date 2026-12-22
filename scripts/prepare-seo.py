@@ -77,9 +77,11 @@ for route, page in pages.items():
             tags.append(f'<link rel="alternate" hreflang="x-default" href="{url_for(route, "pl")}">')
         # The homepage template links need the newer language-routing build.
         routing_version = '20261013-template-links' if route == '' else '20261006-offer-translation'
-        tags += [f'<script src="{prefix}assets/js/language-routing.js?v={routing_version}"></script>',
-                 f'<script src="{prefix}assets/js/seo-config.js"></script>',
-                 f'<script src="{prefix}assets/js/seo.js?v=20261222-business-schema"></script>', '<!-- SEO END -->']
+        # Its scripts are deferred too, so they do not hold back the first paint.
+        defer = ' defer' if route == '' else ''
+        tags += [f'<script{defer} src="{prefix}assets/js/language-routing.js?v={routing_version}"></script>',
+                 f'<script{defer} src="{prefix}assets/js/seo-config.js"></script>',
+                 f'<script{defer} src="{prefix}assets/js/seo.js?v=20261222-business-schema"></script>', '<!-- SEO END -->']
         return '\n'.join(tags)
     source = source.replace('</head>', '\n' + seo_tags('pl') + '\n</head>', 1)
     # Preserve existing geometry and copy; defer only below-the-fold static images.

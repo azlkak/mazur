@@ -29,18 +29,24 @@
   const api = 'https://api.mazurestate.pl/api/';
   const make = (tag, className, value) => { const el = document.createElement(tag); if (className) el.className = className; if (value !== undefined) el.textContent = value; return el; };
   const number = new Intl.NumberFormat({pl:'pl-PL',en:'en-GB',uk:'uk-UA',ru:'ru-RU'}[lang]);
+  // mls-image.php scales photos to these widths. Other image addresses are used as they are.
+  function showPhoto(img, src) {
+    if (/\/mls-image\.php\?name=[^&]+$/.test(src)) img.srcset = [600, 1000].map(width => `${src}&w=${width} ${width}w`).join(', ');
+    else img.removeAttribute('srcset');
+    img.src = src;
+  }
   function card(offer) {
     const anchor = make('a', 'featured-card');
     anchor.href = window.mazurLocalizedUrl(`oferta/?id=${encodeURIComponent(offer.id)}`);
     const photos = Array.isArray(offer.images) ? offer.images.filter(src => typeof src === 'string' && src.trim()) : [];
     if (photos.length) {
       const media = make('div', 'featured-card-media');
-      const img = make('img'); img.src = photos[0]; img.alt = offer.title || ''; img.loading = 'lazy'; img.decoding = 'async'; media.append(img);
+      const img = make('img'); img.alt = offer.title || ''; img.loading = 'lazy'; img.decoding = 'async'; img.sizes = '(max-width: 650px) 90vw, 450px'; showPhoto(img, photos[0]); media.append(img);
       const count = make('span', 'featured-photo-count', `1 / ${photos.length}`); count.setAttribute('aria-live', 'polite'); media.append(count);
       if (photos.length > 1) {
         let index = 0, start = null, suppressClickUntil = 0;
         media.addEventListener('touchstart', event => { start = event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null; }, {passive:true});
-        media.addEventListener('touchend', event => { if (!start || !event.changedTouches.length) return; const dx = event.changedTouches[0].clientX - start.x, dy = event.changedTouches[0].clientY - start.y; start = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.25) return; index = (index + (dx < 0 ? 1 : -1) + photos.length) % photos.length; img.src = photos[index]; count.textContent = `${index + 1} / ${photos.length}`; suppressClickUntil = Date.now() + 500; }, {passive:true});
+        media.addEventListener('touchend', event => { if (!start || !event.changedTouches.length) return; const dx = event.changedTouches[0].clientX - start.x, dy = event.changedTouches[0].clientY - start.y; start = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.25) return; index = (index + (dx < 0 ? 1 : -1) + photos.length) % photos.length; showPhoto(img, photos[index]); count.textContent = `${index + 1} / ${photos.length}`; suppressClickUntil = Date.now() + 500; }, {passive:true});
         media.addEventListener('touchcancel', () => { start = null; }, {passive:true});
         anchor.addEventListener('click', event => { if (Date.now() < suppressClickUntil) event.preventDefault(); });
       }
@@ -64,6 +70,8 @@
     const section = document.getElementById('featured-offers');
     const grid = document.getElementById('featured-grid');
     if (!section || !grid) return;
+    // On the homepage, wait for the rendered section: cards put into its template would lose their listeners.
+    if (section.closest('x-dc')) return;
     if (!offers.length) {
       if (localPreview) {
         section.hidden = false;
