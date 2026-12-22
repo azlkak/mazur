@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/">
 <script src="assets/js/language-routing.js?v=20261013-template-links"></script>
 <script src="assets/js/seo-config.js"></script>
-<script src="assets/js/seo.js?v=20261006-offer-translation"></script>
+<script src="assets/js/seo.js?v=20261222-business-schema"></script>
 <!-- SEO END -->
 </head>
 <body id="top">
@@ -148,7 +148,7 @@
     <div id="header-bar" style="width: 100%; max-width: 1360px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-radius: 999px; padding: 6px 12px 6px 20px; box-shadow: 0 4px 24px rgba(30,50,90,0.08); border: 1px solid oklch(0.93 0.01 250);">
 
       <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; background: transparent; border-radius: 12px; padding: 0px 4px;">
-        <a href="#top" aria-label="MazurEstate — strona główna" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
+        <a href="/ru/#top" aria-label="MazurEstate — strona główna" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
           <img src="assets/images/mazur-estate-logo-288.webp" alt="MazurEstate" width="72" height="72" style="height: 72px; width: auto; object-fit: contain; background: transparent; mix-blend-mode: normal;" onerror="this.style.display='none'; this.nextSibling.style.display='flex';" decoding="async">
           <div style="display: none; align-items: center; gap: 8px;">
             <div style="width: 34px; height: 34px; border-radius: 10px; background: oklch(0.5 0.14 250); display: flex; align-items: center; justify-content: center;">
@@ -164,13 +164,13 @@
       </button>
 
       <nav id="main-nav" style="display: flex; align-items: center; gap: 0px;">
-        <a href="#categories" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Выбрать недвижимость</a>
-        <a href="doradztwo/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Консультации</a>
+        <a href="/ru/#categories" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Выбрать недвижимость</a>
+        <a href="/ru/doradztwo/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Консультации</a>
 
-        <a href="#why-us" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Почему мы</a>
+        <a href="/ru/#why-us" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Почему мы</a>
 
-        <a href="dla-deweloperow/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Для застройщиков</a>
-        <a href="kim-jestesmy/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">О нас</a>
+        <a href="/ru/dla-deweloperow/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Для застройщиков</a>
+        <a href="/ru/kim-jestesmy/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">О нас</a>
         <a href="tel:+48503937749" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Контакты</a>
       </nav>
 
@@ -204,11 +204,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round"></path></svg>
         </button>
       </div>
-      <a href="#categories" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Выбрать недвижимость</a>
-      <a href="doradztwo/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Консультации</a>
-      <a href="#why-us" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Почему мы</a>
-      <a href="dla-deweloperow/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Для застройщиков</a>
-      <a href="kim-jestesmy/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">О нас</a>
+      <a href="/ru/#categories" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Выбрать недвижимость</a>
+      <a href="/ru/doradztwo/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Консультации</a>
+      <a href="/ru/#why-us" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Почему мы</a>
+      <a href="/ru/dla-deweloperow/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Для застройщиков</a>
+      <a href="/ru/kim-jestesmy/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">О нас</a>
       <a class="mobile-menu-contact-link" href="tel:+48503937749" onclick="{{ toggleMobileMenu }}" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250);">Контакты</a>
       <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
         <a class="mobile-menu-direct-call" href="tel:+48503937749" style="flex: 1; text-align: center; padding: 12px; border-radius: 999px; border: 1px solid oklch(0.9 0.01 250); font-size: 13px; font-weight: 700; color: oklch(0.32 0.02 250);">+48 503 937 749</a>
@@ -239,7 +239,7 @@
           Просматривайте актуальные предложения продажи и аренды при поддержке опытных консультантов. Мы поможем найти пространство для жизни, развития бизнеса или надёжной инвестиции.
         </p>
         <div style="display: flex; align-items: center; gap: 28px;">
-          <a href="#categories" class="me-cta me-cta-light">Посмотреть предложения</a>
+          <a href="/ru/#categories" class="me-cta me-cta-light">Посмотреть предложения</a>
         </div>
       </div>
 
@@ -318,7 +318,7 @@
             <button id="featured-prev" type="button" aria-label="Poprzednie oferty" disabled="">←</button>
             <button id="featured-next" type="button" aria-label="Następne oferty">→</button>
           </div>
-          <a id="featured-all" class="me-cta me-cta-outline" href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz">Zobacz wszystkie oferty →</a>
+          <a id="featured-all" class="me-cta me-cta-outline" href="/ru/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz">Zobacz wszystkie oferty →</a>
         </div>
       </div>
       <div id="featured-grid" class="featured-grid" role="region" aria-label="Wybrane oferty" tabindex="0"></div>
@@ -533,10 +533,10 @@
         <div>
           <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Навигация</h4>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a href="#categories" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Выбрать недвижимость</a>
-            <a href="doradztwo/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Консультации</a>
-            <a href="kim-jestesmy/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">О нас</a>
-            <a href="dla-deweloperow/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Для застройщиков</a>
+            <a href="/ru/#categories" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Выбрать недвижимость</a>
+            <a href="/ru/doradztwo/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Консультации</a>
+            <a href="/ru/kim-jestesmy/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">О нас</a>
+            <a href="/ru/dla-deweloperow/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Для застройщиков</a>
             <a href="tel:+48503937749" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Контакты</a>
           </div>
         </div>
@@ -544,22 +544,22 @@
         <div>
           <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Предложения</h4>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Квартиры</a>
-            <a href="wyniki-wyszukiwania/?type=domy&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Дома</a>
-            <a href="wyniki-wyszukiwania/?type=dzialki&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Участки</a>
-            <a href="wyniki-wyszukiwania/?type=lokale&amp;transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Коммерческие помещения</a>
+            <a href="/ru/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Квартиры</a>
+            <a href="/ru/wyniki-wyszukiwania/?type=domy&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Дома</a>
+            <a href="/ru/wyniki-wyszukiwania/?type=dzialki&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Участки</a>
+            <a href="/ru/wyniki-wyszukiwania/?type=lokale&amp;transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Коммерческие помещения</a>
           </div>
         </div>
 
         <div>
           <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Проекты</h4>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a data-seo-service="mieszkanie-pod-wynajem/" href="mieszkanie-pod-wynajem/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Покупка квартиры для аренды в Варшаве</a>
-            <a href="wyniki-wyszukiwania/?transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Аренда</a>
-            <a href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Продажа квартир</a>
-            <a data-seo-service="lokal-medyczny/" href="lokal-medyczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Помещение для медицинского кабинета в Варшаве</a>
-            <a data-seo-service="lokal-gastronomiczny/" href="lokal-gastronomiczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Помещение для ресторана, кафе и бара в Варшаве</a>
-            <a data-seo-service="grunt-pod-budowe/" href="grunt-pod-budowe/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Покупка и проверка земли под застройку</a>
+            <a data-seo-service="mieszkanie-pod-wynajem/" href="/ru/mieszkanie-pod-wynajem/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Покупка квартиры для аренды в Варшаве</a>
+            <a href="/ru/wyniki-wyszukiwania/?transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Аренда</a>
+            <a href="/ru/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Продажа квартир</a>
+            <a data-seo-service="lokal-medyczny/" href="/ru/lokal-medyczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Помещение для медицинского кабинета в Варшаве</a>
+            <a data-seo-service="lokal-gastronomiczny/" href="/ru/lokal-gastronomiczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Помещение для ресторана, кафе и бара в Варшаве</a>
+            <a data-seo-service="grunt-pod-budowe/" href="/ru/grunt-pod-budowe/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Покупка и проверка земли под застройку</a>
           </div>
         </div>
 
@@ -576,9 +576,9 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px;">
         <span style="font-size: 13px; color: rgba(255,255,255,0.45);">© 2026 MazurEstate. Все права защищены.</span>
         <div style="display: flex; gap: 24px;">
-          <a href="polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Политика конфиденциальности</a>
-          <a href="polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Файлы cookie</a>
-          <a href="regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Правила</a>
+          <a href="/ru/polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Политика конфиденциальности</a>
+          <a href="/ru/polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Файлы cookie</a>
+          <a href="/ru/regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Правила</a>
         </div>
       </div>
     </div>

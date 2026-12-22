@@ -37,7 +37,10 @@
     let schema = document.getElementById('seo-structured-data');
     if (!schema) { schema=document.createElement('script'); schema.id='seo-structured-data'; schema.type='application/ld+json'; document.head.appendChild(schema); }
     const businessId=config.base+'#business';
-    const graph=[{'@type':'RealEstateAgent','@id':businessId,name:'MazurEstate',url:config.base,telephone:'+48503937749',email:'info@mazurestate.pl',areaServed:{'@type':'City',name:'Warszawa'},contactPoint:{'@type':'ContactPoint',contactType:'customer service',telephone:'+48503937749',availableLanguage:config.languages}},
+    const graph=[{'@type':'RealEstateAgent','@id':businessId,name:'MazurEstate',legalName:'Mazur Estate Aliaksandr Mazur',url:config.base,logo:config.base+'assets/images/mazur-estate-logo-transparent.png',image:config.base+'assets/images/mazur-estate-logo-transparent.png',telephone:'+48503937749',email:'info@mazurestate.pl',taxID:'9512551274',
+      address:{'@type':'PostalAddress',streetAddress:'ul. Franciszka Klimczaka 10A, lok. 5',postalCode:'02-797',addressLocality:'Warszawa',addressRegion:'mazowieckie',addressCountry:'PL'},
+      geo:{'@type':'GeoCoordinates',latitude:52.1627299,longitude:21.0771852},hasMap:'https://www.google.com/maps/place/Mazur+Estate/@52.1627299,21.0771852,17z',
+      sameAs:['https://www.facebook.com/MazurEstate','https://www.instagram.com/mazurestate'],knowsLanguage:config.languages,areaServed:{'@type':'City',name:'Warszawa'},contactPoint:{'@type':'ContactPoint',contactType:'customer service',telephone:'+48503937749',availableLanguage:config.languages}},
       {'@type':'WebSite','@id':config.base+'#website',url:config.base,name:'MazurEstate',publisher:{'@id':businessId},inLanguage:config.languages},
       {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description:page.descriptions[lang],inLanguage:lang,isPartOf:{'@id':config.base+'#website'},about:{'@id':businessId}}];
     if(page.service) graph.push({'@type':'Service','@id':canonical+'#service',name:page.names[lang],description:page.descriptions[lang],url:canonical,provider:{'@id':businessId}});

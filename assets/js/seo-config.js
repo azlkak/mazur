@@ -16,7 +16,7 @@ window.MAZUR_SEO = {
         "ru": "Агентство недвижимости в Варшаве"
       },
       "descriptions": {
-        "pl": "Sprzedaż, zakup, wynajem i zarządzanie nieruchomościami w Warszawie. Obsługa w języku polskim, angielskim, ukraińskim i rosyjskim.",
+        "pl": "Agencja nieruchomości w Warszawie: sprzedaż, zakup, wynajem i zarządzanie mieszkaniami, domami, działkami i lokalami. Obsługa w 4 językach.",
         "en": "Property sales, purchases, rentals and management in Warsaw. Service in Polish, English, Ukrainian and Russian.",
         "uk": "Продаж, купівля, оренда та управління нерухомістю у Варшаві. Обслуговування польською, англійською, українською й російською.",
         "ru": "Продажа, покупка, аренда и управление недвижимостью в Варшаве. Обслуживание на польском, английском, украинском и русском."
@@ -186,16 +186,16 @@ window.MAZUR_SEO = {
     },
     "lokale-komercyjne/": {
       "names": {
-        "pl": "Lokale komercyjne Warszawa — najem i zakup",
+        "pl": "Agencja nieruchomości komercyjnych Warszawa — lokale",
         "en": "Commercial property in Warsaw — rent and purchase",
         "uk": "Комерційні приміщення у Варшаві — оренда й купівля",
         "ru": "Коммерческие помещения в Варшаве — аренда и покупка"
       },
       "descriptions": {
-        "pl": "Lokale komercyjne Warszawa — najem i zakup. Poznaj zakres usług i zasady współpracy z MazurEstate.",
-        "en": "Commercial property in Warsaw — rent and purchase. Explore services and how to work with MazurEstate.",
-        "uk": "Комерційні приміщення у Варшаві — оренда й купівля. Дізнайтеся про послуги й умови співпраці з MazurEstate.",
-        "ru": "Коммерческие помещения в Варшаве — аренда и покупка. Узнайте об услугах и условиях сотрудничества с MazurEstate."
+        "pl": "Najem i zakup lokali komercyjnych w Warszawie. Dobieramy lokal do profilu działalności, porównujemy koszty i lokalizacje, pomagamy negocjować umowę.",
+        "en": "Rent or buy commercial property in Warsaw. We match premises to your business, compare costs and locations, and help negotiate lease or purchase terms.",
+        "uk": "Оренда й купівля комерційних приміщень у Варшаві. Підбираємо приміщення під Ваш бізнес, порівнюємо витрати й локації та допомагаємо узгодити умови договору.",
+        "ru": "Аренда и покупка коммерческих помещений в Варшаве. Подбираем помещение под ваш бизнес, сравниваем расходы и локации и помогаем согласовать условия договора."
       },
       "index": true,
       "service": true
