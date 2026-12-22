@@ -79,7 +79,7 @@ for route, page in pages.items():
         routing_version = '20261013-template-links' if route == '' else '20261006-offer-translation'
         tags += [f'<script src="{prefix}assets/js/language-routing.js?v={routing_version}"></script>',
                  f'<script src="{prefix}assets/js/seo-config.js"></script>',
-                 f'<script src="{prefix}assets/js/seo.js?v=20261006-offer-translation"></script>', '<!-- SEO END -->']
+                 f'<script src="{prefix}assets/js/seo.js?v=20261222-business-schema"></script>', '<!-- SEO END -->']
         return '\n'.join(tags)
     source = source.replace('</head>', '\n' + seo_tags('pl') + '\n</head>', 1)
     # Preserve existing geometry and copy; defer only below-the-fold static images.
