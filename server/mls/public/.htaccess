@@ -1,4 +1,10 @@
 RewriteEngine On
+# One host for search engines: www.mazurestate.pl -> mazurestate.pl (301).
+# THE_REQUEST keeps the visitor's path after the root rewrite into site-live/;
+# the query string is appended by Apache.
+RewriteCond %{HTTP_HOST} ^www\.mazurestate\.pl$ [NC]
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/[^\s?]*)
+RewriteRule ^ https://mazurestate.pl%1 [R=301,L,NE]
 RewriteRule ^(?:(?:en|uk|ru)/)?wyniki-wyszukiwania/(?:index\.html)?$ wyniki-wyszukiwania/index.php [L]
 RewriteRule ^sitemap-oferty\.xml$ sitemap-oferty.php [L]
 
