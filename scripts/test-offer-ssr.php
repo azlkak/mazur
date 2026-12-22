@@ -49,7 +49,7 @@ expectOffer(($listing['@type'] ?? '') === 'RealEstateListing' && $listing['provi
 expectOffer($listing['offers']['price'] === 1234567 || $listing['offers']['price'] === 1234567.0, 'JSON-LD price');
 expectOffer($listing['offers']['priceCurrency'] === 'PLN' && str_ends_with($listing['offers']['businessFunction'], '#Sell'), 'JSON-LD currency and sale');
 expectOffer($listing['mainEntity']['@type'] === 'Apartment' && $listing['mainEntity']['floorSize']['value'] === 61.5 && $listing['mainEntity']['numberOfRooms'] === 3, 'JSON-LD apartment, area and rooms');
-expectOffer($listing['mainEntity']['address']['addressLocality'] === 'Warszawa' && $listing['datePosted'] === '2026-12-01', 'JSON-LD address and date');
+expectOffer($listing['mainEntity']['address']['addressLocality'] === 'Warszawa' && !isset($listing['datePosted']), 'JSON-LD address; no datePosted from the export time');
 $rent = offerRender(['transaction' => 'wynajem', 'price' => 0.0, 'type' => 'Dom'] + $base, offerTemplate('pl'));
 preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $rent, $ld);
 $rentListing = json_decode($ld[1], true);

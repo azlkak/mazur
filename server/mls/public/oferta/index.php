@@ -137,8 +137,7 @@ function offerRender(array $offer, string $template, array $context = []): strin
         $schema['primaryImageOfPage'] = $mainImage;
         $schema['image'] = array_values(array_slice(array_map('strval', $images), 0, 10));
     }
-    $posted = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', (string)($offer['exportedAt'] ?? ''), new DateTimeZone('UTC'));
-    if ($posted !== false) $schema['datePosted'] = $posted->format('Y-m-d');
+    // No datePosted: source_export_at changes on every re-export, so it is not a publication date.
     $schema['provider'] = ['@id' => 'https://mazurestate.pl/#business'];
     $address = ['@type' => 'PostalAddress', 'addressCountry' => 'PL'];
     if ($city !== '') $address['addressLocality'] = $city;
