@@ -10,6 +10,9 @@ RewriteRule ^(?:(?:en|uk|ru)/)?wyniki-wyszukiwania/(?:index\.html)?$ wyniki-wysz
 RewriteCond %{QUERY_STRING} (?:^|&)id=[^&]
 RewriteRule ^(en|uk|ru)/oferta/(?:index\.html)?$ oferta/index.php?ssr_lang=$1 [QSA,L]
 RewriteRule ^sitemap-oferty\.xml$ sitemap-oferty.php [L]
+# Location pages (texts and slugs: api/location-content.php).
+RewriteRule ^(?:(?:en|uk|ru)/)?mieszkania-na-sprzedaz-(?:mokotow|srodmiescie|wola|praga-poludnie|ochota|wilanow)(?:/(?:index\.html)?)?$ lokalizacje/index.php [L]
+RewriteRule ^sitemap-lokalizacje\.xml$ sitemap-lokalizacje.php [L]
 
 <IfModule mod_headers.c>
   SetEnvIfNoCase Host "^(?!((www\.)?mazurestate\.pl)$).+" MAZUR_STAGE=1
