@@ -1,5 +1,8 @@
 RewriteEngine On
 RewriteRule ^(?:(?:en|uk|ru)/)?wyniki-wyszukiwania/(?:index\.html)?$ wyniki-wyszukiwania/index.php [L]
+# Language copies of an offer get the translated title and description in the HTML.
+RewriteCond %{QUERY_STRING} (?:^|&)id=[^&]
+RewriteRule ^(en|uk|ru)/oferta/(?:index\.html)?$ oferta/index.php?ssr_lang=$1 [QSA,L]
 RewriteRule ^sitemap-oferty\.xml$ sitemap-oferty.php [L]
 
 <IfModule mod_headers.c>

@@ -169,8 +169,10 @@ async function loadOffer(){
   if(!id){showUnavailable(offerUi[lang].missingId,lang);return}
   try{
     const serverSeed=document.getElementById('server-offer');
+    // The server renders /en|uk|ru/oferta/ in its own language, so its seed is complete.
+    const seedLanguage=serverSeed?.dataset.lang||'pl',seedComplete=Boolean(serverSeed)&&seedLanguage===lang;
     let payload;
-    if(serverSeed&&lang==='pl'){
+    if(seedComplete){
       payload=JSON.parse(serverSeed.textContent);
     }else{
       try{
@@ -180,7 +182,7 @@ async function loadOffer(){
       }catch(error){if(!serverSeed)throw error;payload=JSON.parse(serverSeed.textContent)}
     }
     if(!payload.offer||String(payload.offer.id)!==id)throw new Error(offerUi[lang].unavailable);
-    if(lang!=='pl'){
+    if(lang!=='pl'&&!seedComplete){
       try{
         const featureResponse=await fetch(`/oferta/?id=${encodeURIComponent(id)}&format=features`,{headers:{Accept:'application/json'}});
         if(featureResponse.ok){
