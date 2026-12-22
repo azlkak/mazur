@@ -34,6 +34,8 @@ jobs:
           node --check oferta/script.js
           node --check wyniki-wyszukiwania/script.js
           node --check assets/js/seo.js
+          node --check assets/js/compact-search.js
+          node --check assets/js/category-offers.js
           node --check assets/js/language-routing.js
           node --test scripts/test-polish-offer-routing.mjs scripts/test-prerender-category-pages.mjs scripts/test-prerender-home-shell.mjs
           python3 scripts/check-language-routes.py
