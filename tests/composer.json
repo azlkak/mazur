@@ -1,0 +1,15 @@
+{
+    "name": "azlkak/mazur-tests",
+    "description": "Development-only PHPUnit suite for the MLS/EstiCRM importers and the integration monitor. Never deployed.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
