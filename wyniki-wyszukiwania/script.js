@@ -251,6 +251,18 @@
     pagination.innerHTML=`${currentPage>1?`<a class="page-button" data-page="${currentPage-1}" href="${pageUrl(currentPage-1)}" aria-label="${t.prevPage}">‹</a>`:''}${pageLinks}${currentPage<pages?`<a class="page-button" data-page="${currentPage+1}" href="${pageUrl(currentPage+1)}" aria-label="${t.nextPage}">›</a>`:''}`;
   }
   function card(o){const gi=galleryIndex[o.id]||0;const offerHref=`/oferta/?id=${encodeURIComponent(o.id)}`;return `<article class="offer-card" data-offer-card="${escapeHtml(o.id)}">${galleryController?galleryController.markup(o):`<div class="gallery" data-offer="${escapeHtml(o.id)}"><img src="${escapeHtml(o.gallery[gi])}" alt="${escapeHtml(o.title)}"><button class="gallery-arrow prev" data-gallery="prev" data-id="${escapeHtml(o.id)}" aria-label="${t.prevPhoto}">‹</button><button class="gallery-arrow next" data-gallery="next" data-id="${escapeHtml(o.id)}" aria-label="${t.nextPhoto}">›</button><div class="gallery-dots">${o.gallery.map((_,i)=>`<span class="${i===gi?'active':''}"></span>`).join('')}</div><span class="gallery-count">▣ ${gi+1}/${o.gallery.length}</span></div>`}<div class="offer-content"><div class="offer-top"><div><span class="price">${money(o.price)}</span><span class="unit-price">${unit(o)}</span></div><button class="favorite" aria-label="${t.favorite}">♡</button></div><h2 lang="${escapeHtml(o.titleLanguage)}"><a data-canonical-offer href="${escapeHtml(offerHref)}">${escapeHtml(o.title)}</a></h2><p class="address">${escapeHtml(o.location)}</p><div class="details"><span class="detail"><i class="detail-icon">⌂</i>${escapeHtml(o.rooms)}</span><span class="detail"><i class="detail-icon">↗</i>${escapeHtml(o.area)} m²</span><span class="detail"><i class="detail-icon">▦</i>${escapeHtml(o.floor)}</span></div><div class="offer-footer"><span class="offer-kind">${typeLabels[type]} ${transactionLabel}</span></div></div></article>`}
+  // Hostinger answers 429 after about ten quick requests, photos included. A photo that did not
+  // load gets one more try, then the category picture. Image errors do not bubble, so listen in capture.
+  list.addEventListener('error',event=>{
+    const image=event.target;
+    if(image.tagName!=='IMG'||!image.closest('.gallery'))return;
+    const src=image.getAttribute('src'),fallback=fallbackImages[type];
+    if(src===fallback)return;
+    if(image.dataset.retried===src){image.src=fallback;return}
+    image.dataset.retried=src;
+    // Spread the retries, so that they do not run into the limit together.
+    setTimeout(()=>{if(image.isConnected&&image.getAttribute('src')===src)image.src=src},4000+Math.random()*2000);
+  },true);
   let swipeStart=null,swipeClickUntil=0;
   list.addEventListener('touchstart',e=>{const gallery=e.target.closest('.gallery[data-offer]');swipeStart=gallery&&e.touches.length===1?{id:gallery.dataset.offer,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
   list.addEventListener('touchend',e=>{if(!swipeStart||!e.changedTouches.length)return;const start=swipeStart;swipeStart=null;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.25)return;swipeClickUntil=Date.now()+500;const offer=offers.find(item=>String(item.id)===start.id);if(!offer)return;const delta=dx<0?1:-1;if(galleryController)void galleryController.step(offer,delta,list);else{galleryIndex[start.id]=((galleryIndex[start.id]||0)+delta+offer.gallery.length)%offer.gallery.length;render()}},{passive:true});
