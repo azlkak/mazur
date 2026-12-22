@@ -24,3 +24,25 @@ test('inserts markup and marks the language', () => {
 test('property-page.js keeps prerendered markup for the same language only', () => {
   assert.match(source, /if \(document\.body\.dataset\.prerendered !== lang\) document\.body\.innerHTML = /);
 });
+
+test('has the search and the offers section preset to the category', () => {
+  for (const [lang, prefix] of [['pl', ''], ['en', '/en'], ['uk', '/uk'], ['ru', '/ru']]) {
+    for (const [type, route, transaction] of [['domy', 'domy', 'sprzedaz'], ['dzialki', 'dzialki', 'sprzedaz'], ['mieszkania', 'mieszkania', 'sprzedaz'], ['lokale', 'lokale-komercyjne', 'wynajem']]) {
+      const markup = renderCategory(source, { lang, type, route });
+      assert.ok(markup.includes(`data-compact-search="${type}" data-transaction="${transaction}"`), `${lang}/${route} search`);
+      assert.ok(markup.includes(`id="category-offers" data-type="${type}" data-transaction="${transaction}"`), `${lang}/${route} offers`);
+      assert.ok(markup.includes(`href="${prefix}/wyniki-wyszukiwania/?type=${type}&transaction=${transaction}"`), `${lang}/${route} link to all offers`);
+      assert.ok(!markup.includes('undefined'), `${lang}/${route} has every text`);
+    }
+  }
+});
+
+test('each category page loads the search with its own type', async () => {
+  for (const [type, route] of [['domy', 'domy'], ['dzialki', 'dzialki'], ['mieszkania', 'mieszkania'], ['lokale', 'lokale-komercyjne']]) {
+    for (const lang of ['', 'en/', 'uk/', 'ru/']) {
+      const html = await readFile(new URL(`../${lang}${route}/index.html`, import.meta.url), 'utf8');
+      assert.match(html, new RegExp(`compact-search\\.js[^>]*data-search-type="${type}"`), `${lang}${route}`);
+      assert.match(html, /category-offers\.js/, `${lang}${route}`);
+    }
+  }
+});
