@@ -42,6 +42,19 @@ expectOffer(offerSeed($pl)['lang'] === 'pl' && offerSeed($pl)['payload']['offer'
 $plOnly = offerRender($base, offerTemplate('pl'));
 expectOffer(!str_contains($plOnly, 'hreflang'), 'No hreflang when an offer has no translations');
 
+// Structured data: a listing with price, area and the agency as provider.
+preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $pl, $ld);
+$listing = json_decode($ld[1] ?? 'null', true);
+expectOffer(($listing['@type'] ?? '') === 'RealEstateListing' && $listing['provider']['@id'] === 'https://mazurestate.pl/#business', 'Offer JSON-LD is a RealEstateListing from the agency');
+expectOffer($listing['offers']['price'] === 1234567 || $listing['offers']['price'] === 1234567.0, 'JSON-LD price');
+expectOffer($listing['offers']['priceCurrency'] === 'PLN' && str_ends_with($listing['offers']['businessFunction'], '#Sell'), 'JSON-LD currency and sale');
+expectOffer($listing['mainEntity']['@type'] === 'Apartment' && $listing['mainEntity']['floorSize']['value'] === 61.5 && $listing['mainEntity']['numberOfRooms'] === 3, 'JSON-LD apartment, area and rooms');
+expectOffer($listing['mainEntity']['address']['addressLocality'] === 'Warszawa' && $listing['datePosted'] === '2026-12-01', 'JSON-LD address and date');
+$rent = offerRender(['transaction' => 'wynajem', 'price' => 0.0, 'type' => 'Dom'] + $base, offerTemplate('pl'));
+preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $rent, $ld);
+$rentListing = json_decode($ld[1], true);
+expectOffer(!isset($rentListing['offers']) && $rentListing['mainEntity']['@type'] === 'SingleFamilyResidence', 'No Offer without a price; house type');
+
 // English page with a published translation.
 $en = $base;
 $en['title'] = 'Three-room apartment with balcony';

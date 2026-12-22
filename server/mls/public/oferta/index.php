@@ -67,6 +67,15 @@ function offerCopy(string $lang): array
     return $copy[$lang] ?? $copy['pl'];
 }
 
+/** schema.org type for the CRM property type (Polish names from MLS/EstiCRM). */
+function offerSchemaType(string $kind): string
+{
+    $name = mb_strtolower($kind, 'UTF-8');
+    if (str_contains($name, 'mieszkan') || str_contains($name, 'apartament')) return 'Apartment';
+    if (str_contains($name, 'dom')) return 'SingleFamilyResidence';
+    return 'Place';
+}
+
 function offerUrl(string $id, string $lang): string
 {
     return 'https://mazurestate.pl/' . ($lang === 'pl' ? '' : $lang . '/') . 'oferta/?id=' . rawurlencode($id);
@@ -116,7 +125,7 @@ function offerRender(array $offer, string $template, array $context = []): strin
     $mainImage = (string)($images[0] ?? '');
     $schema = [
         '@context' => 'https://schema.org',
-        '@type' => 'WebPage',
+        '@type' => 'RealEstateListing',
         '@id' => $canonical . '#webpage',
         'url' => $canonical,
         'name' => $title . ' | MazurEstate',
@@ -124,7 +133,31 @@ function offerRender(array $offer, string $template, array $context = []): strin
         'inLanguage' => $translated ? $lang : 'pl',
         'isPartOf' => ['@id' => 'https://mazurestate.pl/#website'],
     ];
-    if ($mainImage !== '') $schema['primaryImageOfPage'] = $mainImage;
+    if ($mainImage !== '') {
+        $schema['primaryImageOfPage'] = $mainImage;
+        $schema['image'] = array_values(array_slice(array_map('strval', $images), 0, 10));
+    }
+    $posted = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', (string)($offer['exportedAt'] ?? ''), new DateTimeZone('UTC'));
+    if ($posted !== false) $schema['datePosted'] = $posted->format('Y-m-d');
+    $schema['provider'] = ['@id' => 'https://mazurestate.pl/#business'];
+    $address = ['@type' => 'PostalAddress', 'addressCountry' => 'PL'];
+    if ($city !== '') $address['addressLocality'] = $city;
+    if ($province !== '') $address['addressRegion'] = mb_strtolower($province, 'UTF-8');
+    $place = ['@type' => offerSchemaType($kind), 'name' => $title, 'address' => $address];
+    if ($area > 0) $place['floorSize'] = ['@type' => 'QuantitativeValue', 'value' => $area, 'unitCode' => 'MTK'];
+    if ((int)$offer['rooms'] > 0 && $kind !== 'Działka') $place['numberOfRooms'] = (int)$offer['rooms'];
+    $schema['mainEntity'] = $place;
+    if ((float)$offer['price'] > 0) {
+        $schema['offers'] = [
+            '@type' => 'Offer',
+            'price' => (float)$offer['price'],
+            'priceCurrency' => $currency,
+            'businessFunction' => 'http://purl.org/goodrelations/v1#' . ($offer['transaction'] === 'wynajem' ? 'LeaseOut' : 'Sell'),
+            'availability' => 'https://schema.org/InStock',
+            'url' => $canonical,
+            'seller' => ['@id' => 'https://mazurestate.pl/#business'],
+        ];
+    }
     // Untranslated language copies stay out of the index and point at the Polish original.
     $alternates = '';
     if ($translated && count($languages) > 1) {
@@ -150,7 +183,7 @@ function offerRender(array $offer, string $template, array $context = []): strin
         . '</script>' . "\n"
         . '<script src="../assets/js/language-routing.js?v=20261006-offer-translation"></script>' . "\n"
         . '<script src="../assets/js/seo-config.js"></script>' . "\n"
-        . '<script src="../assets/js/seo.js?v=20261006-offer-translation"></script>' . "\n"
+        . '<script src="../assets/js/seo.js?v=20261222-business-schema"></script>' . "\n"
         . '<!-- SEO END -->';
     $count = 0;
     $template = preg_replace_callback('/<!-- SEO START -->.*?<!-- SEO END -->/s', static fn(): string => $seo, $template, 1, $count);
