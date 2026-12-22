@@ -6,6 +6,15 @@ Prywatna kopia dokumentacji do przekazania i utrzymania serwisu. Zawiera stan au
 
 ## Przegląd i indeks
 
+> **Aktualizacja 22.12.2026 — hosting frontendu.** Opisy poniżej pochodzą z audytu z 2.10.2026, gdy frontend publikował GitHub Pages. Od 3.10.2026 cały ruch `mazurestate.pl` obsługuje Hostinger (sprawdzone 22.12.2026: apex rozwiązuje się na adresy Hostinger, odpowiedź ma nagłówek `platform: hostinger`). Aktualny przepływ:
+>
+> - push do `main` → workflow `.github/workflows/hostinger-release.yml` (testy PHP, build `scripts/build-hostinger-site.py`, prerender tłumaczeń `scripts/prerender-translations.mjs`) → gałąź `hostinger-live` → Git auto-deployment Hostinger do `public_html/site-live/`. Wersja na produkcji: `https://mazurestate.pl/release.json` (`source_sha`).
+> - Root `.htaccess` (`server/mls/hostinger-root.htaccess`) kieruje apex/www do `site-live/`; `/api/` i host `api.mazurestate.pl` są wyłączone. `www.mazurestate.pl` dostaje 301 na apex (`site-live/.htaccess`).
+> - Build zawiera też PHP strony: `oferta/index.php` (oferty PL/EN/UK/RU renderowane na serwerze), `wyniki-wyszukiwania/index.php`, `sitemap-oferty.php`, `health.php` i biblioteki z listy `SERVER_FILES`. **API pod `api.mazurestate.pl` (`public_html/api/`) nadal wdraża się ręcznie.**
+> - GitHub Pages (`CNAME`, origin `azlkak.github.io` w CORS) zostaje tylko jako awaryjny punkt powrotu; szczegóły w `docs/deployment.md`.
+>
+> Zdania o GitHub Pages w rozdziałach niżej opisują stan z audytu i nie dotyczą bieżącej produkcji.
+
 ## MazurEstate — dokumentacja techniczna
 
 Stan audytu: **2 października 2026 r.** Punktem odniesienia dla kodu jest zdalny `azlkak/mazur`, `main` = `b365b4eca907fb4d8c593c76eb065cf1a3319664`. Ustalenia produkcyjne pochodzą z odczytowych operacji Hostinger Connector. Lokalna gałąź `main` ma dodatkowe, rozbieżne zmiany; nie jest dowodem stanu produkcji. Podczas audytu nie zmieniono produkcji, bazy, CRM, GitHuba ani harmonogramów.
@@ -20,7 +29,7 @@ Stan audytu: **2 października 2026 r.** Punktem odniesienia dla kodu jest zdaln
 
 ### Executive technical overview
 
-Statyczny, wielojęzyczny frontend jest utrzymywany w GitHubie. Domena główna ma rekordy wskazujące `azlkak.github.io`; repo zawiera `CNAME` i dokumentuje publikację z `main` przez GitHub Pages. Backend PHP i baza MySQL znajdują się na koncie Hostinger `u101822986`. Subdomena `api.mazurestate.pl` ma Hostingerowy document root `/home/u101822986/domains/mazurestate.pl/public_html`; publiczne pliki API są w `public_html/api/`. Prywatny importer i przechowywanie zdjęć mają być poza document root, w `domains/mazurestate.pl/mls/`; Connector nie pozwala odczytać tego katalogu, więc jego rzeczywistej zawartości nie zweryfikowano.
+Statyczny, wielojęzyczny frontend jest utrzymywany w GitHubie i od 3.10.2026 publikowany na Hostingerze przez workflow `Hostinger release` (gałąź `hostinger-live`, katalog `site-live/`). W czasie audytu (2.10.2026) domena wskazywała `azlkak.github.io` i publikował ją GitHub Pages. Backend PHP i baza MySQL znajdują się na koncie Hostinger `u101822986`. Subdomena `api.mazurestate.pl` ma Hostingerowy document root `/home/u101822986/domains/mazurestate.pl/public_html`; publiczne pliki API są w `public_html/api/`. Prywatny importer i przechowywanie zdjęć mają być poza document root, w `domains/mazurestate.pl/mls/`; Connector nie pozwala odczytać tego katalogu, więc jego rzeczywistej zawartości nie zweryfikowano.
 
 Produkcja ma dwa wpisy cron: MLS o pełnej godzinie i EstiCRM kwadrans po pełnej godzinie. To potwierdza **harmonogram**, nie skuteczność eksportu/importu. Ostatnie wyjście obu zadań dostępne przez Connector jest puste. Nie potwierdzono bieżącej zawartości tabel, ostatnich paczek, flagi w prywatnym `config.php` ani oferty `esti-215181`. Podobnie nie potwierdzono maksymalnego opóźnienia publikacji.
 
@@ -65,7 +74,7 @@ Connector Hostinger odczytuje `public_html`, metadane hostingu, PHP, bazy, DNS i
 
 ## Architektura i przepływ danych
 
-**POTWIERDZONE — produkcja:** DNS `@` i `www` wskazuje `azlkak.github.io`; `api` wskazuje Hostinger CDN; Hostinger rozpoznaje główną domenę i subdomenę API w koncie `u101822986`. **ZGODNE Z PRZESŁANKAMI:** frontend publikuje GitHub Pages z `main`, jak opisuje repo. Bez udanego odczytu HTTP nie traktujemy całej ścieżki jako przetestowanej end-to-end.
+**Stan z audytu 2.10.2026 (nieaktualne dla WWW, zob. aktualizację na początku):** DNS `@` i `www` wskazywał `azlkak.github.io`; `api` wskazuje Hostinger CDN; Hostinger rozpoznaje główną domenę i subdomenę API w koncie `u101822986`. **ZGODNE Z PRZESŁANKAMI:** frontend publikuje GitHub Pages z `main`, jak opisuje repo. Bez udanego odczytu HTTP nie traktujemy całej ścieżki jako przetestowanej end-to-end.
 
 ```mermaid
 flowchart LR
@@ -172,7 +181,7 @@ Migracje repo: `20260928_offer_locations.sql`, `20260929_featured_offers.sql`, `
 
 ### Frontend
 
-Repo opisuje przepływ: zmiana w gałęzi → testy i przegląd PR → merge do `main` → GitHub Pages → `mazurestate.pl`. DNS i `CNAME` są zgodne z tym modelem; ustawienie publikacji Pages i żywy render nie zostały niezależnie sprawdzone. Zmiana CSS/HTML w `main` nie aktualizuje Hostinger PHP. `scripts/prepare-seo.py` generuje ścieżki językowe, sitemap i metadane; przy zmianach tras należy uruchomić `scripts/check-language-routes.py`. Workflow `.github/workflows/description-checks.yml` testuje wskazane pliki formattera/importera i JS, nie cały frontend.
+Przepływ: zmiana w gałęzi → testy i przegląd PR → merge do `main` → workflow `Hostinger release` (testy, build, prerender tłumaczeń) → gałąź `hostinger-live` → Hostinger `public_html/site-live/` → `mazurestate.pl`. Zainstalowaną wersję pokazuje `/release.json`. Wdrożenie obejmuje PHP strony z listy `SERVER_FILES` w `scripts/build-hostinger-site.py`, ale nie API w `public_html/api/`. `scripts/prepare-seo.py` generuje ścieżki językowe, sitemap i metadane; przy zmianach tras należy uruchomić `scripts/check-language-routes.py`. Workflow `.github/workflows/description-checks.yml` testuje wskazane pliki formattera/importera i JS, nie cały frontend.
 
 ### Backend
 
@@ -182,7 +191,7 @@ Na Hostingerze API jest w `public_html/api/`, a importer według konfiguracji cr
 flowchart TD
   R[Zmiana w repo] --> T[Testy + review]
   T --> M[main]
-  M --> P[GitHub Pages — frontend]
+  M --> P[Hostinger release → site-live — frontend i PHP strony]
   M -. osobny, kontrolowany proces .-> B[Backup API/importera/DB]
   B --> D[Wdrożenie wybranych plików PHP i ewentualna migracja]
   D --> V[php -l, smoke test API, obrazów, formularza, cronów]
@@ -203,9 +212,9 @@ Zaakceptowany wygląd: 16 px, interlinia 1.75, nagłówki, akapity, listy, pogru
 
 Frontend korzysta z `descriptionDocument` (schemaVersion 1, language pl, blocks), a przy starym API albo nieprawidłowych blokach używa istniejącego `description`. Wybrane samodzielne etykiety PL i co najmniej dwa kolejne zgodne punktory tworzą nagłówki/listy. Kwoty, jednostki, negacje, dodatkowe koszty i zastrzeżenia nie są przepisywane.
 
-### GitHub Pages
+### Frontend (release na Hostinger)
 
-Publikacja `main` dostarcza `oferta/script.js`, `assets/js/offer-description.mjs` i `assets/css/offer-description.css`. Nie aktualizuje PHP na Hostingerze. Nie zmieniono galerii, parametrów, formularza ani tłumaczeń pozostałych części strony. Moduł nie blokuje wczytania oferty: do czasu jego załadowania dostępny jest zwykły opis. Po publikacji może być potrzebne odświeżenie z pominięciem pamięci podręcznej.
+Release z `main` dostarcza `oferta/script.js`, `assets/js/offer-description.mjs` i `assets/css/offer-description.css`. Nie aktualizuje API w `public_html/api/`. Nie zmieniono galerii, parametrów, formularza ani tłumaczeń pozostałych części strony. Moduł nie blokuje wczytania oferty: do czasu jego załadowania dostępny jest zwykły opis. Po publikacji może być potrzebne odświeżenie z pominięciem pamięci podręcznej.
 
 ### Hostinger — minimalna zmiana istniejącego API
 
@@ -398,9 +407,9 @@ Stan Hostinger Connector 02.10.2026:
 | Prywatne pliki | oczekiwana ścieżka `domains/mazurestate.pl/mls/`; **UNKNOWN / TO VERIFY** (poza zakresem przeglądarki plików Connectora) |
 | Baza | `u101822986_mls`, MySQL, około 197 MB zgłoszonego użycia, limit 3072 MB; zawartość tabel nieodczytana |
 | PHP | 8.3.33; `zip`, DOM, `nd_pdo_mysql`, GD i Imagick dostępne; strefa PHP `UTC` |
-| SSL na wpisach Hostinger | status `active`, przekierowanie HTTPS włączone; dotyczy konfiguracji Hostinger, nie potwierdza certyfikatu faktycznie serwowanego przez GitHub Pages |
+| SSL na wpisach Hostinger | status `active`, przekierowanie HTTPS włączone; od przełączenia na Hostinger (3.10.2026) certyfikat WWW serwuje Hostinger |
 
-DNS w strefie Hostinger: `@` (ALIAS) i `www` (CNAME) → `azlkak.github.io`; `api` (ALIAS) → `api.mazurestate.pl.cdn.hstgr.net`; `ftp` (A) → serwer Hostinger. Rekordy pocztowe Hostinger są obecne. Nie zapisujemy tutaj adresów właścicieli, haseł FTP ani tokenów. Bez bezpośredniego testu HTTP status i issuer certyfikatu użytkownika końcowego są **UNKNOWN / TO VERIFY**.
+DNS w strefie Hostinger w czasie audytu: `@` (ALIAS) i `www` (CNAME) → `azlkak.github.io` (nieaktualne: od 3.10.2026 apex wskazuje Hostinger); `api` (ALIAS) → `api.mazurestate.pl.cdn.hstgr.net`; `ftp` (A) → serwer Hostinger. Rekordy pocztowe Hostinger są obecne. Nie zapisujemy tutaj adresów właścicieli, haseł FTP ani tokenów. Bez bezpośredniego testu HTTP status i issuer certyfikatu użytkownika końcowego są **UNKNOWN / TO VERIFY**.
 
 Produkcja ma dwa crony, opisane w harmonogramach (rozdział: cron-jobs.md). `log_errors` w panelu PHP ma wartość `Off`; możliwe niezależne logi aplikacji i hostingu wymagają potwierdzenia. Mechanizm kopii DB i filesystemu, retencja, monitoring zasobów, faktyczna pojemność konta i wersja CLI PHP są **UNKNOWN / TO VERIFY**. Widoczne `public_html/default.php` i `default.php.old.php` nie są frontendem GitHub Pages.
 
@@ -489,7 +498,7 @@ Bez pobierania prawdziwego kodu sprawdź dozwolony adres w prywatnym `config.php
 
 ### Frontend po deployu nie wygląda na zaktualizowany
 
-Ustal commit, który jest na `main`, wynik workflow/Pages i ścieżkę `CNAME`; sprawdź URL kanoniczny, cache przeglądarki i wersjonowanie CSS/JS. GitHub Pages nie aktualizuje PHP na Hostingerze. Zmiany logo/paddingów mogą pojawić się niezależnie od prac backendowych.
+Porównaj commit na `main` z `source_sha` w `https://mazurestate.pl/release.json` i sprawdź wynik workflow `Hostinger release`; potem URL kanoniczny, cache przeglądarki (CDN Hostinger) i wersjonowanie CSS/JS. Release nie aktualizuje API w `public_html/api/`. Zmiany logo/paddingów mogą pojawić się niezależnie od prac backendowych.
 
 ### Importer przestał działać
 
@@ -511,7 +520,7 @@ Frontend nie wymaga buildu: strony `index.html` w katalogach usług i kategorii,
 
 Skrypty kontrolne w `scripts/`: test formattera PHP, test renderowania JS, test regionów importera, kontrola tras językowych i generator SEO. Workflow `.github/workflows/description-checks.yml` uruchamia PHP lint/testy i test JS przy zmianach wskazanych plików; **nie** jest automatycznym wdrożeniem backendu. `docs/description-formatting.md` i `docs/seo-plan.md` to wcześniejsza dokumentacja tematyczna. Testy nie obejmują pełnego systemu, integracji z żywą bazą ani przebiegów FTP.
 
-Frontendowy proces publikacji opisuje repo: zmiana → test → PR → `main` → GitHub Pages. Faktyczne ustawienie GitHub Pages i historia wdrożeń nie zostały odczytane przez Connector, więc etap ten jest **ZGODNY Z PRZESŁANKAMI**, nie niezależnie potwierdzony. Backend Hostinger ma osobne, ręczne wdrożenie; push do `main` nie zmienia plików PHP na serwerze.
+Proces publikacji frontendu: zmiana → test → PR → `main` → workflow `Hostinger release` → `site-live/` na Hostingerze (sprawdzone 22.12.2026 przez `/release.json`). API w `public_html/api/` i importer w prywatnym `mls/` mają osobne, ręczne wdrożenie; push do `main` ich nie zmienia.
 
 ---
 
