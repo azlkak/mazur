@@ -61,22 +61,12 @@
   let loadError=false;
   let loading=true;
   let availableLocations=[];
-  const offersPromise=(async()=>{try {
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),12000);
-    try {
-    const [response,locationsResponse]=await Promise.all([
-      fetch(`${apiUrl}?lang=${encodeURIComponent(lang)}`,{headers:{Accept:'application/json'},signal:controller.signal}),
-      fetch(locationsUrl,{headers:{Accept:'application/json'},signal:controller.signal}).catch(()=>null)
-    ]);
-    if(!response.ok)throw new Error('MLS API unavailable');
-    const payload=await response.json();
-    let locationRows=payload.offers;
-    if(locationsResponse?.ok){try{const index=await locationsResponse.json();if(Array.isArray(index.locations))locationRows=index.locations}catch(error){/* Keep the offer-list fallback. */}}
-    const cityMap=new Map();
-    locationRows.forEach(item=>{const city=String(item.city||'').trim(),district=String(item.district||'').trim();if(!city)return;const key=normalizeLocation(city);if(!cityMap.has(key))cityMap.set(key,{city,districts:new Set()});if(district)cityMap.get(key).districts.add(district)});
-    availableLocations=[...cityMap.values()].map(entry=>({city:entry.city,districts:[...entry.districts].sort((a,b)=>a.localeCompare(b,'pl'))})).sort((a,b)=>a.city.localeCompare(b.city,'pl'));
-    offers=payload.offers.map(item=>{
+  // offers.php filters, sorts and pages on the server; this page then holds one page
+  // of results. If it is unavailable (older backend), the full list from
+  // mls-test.php is filtered here exactly as before.
+  const pageApiUrl='https://api.mazurestate.pl/api/offers.php';
+  let serverPaging=false,total=0,serverPages=0;
+  const toOffer=item=>{
       const category=categoryFor(item.type);
       const itemTransaction=item.transaction==='wynajem'?'wynajem':'sprzedaz';
       const location=[item.city,item.district].filter(Boolean).join(', ');
@@ -86,12 +76,51 @@
       const floorRaw=String(item.floor??'').toLocaleLowerCase('pl');
       const floorNumber=/parter|ground/.test(floorRaw)?0:/^\d+$/.test(floorRaw)?Number(floorRaw):null;
       return {id:item.id,title:item.title,titleLanguage:item.titleLanguage||'pl',location,area:Number(item.area)||0,price:Number(item.price)||0,plotArea:Number(item.plotArea)||0,gallery,imageCount:item.imageCount,fallbackImage:fallbackImages[category]||images[0],hasPhotos:!!item.images?.length,rooms,roomsCount:Number(item.rooms)||0,floor,floorNumber,date:Date.parse(item.exportedAt)||0,category,transaction:itemTransaction};
-    }).filter(item=>item.category===type&&item.transaction===transaction&&normalizeLocation(item.location).includes(normalizeLocation(locationFilter))&&item.price>=minPrice&&item.price<=maxPrice&&item.area>=minArea&&item.area<=maxArea&&(!selectedRooms.length||type!=='mieszkania'||selectedRooms.some(count=>count===6?item.roomsCount>=6:item.roomsCount===count))&&(!selectedFloor||type!=='mieszkania'||(item.floorNumber!==null&&(selectedFloor==='4'?item.floorNumber>=4:item.floorNumber===Number(selectedFloor))))&&(!minUnitPrice||item.area>0&&item.price/item.area>=minUnitPrice)&&(!Number.isFinite(maxUnitPrice)||item.area>0&&item.price/item.area<=maxUnitPrice)&&(type!=='dzialki'||item.plotArea>=minPlot&&item.plotArea<=maxPlot)&&(!photosOnly||item.hasPhotos));
-    } finally {clearTimeout(timeout)}
-  } catch(error) {
-    loadError=true;
-    offers=[];
-  }})();
+    };
+  const matchesFilters=item=>item.category===type&&item.transaction===transaction&&normalizeLocation(item.location).includes(normalizeLocation(locationFilter))&&item.price>=minPrice&&item.price<=maxPrice&&item.area>=minArea&&item.area<=maxArea&&(!selectedRooms.length||type!=='mieszkania'||selectedRooms.some(count=>count===6?item.roomsCount>=6:item.roomsCount===count))&&(!selectedFloor||type!=='mieszkania'||(item.floorNumber!==null&&(selectedFloor==='4'?item.floorNumber>=4:item.floorNumber===Number(selectedFloor))))&&(!minUnitPrice||item.area>0&&item.price/item.area>=minUnitPrice)&&(!Number.isFinite(maxUnitPrice)||item.area>0&&item.price/item.area<=maxUnitPrice)&&(type!=='dzialki'||item.plotArea>=minPlot&&item.plotArea<=maxPlot)&&(!photosOnly||item.hasPhotos);
+  const filterKeys=['location','priceMin','priceMax','price','areaMin','areaMax','area','rooms','floor','unitMin','unitMax','plotMin','plotMax','photos'];
+  const loadLocations=(async()=>{
+    try{const response=await fetch(locationsUrl,{headers:{Accept:'application/json'}});if(!response.ok)return;const index=await response.json();if(Array.isArray(index.locations))setLocations(index.locations)}catch(error){/* The location menu stays empty; typing still filters. */}
+  })();
+  function setLocations(locationRows){
+    const cityMap=new Map();
+    locationRows.forEach(item=>{const city=String(item.city||'').trim(),district=String(item.district||'').trim();if(!city)return;const key=normalizeLocation(city);if(!cityMap.has(key))cityMap.set(key,{city,districts:new Set()});if(district)cityMap.get(key).districts.add(district)});
+    availableLocations=[...cityMap.values()].map(entry=>({city:entry.city,districts:[...entry.districts].sort((a,b)=>a.localeCompare(b,'pl'))})).sort((a,b)=>a.city.localeCompare(b.city,'pl'));
+  }
+  let fullCatalogue=null,requestSerial=0;
+  async function loadOffers(sortValue,count,page){
+    const serial=++requestSerial;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      if(!fullCatalogue){
+        try{
+          const query=new URLSearchParams({lang,type,transaction,sort:sortValue,perPage:String(count),page:String(page)});
+          filterKeys.forEach(key=>{const value=params.get(key);if(value)query.set(key,value)});
+          const response=await fetch(`${pageApiUrl}?${query}`,{headers:{Accept:'application/json'},signal:controller.signal});
+          if(!response.ok)throw new Error('Paged API unavailable');
+          const payload=await response.json();
+          if(!Array.isArray(payload.offers)||!Number.isInteger(payload.count))throw new Error('Paged API invalid');
+          if(serial!==requestSerial)return false;
+          serverPaging=true;total=payload.count;serverPages=payload.pages;currentPage=payload.page||1;
+          offers=payload.offers.map(toOffer);loadError=false;
+          return true;
+        }catch(error){if(serial!==requestSerial)return false;if(error.name==='AbortError')throw error}
+        const response=await fetch(`${apiUrl}?lang=${encodeURIComponent(lang)}`,{headers:{Accept:'application/json'},signal:controller.signal});
+        if(!response.ok)throw new Error('MLS API unavailable');
+        const payload=await response.json();
+        if(!availableLocations.length)setLocations(payload.offers);
+        fullCatalogue=payload.offers.map(toOffer).filter(matchesFilters);
+      }
+      if(serial!==requestSerial)return false;
+      serverPaging=false;offers=fullCatalogue;total=offers.length;loadError=false;
+      return true;
+    }catch(error){
+      if(serial!==requestSerial)return false;
+      loadError=true;offers=[];total=0;
+      return true;
+    }finally{clearTimeout(timeout)}
+  }
   const initialPage=Number(params.get('page'));
   let currentPage=Number.isInteger(initialPage)&&initialPage>0?initialPage:1;
   const serverRendered=!!document.head.querySelector('meta[name="mazur-search-ssr"]');
@@ -195,19 +224,19 @@
   document.getElementById('results-title').textContent=`${typeLabels[type]} ${transactionLabel}${locationFilter?` — ${locationFilter}`:''}`;
   const summary=document.getElementById('results-summary');
   const loadErrorText={pl:'Nie udało się pobrać ofert. Spróbuj ponownie za chwilę.',en:'Properties could not be loaded. Please try again shortly.',uk:'Не вдалося завантажити пропозиції. Спробуйте ще раз пізніше.',ru:'Не удалось загрузить предложения. Попробуйте ещё раз позже.'};
-  const updateSummary=()=>{summary.textContent=loading?advancedCopy.loading:loadError?loadErrorText[lang]:t.found.replace('{n}',offers.length)};
+  const updateSummary=()=>{summary.textContent=loading?advancedCopy.loading:loadError?loadErrorText[lang]:t.found.replace('{n}',total)};
   if(!serverRendered)updateSummary();
   const chips=[typeLabels[type],transactionLabel,locationFilter,params.get('priceMin')&&`${advancedCopy.price} ${advancedCopy.from} ${params.get('priceMin')} zł`,(params.get('priceMax')||params.get('price'))&&`${advancedCopy.price} ${advancedCopy.to} ${params.get('priceMax')||params.get('price')} zł`,(params.get('areaMin')||params.get('area'))&&`${advancedCopy.area} ${advancedCopy.from} ${params.get('areaMin')||params.get('area')} m²`,params.get('areaMax')&&`${advancedCopy.area} ${advancedCopy.to} ${params.get('areaMax')} m²`,selectedRooms.length&&`${selectedRooms.map(n=>n===6?'6+':n).join(', ')} ${advancedCopy.roomsChip}`,selectedFloor&&`${moreCopy.floor}: ${selectedFloor==='0'?moreCopy.ground:selectedFloor==='4'?moreCopy.higher:selectedFloor}`,params.get('unitMin')&&`${moreCopy.unitPrice} ${advancedCopy.from} ${params.get('unitMin')}`,params.get('unitMax')&&`${moreCopy.unitPrice} ${advancedCopy.to} ${params.get('unitMax')}`,params.get('plotMin')&&`${moreCopy.plot} ${advancedCopy.from} ${params.get('plotMin')} m²`,params.get('plotMax')&&`${moreCopy.plot} ${advancedCopy.to} ${params.get('plotMax')} m²`,photosOnly&&moreCopy.photos].filter(Boolean);
 
-  function ordered(){const data=[...offers];if(sort.value==='price-asc')data.sort((a,b)=>a.price-b.price);if(sort.value==='price-desc')data.sort((a,b)=>b.price-a.price);if(sort.value==='area-asc')data.sort((a,b)=>a.area-b.area);if(sort.value==='area-desc')data.sort((a,b)=>b.area-a.area);if(sort.value==='newest')data.sort((a,b)=>b.date-a.date);if(sort.value==='oldest')data.sort((a,b)=>a.date-b.date);return data}
+  function ordered(){const data=[...offers];if(serverPaging)return data;if(sort.value==='price-asc')data.sort((a,b)=>a.price-b.price);if(sort.value==='price-desc')data.sort((a,b)=>b.price-a.price);if(sort.value==='area-asc')data.sort((a,b)=>a.area-b.area);if(sort.value==='area-desc')data.sort((a,b)=>b.area-a.area);if(sort.value==='newest')data.sort((a,b)=>b.date-a.date);if(sort.value==='oldest')data.sort((a,b)=>a.date-b.date);return data}
   const escapeHtml=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
   document.getElementById('active-filters').innerHTML=chips.map(x=>`<span class="filter-chip">${escapeHtml(x)}</span>`).join('');
   function render(){
     if(loading){if(!serverRendered){list.innerHTML=`<p>${advancedCopy.loading}</p>`;pagination.innerHTML=''}return}
-    const count=Number(perPage.value),data=ordered(),pages=Math.ceil(data.length/count);
+    const count=Number(perPage.value),data=ordered(),pages=serverPaging?serverPages:Math.ceil(data.length/count);
     if(!pages){currentPage=1;list.innerHTML=`<p>${advancedCopy.empty}</p>`;pagination.innerHTML='';return}
     currentPage=Math.min(currentPage,pages);
-    list.innerHTML=data.slice((currentPage-1)*count,currentPage*count).map(card).join('');
+    list.innerHTML=(serverPaging?data:data.slice((currentPage-1)*count,currentPage*count)).map(card).join('');
     const pageUrl=n=>{const q=new URLSearchParams(location.search);q.set('type',type);q.set('transaction',transaction);if(n>1)q.set('page',String(n));else q.delete('page');return `${location.pathname}?${q.toString()}`};
     const pageNumbers=Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-currentPage)<=1);
     const pageLinks=pageNumbers.map((n,i)=>`${i&&n-pageNumbers[i-1]>1?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${n===currentPage?`<span class="page-button active" aria-current="page">${n}</span>`:`<a class="page-button" data-page="${n}" href="${pageUrl(n)}">${n}</a>`}`).join('');
@@ -219,13 +248,15 @@
   list.addEventListener('touchend',e=>{if(!swipeStart||!e.changedTouches.length)return;const start=swipeStart;swipeStart=null;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.25)return;swipeClickUntil=Date.now()+500;const offer=offers.find(item=>String(item.id)===start.id);if(!offer)return;const delta=dx<0?1:-1;if(galleryController)void galleryController.step(offer,delta,list);else{galleryIndex[start.id]=((galleryIndex[start.id]||0)+delta+offer.gallery.length)%offer.gallery.length;render()}},{passive:true});
   list.addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
   list.addEventListener('click',e=>{if(Date.now()<swipeClickUntil){e.preventDefault();return}const arrow=e.target.closest('[data-gallery]');if(arrow){const id=arrow.dataset.id,o=offers.find(x=>String(x.id)===id),delta=arrow.dataset.gallery==='next'?1:-1;if(!o)return;if(galleryController){void galleryController.step(o,delta,list);return}galleryIndex[id]=((galleryIndex[id]||0)+delta+o.gallery.length)%o.gallery.length;render();return}const fav=e.target.closest('.favorite');if(fav){fav.classList.toggle('active');fav.textContent=fav.classList.contains('active')?'♥':'♡';return}if(e.target.closest('a[href]'))return;const card=e.target.closest('[data-offer-card]');if(card)location.href=`/oferta/?id=${encodeURIComponent(card.dataset.offerCard)}`});
-  pagination.addEventListener('click',e=>{const link=e.target.closest('a[data-page]');if(link&&!loading){e.preventDefault();currentPage=Number(link.dataset.page);history.pushState(null,'',link.href);render();scrollTo({top:0,behavior:'smooth'})}});
-  window.addEventListener('popstate',()=>{const p=Number(new URLSearchParams(location.search).get('page'));currentPage=Number.isInteger(p)&&p>0?p:1;render()});
-  perPage.addEventListener('change',()=>{currentPage=1;render()});sort.addEventListener('change',()=>{currentPage=1;render()});
+  pagination.addEventListener('click',e=>{const link=e.target.closest('a[data-page]');if(link&&!loading){e.preventDefault();currentPage=Number(link.dataset.page);history.pushState(null,'',link.href);void refresh();scrollTo({top:0,behavior:'smooth'})}});
+  window.addEventListener('popstate',()=>{const p=Number(new URLSearchParams(location.search).get('page'));currentPage=Number.isInteger(p)&&p>0?p:1;void refresh()});
+  perPage.addEventListener('change',()=>{currentPage=1;void refresh()});sort.addEventListener('change',()=>{currentPage=1;void refresh()});
+  // Server paging asks for the new page; the full-list fallback only re-renders.
+  async function refresh(){if(serverPaging){list.setAttribute('aria-busy','true');const applied=await loadOffers(sort.value,Number(perPage.value),currentPage);list.removeAttribute('aria-busy');if(!applied)return;updateSummary()}render()}
   const picker=document.getElementById('language-picker');
   if(picker){const trigger=picker.querySelector('.language-trigger');trigger.addEventListener('click',()=>{const open=picker.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open))});picker.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{params.delete('lang');location.href=window.mazurLocalizedUrl(`../wyniki-wyszukiwania/?${params.toString()}`,button.dataset.lang)}));document.addEventListener('click',e=>{if(!picker.contains(e.target)){picker.classList.remove('open');trigger.setAttribute('aria-expanded','false')}})}
   render();
-  void offersPromise.then(()=>{if(loadError&&serverRendered)return;loading=false;updateSummary();render()});
+  void loadOffers(sort.value,Number(perPage.value),currentPage).then(()=>{if(loadError&&serverRendered)return;loading=false;updateSummary();render()});
   void galleryPromise.then(()=>{if(!loading)render()});
 })();
 
