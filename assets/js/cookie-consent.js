@@ -32,7 +32,7 @@
   }[['pl','en','uk','ru'].includes(lang)?lang:'pl'];
   const onHome=!location.pathname.split('/').filter(Boolean).at(-1)||location.pathname.endsWith('/mazur/')||location.pathname.endsWith('/index.html');
   const policy=`${onHome?'':'../'}polityka-cookies/?lang=${lang}`;
-  const banner=document.createElement('aside');
+  const banner=document.createElement('div');
   banner.className='cookie-consent';banner.setAttribute('role','dialog');banner.setAttribute('aria-label',copy[0]);
   banner.innerHTML=`<div class="cookie-consent__copy"><strong>${copy[0]}</strong><p>${copy[1]} <a href="${policy}">${copy[2]}</a></p></div><div class="cookie-consent__actions"><button type="button" data-cookie="reject">${copy[3]}</button><button type="button" data-cookie="accept">${copy[4]}</button></div>`;
   banner.addEventListener('click',event=>{const button=event.target.closest('[data-cookie]');if(!button)return;localStorage.setItem(key,button.dataset.cookie);updateAnalyticsConsent(button.dataset.cookie==='accept');window.dispatchEvent(new CustomEvent('mazurestate:cookie-consent',{detail:{choice:button.dataset.cookie}}));banner.remove()});

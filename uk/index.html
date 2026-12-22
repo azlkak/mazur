@@ -2,27 +2,195 @@
 <html lang="uk"><head><base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="script" href="assets/vendor/react-18.3.1.production.min.js">
-<link rel="preload" as="script" href="assets/vendor/react-dom-18.3.1.production.min.js">
+<link rel="preload" as="script" fetchpriority="low" href="assets/vendor/react-18.3.1.production.min.js">
+<link rel="preload" as="script" fetchpriority="low" href="assets/vendor/react-dom-18.3.1.production.min.js">
 <script>window.__resources = {
   'https://unpkg.com/react@18.3.1/umd/react.production.min.js': 'assets/vendor/react-18.3.1.production.min.js',
   'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': 'assets/vendor/react-dom-18.3.1.production.min.js'
 };</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="assets/images/hero-home-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/hero-home-desktop.webp" media="(min-width: 769px)" fetchpriority="high">
 
 <link rel="icon" type="image/png" href="assets/images/mazur-icon-48.png">
 <link rel="apple-touch-icon" href="assets/images/mazur-icon-180.png">
-<script src="assets/js/support.js?v=20261003-mobile-layout"></script>
-  <link rel="stylesheet" href="assets/css/cookie-consent.css">
-  <link rel="stylesheet" href="assets/css/contact-form.css?v=5">
-  <link rel="stylesheet" href="assets/css/featured-offers.css?v=20261003-swipe">
-  <link rel="stylesheet" href="assets/css/contact-options.css?v=7">
-<!-- Google tag (gtag.js) with Consent Mode -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-YQDFZ9T9DC"></script>
+  <!-- data-inline: scripts/prerender-home-shell.mjs puts these files into the page during the build. -->
+  <style>/* Manrope and Plus Jakarta Sans (SIL Open Font License 1.1), served from this site.
+   The Fallback faces give system fonts the same width and height, so text does not move when the web font arrives. */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope Fallback';font-weight:400 600;src:local('Arial'),local('Liberation Sans'),local('Roboto');size-adjust:105.26%;ascent-override:101.27%;descent-override:28.50%;line-gap-override:0.00%}
+@font-face{font-family:'Manrope Fallback';font-weight:700 800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Roboto');size-adjust:101.02%;ascent-override:105.52%;descent-override:29.70%;line-gap-override:0.00%}
+@font-face{font-family:'Plus Jakarta Sans Fallback';font-weight:400 600;src:local('Arial'),local('Liberation Sans'),local('Roboto');size-adjust:107.25%;ascent-override:96.78%;descent-override:20.70%;line-gap-override:0.00%}
+@font-face{font-family:'Plus Jakarta Sans Fallback';font-weight:700 800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Roboto');size-adjust:101.77%;ascent-override:101.99%;descent-override:21.81%;line-gap-override:0.00%}</style>
+  <style>html,body{max-width:100%;overflow-x:hidden}
+:root{--me-heading-page:clamp(42px,5vw,60px);--me-heading-section:clamp(32px,3.5vw,40px);--me-heading-card:19px}
+button,a,input,select{touch-action:manipulation}
+:where(a,button,input,select):focus-visible{outline:3px solid rgba(6,113,189,.35);outline-offset:3px}
+#hero-title,.hero h1,.property-head h1,.results-heading h1,.legal-hero h1{font-size:var(--me-heading-page)!important;line-height:1.06!important;letter-spacing:-.035em!important}
+#categories h2,#featured-offers h2,#why-us>div:first-child h2,#faq h2,#testimonials h2,.intro-section h2,.section-heading h2,.section-head h2,.home-testimonials-heading h2{font-size:var(--me-heading-section)!important;line-height:1.12!important;letter-spacing:-.025em!important}
+#categories h3,#featured-offers h3,.values-grid h3,.benefit h3,.offer-content h2{font-size:var(--me-heading-card)!important;line-height:1.35!important}
+:is(.footer-social,#footer-grid>div:first-child>div:last-child) a[aria-label]{width:34px!important;height:34px!important;min-height:34px!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important;color:#fff!important;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+:is(.footer-social,#footer-grid>div:first-child>div:last-child) a[aria-label]:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+#why-us>#categories,#why-us>div>#categories{padding-left:0!important;padding-right:0!important;width:100%}
+#featured-offers{width:min(1360px,calc(100% - 80px));margin-inline:auto;padding:56px 0 28px!important}
+.chrome-menu-button{display:none;width:46px;height:46px;padding:12px;border:0;border-radius:50%;background:#f0f5fa;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:#122131;cursor:pointer}
+.chrome-menu-button span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.chrome-menu-button.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}.chrome-menu-button.open span:nth-child(2){opacity:0}.chrome-menu-button.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.chrome-mobile-nav{display:none}
+@media(max-width:1050px){
+  .site-header .main-nav{display:none!important}
+  #main-nav{display:none!important}#mobile-menu-btn{display:flex!important}#mobile-menu-panel[style*="display: flex"]{display:flex!important}#search-fields-row{flex-wrap:wrap!important}#search-fields-row>div:not([data-search-divider]){flex:1 1 calc(50% - 16px)!important;min-width:220px}#search-fields-row [data-search-divider]{display:none!important}#search-fields-row .me-cta{flex:1 1 100%!important}
+  #categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #why-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important}
+  #why-tile-big{grid-column:1/-1!important;grid-row:auto!important;min-height:440px}
+  .chrome-menu-button{display:flex;flex:0 0 46px}
+  .chrome-mobile-nav{position:absolute;top:calc(100% - 12px);left:24px;right:24px;z-index:80;max-height:calc(100dvh - 90px);overflow-y:auto;padding:12px;border:1px solid #d8e0e8;border-radius:20px;background:#fff;box-shadow:0 22px 55px rgba(18,33,49,.16)}
+  .chrome-mobile-nav.open{display:grid}
+  .chrome-mobile-nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;color:#122131;font-weight:700;text-decoration:none}
+  .chrome-mobile-nav a:hover,.chrome-mobile-nav a:focus-visible{background:#eef5fb;color:#066bb8}
+  .chrome-mobile-nav .mobile-call{margin-top:6px;justify-content:center;background:#0671bd;color:#fff}
+  .site-footer .footer-grid{grid-template-columns:1fr 1fr!important}
+  .hero-card{min-height:520px}
+  .hero-copy{padding:48px}
+  .legal-layout{gap:28px}
+  .legal-nav{position:static;display:flex;gap:8px;padding:12px;overflow-x:auto;border-radius:16px;scrollbar-width:none}
+  .legal-nav::-webkit-scrollbar{display:none}.legal-nav strong{display:none}.legal-nav a{flex:0 0 auto;min-height:44px;padding:12px 14px;border-radius:999px;background:#f1f6fa;color:var(--navy)}
+  .results-main{padding-top:52px}.results-search{margin-bottom:38px}.offer-card{grid-template-columns:minmax(280px,42%) 1fr}.gallery{min-height:300px}
+}
+@media(max-width:900px){
+  #header-actions>a[href^="tel:"]:not(.me-cta){display:none!important}
+  #featured-track>a,#testimonials-track>article{flex-basis:min(86vw,360px)!important}
+}
+@media(max-width:760px){
+  .offer-card{grid-template-columns:1fr}.results-heading{gap:20px}.offer-content{min-height:290px}
+}
+@media(max-width:650px){
+  :root{--me-heading-page:clamp(35px,10vw,42px);--me-heading-section:30px;--me-heading-card:18px}
+  #page-root>header,#page-root>section,#page-root>footer{padding-left:16px!important;padding-right:16px!important}#site-header{padding-top:10px!important}#header-bar{min-height:64px!important;padding:5px 10px 5px 16px!important;gap:10px!important;justify-content:flex-start!important;border-radius:22px!important}#header-bar>div:first-child{margin-right:auto!important;padding-left:0!important}#header-bar>div:first-child img{height:52px!important}#mobile-menu-btn{order:3;width:44px!important;height:44px!important}#header-actions{order:2;margin-left:auto!important}#header-actions>a[href="tel:+48503937749"]:not(.me-cta){display:none!important}#header-actions .me-cta{display:inline-flex!important;min-height:38px!important;padding:0 11px!important;font-size:11px!important}#search-tabs-row button{min-height:44px}#search-fields-row>div:not([data-search-divider]){min-width:100%;width:100%}#search-fields-row .me-cta{width:100%;min-height:48px}
+  .site-header{position:sticky;top:0;padding-top:10px!important}.site-header .header-bar{min-height:64px!important;padding:5px 10px 5px 16px!important;gap:10px!important;justify-content:flex-start!important;border-radius:22px!important}.site-header .brand{margin-right:auto}.site-header .brand img{height:50px!important}.site-header .phone{display:none!important}.site-header .chrome-language{display:block!important}.site-header .header-actions{order:2;margin-left:0!important;gap:8px!important}.site-header .chrome-menu-button{order:3}.site-header .button.chrome-primary{min-height:44px;padding:0 14px}.chrome-language>button{height:44px;min-width:70px}.chrome-mobile-nav{left:12px;right:12px;top:calc(100% - 4px)}
+  #footer{padding-top:24px!important}.site-footer{padding-top:28px!important}.site-footer .footer-grid,#footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:18px!important;row-gap:24px!important;padding-bottom:30px!important}.site-footer .footer-grid>div:first-child,#footer-grid>div:first-child{grid-column:1/-1;display:grid!important;grid-template-columns:88px minmax(0,1fr);align-items:start;column-gap:14px!important;row-gap:10px!important}.site-footer .footer-grid a,#footer-grid>div:not(:first-child) a{min-height:30px!important;margin-bottom:3px!important;display:flex;align-items:center;font-size:12px!important;line-height:1.35!important}.site-footer .footer-grid h2,#footer-grid h3{margin-bottom:10px!important;font-size:12px!important}.site-footer .footer-logo,#footer-grid>div:first-child>div:first-child{grid-row:1/span 2;width:88px!important;margin:0!important;justify-content:center}.site-footer .footer-logo img,#footer-grid>div:first-child>div:first-child img{max-width:68px;height:auto!important}.site-footer .footer-grid>div:first-child>p,#footer-grid>div:first-child>p{grid-column:2;max-width:none!important;margin:0!important;padding-top:2px;font-size:12.5px!important;line-height:1.55!important}.site-footer .footer-social,#footer-grid>div:first-child>div:last-child{grid-column:2;margin-top:0!important}.site-footer .copyright{padding-top:20px!important;align-items:flex-start;flex-direction:column}.site-footer .legal-links{gap:8px 16px;flex-wrap:wrap}
+  .legal-main{padding-top:38px;padding-bottom:70px}.legal-hero{margin-bottom:30px}.legal-hero h1{font-size:clamp(32px,10vw,40px)}.legal-lead{font-size:15px;line-height:1.65}.legal-content{min-width:0;padding:24px 18px;border-radius:20px}.legal-content h2{font-size:21px}.legal-content p,.legal-content li{overflow-wrap:anywhere}.legal-content section+section{margin-top:30px;padding-top:28px}
+  .hero{gap:30px}.hero>*{min-width:0}.hero h1{font-size:clamp(35px,11vw,42px);overflow-wrap:anywhere}.hero-lead{line-height:1.6;overflow-wrap:anywhere}.hero-copy .button{width:100%;min-height:48px}.experience-chip{left:50%!important;top:46%!important;transform:translate(-50%,-50%);white-space:nowrap}.intro-text p{font-size:15px;line-height:1.7}.values-grid article{min-height:0}.cta .button{width:100%;min-height:48px}
+  .property-main{padding-top:32px;padding-bottom:72px}.breadcrumbs{overflow-x:auto;white-space:nowrap;scrollbar-width:none}.property-head{gap:18px}.property-head h1{font-size:clamp(32px,10vw,42px)}.property-main .gallery{height:300px;min-height:300px;border-radius:20px}.property-layout{margin-top:28px}.parameter-grid article{padding:20px 16px}.description,.features{padding-top:46px}.description h2,.features h2,.contact-card h2{font-size:27px}.features>div{grid-template-columns:1fr}.contact-card{padding:24px 20px}.contact-card .button{min-height:48px}
+  .results-main{padding-top:34px;padding-bottom:60px}.back-link{min-height:44px;display:inline-flex;align-items:center;margin-bottom:18px}.results-search{gap:12px;padding:16px;border-radius:20px}.results-search>label,.results-search>.filter-field{height:auto;min-height:64px;padding:0 4px}.results-search input,.filter-trigger{font-size:16px}.location-control,.filter-trigger{min-height:48px}.location-suggestions,.filter-menu{position:fixed;left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));z-index:120;width:auto;max-height:min(68vh,520px);padding-bottom:env(safe-area-inset-bottom);border-radius:22px}.results-heading h1{font-size:32px}.offer-list .gallery{min-height:240px}.offer-content{min-height:0;padding:22px 18px}.offer-top{gap:10px}.price{font-size:20px}.favorite{flex:0 0 44px}.details{gap:10px 14px;margin-top:20px}.offer-footer{gap:12px;align-items:flex-start;flex-direction:column}.pagination-bar{padding:16px}.page-button{min-width:44px;height:44px}
+  #categories-grid{display:flex!important;grid-template-columns:none!important;gap:16px!important;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:2px 16px 16px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #categories-grid::-webkit-scrollbar{display:none}
+  #categories-grid>a{flex:0 0 min(82vw,310px);scroll-snap-align:start;scroll-snap-stop:always}
+  #categories-grid>a>div:first-child{border-radius:18px!important}
+  #featured-offers{width:calc(100% - 32px);padding:40px 0 20px!important}
+  #why-grid>div:not(#why-tile-big){display:grid!important;grid-template-columns:42px minmax(0,1fr);align-items:center;column-gap:14px;row-gap:12px;padding:20px 18px!important}
+  #why-grid>div:not(#why-tile-big)>div[aria-hidden="true"]{margin:0!important}
+  #why-grid>div:not(#why-tile-big)>h3{min-height:0!important;margin:0!important;font-size:16px!important}
+  #why-grid>div:not(#why-tile-big)>p{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:390px){
+  .site-header .button.chrome-primary{display:inline-flex!important;min-height:38px!important;padding:0 10px!important;font-size:11px!important}.site-header .brand img{height:48px!important}.chrome-language>button{min-width:68px}.hero{padding:34px 18px}.hero-photos{height:330px}.experience-chip strong{font-size:24px}.experience-chip span{font-size:10px}.portrait{border-width:4px}
+  .cookie-consent__actions{grid-template-columns:1fr!important}
+}
+@media(max-width:360px){
+  #header-bar{padding-left:12px!important;padding-right:8px!important;gap:7px!important}#header-bar>div:first-child img{height:44px!important}#language-picker-home>button{width:64px!important;padding-inline:5px!important}#header-actions{gap:3px!important}#header-actions .me-cta{padding-inline:8px!important;font-size:10.5px!important}#mobile-menu-btn{width:40px!important;height:40px!important}
+  .site-header .header-bar{padding-left:12px!important;padding-right:8px!important;gap:7px!important}.site-header .brand img{height:44px!important}.site-header .header-actions{gap:4px!important}.chrome-language>button{min-width:64px!important;padding-inline:7px!important}.site-header .button.chrome-primary{padding-inline:8px!important;font-size:10.5px!important}.site-header .chrome-menu-button{flex-basis:40px;width:40px;height:40px;padding:10px}
+}
+
+/* One vertical rhythm across every page type. The full gap is applied once,
+   instead of being built from overlapping section padding and child margins. */
+:root{--me-section-space:48px;--me-section-half:24px;--me-page-gutter:40px}
+
+/* Homepage */
+#hero-section{padding-top:var(--me-section-space)!important}
+#featured-offers{padding-top:var(--me-section-space)!important;padding-bottom:0!important}
+#featured-track{padding-bottom:0!important}
+#why-us,#faq,#testimonials{padding-top:var(--me-section-space)!important;padding-bottom:0!important}
+#why-header-grid{padding-bottom:var(--me-section-half)!important;margin-bottom:var(--me-section-half)!important}
+#why-us>div>#categories{padding-top:var(--me-section-space)!important;padding-bottom:0!important}
+#services{margin-top:var(--me-section-space)!important}
+.contact-section{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-space)!important}
+
+/* Search, offer detail, legal pages and property category pages */
+.results-main,.property-main,.legal-main{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-space)!important}
+body[data-property-type] .hero{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-half)!important}
+body[data-property-type] .content{padding-top:var(--me-section-half)!important;padding-bottom:var(--me-section-space)!important}
+body[data-property-type] .footer{margin-top:0!important}
+
+/* Keep the first content block aligned with the homepage. Each specialist page
+   already defines its own compact internal section rhythm. */
+.advisory-hero,.developer-hero,.medical-hero{margin-top:var(--me-section-space)!important}
+
+/* Service pages use the same 48 px / 28 px rhythm as the homepage.
+   Main owns the gap; section padding remains only inside coloured cards. */
+body[data-section-layout="services"] main{display:flex;flex-direction:column;gap:var(--me-section-space);padding-bottom:var(--me-section-space)}
+body[data-section-layout="services"] main>section{margin-bottom:0!important;flex-shrink:0}
+body[data-section-layout="services"] main>section:not(:first-child){margin-top:0!important}
+body[data-section-layout="services"] main>section:is(.intro,.services,.lead-section,.operation,.models,.checks,.faq,.case-section){padding-top:0!important;padding-bottom:0!important}
+body[data-section-layout="services"] main>.shell{width:min(1360px,calc(100% - var(--me-page-gutter)*2));margin-inline:auto}
+
+/* Keep every desktop navigation link available without overlapping actions. */
+@media(min-width:1051px){
+  #main-nav,.site-header .main-nav{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:center;row-gap:0}
+}
+@media(min-width:1051px) and (max-width:1399px){
+  #header-actions>a[href^="tel:"]:not(.me-cta),.site-header .phone{display:none!important}
+  #main-nav a,.site-header .main-nav a{font-size:13px!important;padding-inline:5px!important}
+}
+@media(max-width:1050px){:root{--me-page-gutter:24px}}
+
+/* About page */
+.intro-section{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-space)!important}
+.numbers-section,.values{padding-bottom:var(--me-section-space)!important}
+.cta{margin-bottom:var(--me-section-space)!important}
+
+@media(max-width:650px){
+  :root{--me-section-space:28px;--me-section-half:14px;--me-page-gutter:16px}
+  /* Match the contact block's 16px mobile gutter across homepage sections. */
+  #page-root>main>section{padding-left:16px!important;padding-right:16px!important}
+  #page-root>main>#featured-offers{width:100%!important;margin-inline:0!important}
+  #search-tabs-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;padding:6px!important}
+  #search-tabs-row button{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+  #search-fields-row .location-field{padding-right:54px!important}
+  #search-fields-row .location-chevron{right:10px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);width:36px!important;height:36px!important;padding:0!important}
+  #hero-section{padding-top:var(--me-section-space)!important}
+  #featured-offers{padding-top:var(--me-section-space)!important;padding-bottom:0!important}
+  #why-us,#faq,#testimonials{padding-top:var(--me-section-space)!important;padding-bottom:0!important}
+  #why-header-grid{padding-bottom:var(--me-section-half)!important;margin-bottom:var(--me-section-half)!important}
+  #why-us>div>#categories{padding-top:var(--me-section-space)!important}
+  #services{margin-top:var(--me-section-space)!important}
+  .contact-section{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-space)!important}
+  .results-main,.property-main,.legal-main{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-space)!important}
+  body[data-property-type] .hero{padding-top:var(--me-section-space)!important;padding-bottom:var(--me-section-half)!important}
+  body[data-property-type] .content{padding-top:var(--me-section-half)!important;padding-bottom:var(--me-section-space)!important}
+  .advisory-hero,.developer-hero,.medical-hero{margin-top:var(--me-section-space)!important}
+}
+
+/* Keep floating labels in the document flow on narrow screens. */
+@media(max-width:650px){
+  #hero-inner{flex-direction:column!important;align-items:stretch!important;justify-content:center!important;padding-bottom:62px!important}
+  #hero-content{padding-bottom:18px!important}
+  #hero-stat-chip{position:relative!important;inset:auto!important;align-self:flex-start;flex-direction:row!important;align-items:center!important;gap:8px!important;margin:0 20px!important}
+  #hero-stat-chip span:last-child{max-width:110px;line-height:1.25}
+
+  .hero:has(.hero-photos){padding:36px 20px;gap:26px}
+  .hero:has(.hero-photos) h1{font-size:clamp(29px,8vw,36px)!important;overflow-wrap:normal;word-break:normal;hyphens:auto}
+  .hero-photos{height:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+  .hero-photos .portrait{position:relative;inset:auto!important;width:100%;height:clamp(190px,58vw,250px)!important;border-radius:22px}
+  .hero-photos .portrait-one{border-top-left-radius:72px}
+  .hero-photos .portrait-two{border-bottom-right-radius:72px}
+  .hero-photos .experience-chip{position:relative;grid-column:1/-1;justify-self:center;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;white-space:normal}
+
+  .site-footer .footer-social,#footer-grid>div:first-child>.footer-social{grid-column:1/-1!important;display:flex!important;justify-self:stretch!important;justify-content:center!important;flex-wrap:wrap!important;width:100%!important;gap:12px!important;margin-top:8px!important}
+  .site-footer .footer-social a,#footer-grid .footer-social a{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px;margin:0!important;padding:0!important}
+}</style>
+  <style>.cookie-consent{position:fixed;left:24px;right:24px;bottom:24px;z-index:9999;margin:auto;width:min(820px,calc(100% - 48px));padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid #dfe5eb;border-radius:22px;background:#fff;box-shadow:0 18px 60px rgba(16,32,50,.2);color:#172536;font-family:Manrope,sans-serif}.cookie-consent[hidden]{display:none}.cookie-consent__copy{max-width:540px}.cookie-consent strong{display:block;margin-bottom:6px;font:800 17px 'Plus Jakarta Sans',Manrope,sans-serif}.cookie-consent p{margin:0;color:#66717e;font-size:13px;line-height:1.55}.cookie-consent p a{color:#0870bb;font-weight:700;text-decoration:none}.cookie-consent__actions{display:flex;gap:9px;flex-shrink:0}.cookie-consent button{min-height:44px;padding:0 18px;border:1px solid #dfe5eb;border-radius:999px;background:#fff;color:#172536;font:750 13px Manrope,sans-serif;cursor:pointer}.cookie-consent button[data-cookie="accept"]{border-color:#0870bb;background:#0870bb;color:#fff}@media(max-width:680px){.cookie-consent{bottom:12px;width:calc(100% - 24px);padding:19px;align-items:stretch;flex-direction:column;gap:16px}.cookie-consent__actions{display:grid;grid-template-columns:1fr 1fr}.cookie-consent button{width:100%}}</style>
+  <link rel="stylesheet" href="assets/css/contact-form.css?v=5" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/featured-offers.css?v=20261003-swipe" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/contact-options.css?v=7" media="print" onload="this.media='all'">
+  <style>x-dc{display:none!important}</style>
+<!-- Google tag (gtag.js) with Consent Mode. The library loads after the page; events wait in dataLayer. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
@@ -36,6 +204,16 @@
   });
   window.gtag('js', new Date());
   window.gtag('config', 'G-YQDFZ9T9DC', { send_page_view: mazurAnalyticsGranted });
+  window.addEventListener('load', () => {
+    const loadTag = () => {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-YQDFZ9T9DC';
+      document.head.appendChild(tag);
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadTag, { timeout: 3000 });
+    else setTimeout(loadTag, 1000);
+  });
 </script>
 
 <!-- SEO START -->
@@ -48,25 +226,19 @@
 <link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/">
 <link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/">
 <link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/">
-<script src="assets/js/language-routing.js?v=20261013-template-links"></script>
-<script src="assets/js/seo-config.js"></script>
-<script src="assets/js/seo.js?v=20261222-business-schema"></script>
+<script defer="" src="assets/js/language-routing.js?v=20261013-template-links"></script>
+<script defer="" src="assets/js/seo-config.js"></script>
+<script defer="" src="assets/js/seo.js?v=20261222-business-schema"></script>
 <!-- SEO END -->
-</head>
-<body id="top">
-<x-dc>
-<helmet>
-  <style id="__om-edit-overrides"></style>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Manrope', sans-serif; background: oklch(0.98 0.005 250); }
+<style>html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Manrope', 'Manrope Fallback', sans-serif; background: oklch(0.98 0.005 250); }
     #categories, #why-us, #faq, #testimonials { scroll-margin-top: 112px; }
     a { color: oklch(0.5 0.14 250); text-decoration: none; }
     a:hover { color: oklch(0.4 0.16 250); }
     * { box-sizing: border-box; }
     #page-root { user-select: text; -webkit-user-select: text; }
     #page-root button, #page-root svg, #page-root img { user-select: none; -webkit-user-select: none; }
-    .me-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: 'Manrope', sans-serif; font-size: 14.5px; line-height: 1; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+    .me-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14.5px; line-height: 1; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
     .me-cta:hover { transform: translateY(-1px); }
     .me-cta-primary { background: oklch(0.5 0.14 250); color: white; }
     .me-cta-primary:hover { background: oklch(0.44 0.15 250); color: white; }
@@ -77,23 +249,257 @@
     .me-cta-compact { min-height: 38px; padding: 0 16px; font-size: 12.5px; }
     .me-cta-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; font-weight: 700; color: oklch(0.5 0.14 250); }
     .me-cta-link:hover { color: oklch(0.4 0.16 250); }
-    .testimonial-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background-image: url('assets/images/testimonial-portraits-grid.webp'); background-size: 400% 200%; background-position: var(--avatar-position); box-shadow: inset 0 0 0 1px rgba(20,35,65,0.08); }
+    .testimonial-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background-image: url('assets/images/testimonial-portraits-grid-480.webp'); background-size: 400% 200%; background-position: var(--avatar-position); box-shadow: inset 0 0 0 1px rgba(20,35,65,0.08); }
     .location-combobox { position: relative; flex: 1.3; min-width: 0; }
     .location-field { display: flex; flex-direction: column; gap: 4px; padding: 10px 42px 10px 18px; border-radius: 16px; transition: background 0.18s ease; }
     .location-field:focus-within { background: oklch(0.97 0.008 250); }
-    .location-input { width: 100%; min-width: 0; border: none; outline: none; padding: 0; font: 600 15px/1.4 'Manrope', sans-serif; color: oklch(0.28 0.02 250); background: transparent; }
+    .location-input { width: 100%; min-width: 0; border: none; outline: none; padding: 0; font: 600 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; color: oklch(0.28 0.02 250); background: transparent; }
     .location-input::placeholder { color: oklch(0.58 0.018 250); opacity: 1; }
     .location-chevron { position: absolute; right: 15px; bottom: 14px; width: 20px; height: 20px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: oklch(0.5 0.025 250); cursor: pointer; }
     .location-menu { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 30; max-height: 290px; overflow-y: auto; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: rgba(255,255,255,0.98); box-shadow: 0 18px 44px rgba(20,35,65,0.18); backdrop-filter: blur(14px); scrollbar-width: thin; scrollbar-color: oklch(0.82 0.02 250) transparent; }
-    .location-option { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 11px 12px; background: transparent; color: oklch(0.31 0.025 250); font: 650 14px/1.3 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .location-option { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 11px 12px; background: transparent; color: oklch(0.31 0.025 250); font: 650 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .location-option:hover, .location-option:focus-visible { outline: none; background: oklch(0.95 0.02 250); color: oklch(0.43 0.14 250); }
     .location-option svg { flex-shrink: 0; }
     .transaction-combobox { position: relative; flex: .9; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; border-radius: 16px; }
-    .transaction-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: oklch(0.28 0.02 250); font: 700 15px/1.4 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: oklch(0.28 0.02 250); font: 700 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .transaction-trigger svg { flex-shrink: 0; transition: transform .18s ease; }
     .transaction-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
     .transaction-menu { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 31; min-width: 170px; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(20,35,65,.18); }
-    .transaction-menu button { width: 100%; padding: 12px 14px; border: 0; border-radius: 11px; background: transparent; color: oklch(0.28 0.02 250); font: 700 14px/1.3 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-menu button { width: 100%; padding: 12px 14px; border: 0; border-radius: 11px; background: transparent; color: oklch(0.28 0.02 250); font: 700 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-menu button:hover, .transaction-menu button[aria-selected="true"] { background: #e8f3fb; color: #0866a9; }
+    /* The off-canvas navigation must never cover the desktop header. */
+    #mobile-menu-panel { display: none !important; }
+    @media (max-width: 768px) {
+      #page-root > header, #page-root > section, #page-root > footer { padding-left: 16px !important; padding-right: 16px !important; }
+      #header-bar { padding: 6px 8px !important; }
+      #main-nav { display: none !important; }
+      #header-actions { gap: 6px !important; }
+      #header-actions a[href="tel:+48503937749"] { display: none !important; }
+      #mobile-menu-btn { display: flex !important; }
+      #mobile-menu-panel[style*="display: flex"] { display: flex !important; }
+      #hero-section { flex-direction: column !important; padding-top: 12px !important; padding-bottom: 24px !important; }
+      #hero-inner { min-height: 460px !important; border-radius: 20px !important; }
+      #hero-content { padding: 32px 20px !important; max-width: 100% !important; }
+      #hero-title { font-size: 30px !important; }
+      #hero-subtitle { font-size: 14.5px !important; max-width: 100% !important; }
+      #hero-stat-chip { top: 14px !important; right: 14px !important; padding: 10px 12px !important; border-radius: 14px !important; }
+      #hero-stat-chip span:first-child { font-size: 18px !important; }
+      #hero-search-card { position: static !important; transform: none !important; width: 100% !important; max-width: 100% !important; margin-top: -40px !important; }
+      #search-tabs-row { flex-wrap: wrap !important; }
+      #search-tabs-row button { padding: 8px 12px !important; font-size: 12.5px !important; }
+      #search-fields-row { flex-direction: column !important; gap: 6px !important; padding: 6px !important; }
+      .location-combobox { width: 100% !important; }
+      .location-menu { position: static; margin: 4px 6px 8px; max-height: 230px; }
+      #search-fields-row [data-search-divider] { display: none !important; }
+      #search-fields-row > .me-cta { width: 100% !important; padding: 14px !important; }
+      #categories-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+      #why-header-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+      #why-grid { grid-template-columns: 1fr !important; grid-template-rows: none !important; }
+      #why-tile-big { grid-column: span 1 !important; grid-row: span 1 !important; min-height: 260px !important; }
+      #why-cta-bar { flex-direction: column !important; align-items: flex-start !important; padding: 32px 24px !important; }
+      #categories { padding-top: 40px !important; padding-bottom: 20px !important; }
+      #why-us { padding-top: 20px !important; padding-bottom: 20px !important; }
+      #faq { padding-top: 20px !important; padding-bottom: 20px !important; }
+      #testimonials { padding-top: 20px !important; padding-bottom: 40px !important; }
+      #categories, #why-us, #faq, #testimonials { scroll-margin-top: 92px; }
+      #testi-arrow-left, #testi-arrow-right { display: none !important; }
+      #footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+      #footer-grid > div:first-child { grid-column: span 2 !important; }
+    }
+    @media (max-width: 480px) {
+      #footer-grid { grid-template-columns: 1fr !important; }
+      #footer-grid > div:first-child { grid-column: span 1 !important; }
+    }</style>
+</head>
+<body id="top">
+<div id="home-shell"><div id="page-root" style="width: 100%; overflow-x: clip; background: oklch(0.98 0.006 250);"><header id="site-header" style="position: sticky; top: 0px; z-index: 50; display: flex; justify-content: center; padding: 20px 40px 0px;">
+    <div id="header-bar" style="width: 100%; max-width: 1360px; display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-radius: 999px; padding: 6px 12px 6px 20px; box-shadow: rgba(30, 50, 90, 0.08) 0px 4px 24px; border: 1px solid oklch(0.93 0.01 250);">
+
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; background: none; border-radius: 12px; padding: 0px 4px;">
+        <a href="/uk/#top" aria-label="MazurEstate — strona główna" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
+          <img src="assets/images/mazur-estate-logo-288.webp" alt="MazurEstate" width="72" height="72" decoding="async" style="height: 72px; width: auto; object-fit: contain; background: none; mix-blend-mode: normal;">
+          <div style="display: none; align-items: center; gap: 8px;">
+            <div style="width: 34px; height: 34px; border-radius: 10px; background: oklch(0.5 0.14 250); display: flex; align-items: center; justify-content: center;">
+              <div style="width: 14px; height: 14px; border-radius: 3px; background: white;"></div>
+            </div>
+            <span style="font-family: &quot;Plus Jakarta Sans&quot;, &quot;Plus Jakarta Sans Fallback&quot;, sans-serif; font-weight: 800; font-size: 19px; color: oklch(0.28 0.03 250); letter-spacing: -0.01em;">MazurEstate</span>
+          </div>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-controls="mobile-menu-panel" style="display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: oklch(0.95 0.01 250); cursor: pointer; flex-shrink: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+
+      <nav id="main-nav" style="display: flex; align-items: center; gap: 0px;">
+        <a href="/uk/#categories" class="scp0" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;">Обрати нерухомість</a>
+        <a href="/uk/doradztwo/" class="scp0" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;">Консультації</a>
+
+        <a href="/uk/#why-us" class="scp0" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;">Чому ми</a>
+
+        <a href="/uk/dla-deweloperow/" class="scp0" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;">Для забудовників</a>
+        <a href="/uk/kim-jestesmy/" class="scp0" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;">Хто ми</a>
+        
+      </nav>
+
+      <div id="header-actions" style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+        <div id="language-picker-home" style="position: relative;">
+          <button type="button" aria-label="Обрати мову" aria-expanded="false" style="display: flex; align-items: center; justify-content: center; gap: 4px; width: 76px; padding: 8px; border-radius: 999px; border: 1px solid oklch(0.9 0.01 250); background: white; font-size: 12px; font-weight: 700; color: oklch(0.32 0.02 250); cursor: pointer; flex-shrink: 0;">
+            🌐 <span class="sc-interp">UKR</span>
+            <svg width="9" height="5" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          </button>
+          <div style="display: none; position: absolute; top: 100%; right: 0px; width: 76px; padding-top: 8px; z-index: 10;">
+            <div style="background: white; border-radius: 14px; box-shadow: rgba(30, 50, 90, 0.14) 0px 12px 32px; border: 1px solid oklch(0.93 0.01 250); padding: 6px;">
+              
+                <a href="/" class="scp0" data-target-lang="pl" style="display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: oklch(0.32 0.02 250); transition: background 0.15s;"><span class="sc-interp">PL</span></a>
+              
+                <a href="/uk/" class="scp0" data-target-lang="uk" style="display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: oklch(0.32 0.02 250); transition: background 0.15s;"><span class="sc-interp">UKR</span></a>
+              
+                <a href="/en/" class="scp0" data-target-lang="en" style="display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: oklch(0.32 0.02 250); transition: background 0.15s;"><span class="sc-interp">ENG</span></a>
+              
+                <a href="/ru/" class="scp0" data-target-lang="ru" style="display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: oklch(0.32 0.02 250); transition: background 0.15s;"><span class="sc-interp">RU</span></a>
+              
+            </div>
+          </div>
+        </div>
+        
+        <a class="me-cta me-cta-primary me-cta-compact contact-options-trigger" aria-label="Оберіть спосіб зв’язку з MazurEstate" role="button" tabindex="0" aria-haspopup="dialog" style="flex-shrink: 0;">Зв’язатися</a>
+      </div>
+    </div>
+  </header><main><section id="hero-section" style="position: relative; display: flex; justify-content: center; padding: 28px 40px 140px;">
+    <div id="hero-inner" style="width: 100%; max-width: 1360px; position: relative; border-radius: 32px; overflow: hidden; min-height: 620px; display: flex; align-items: center;">
+
+      <div style="position: absolute; inset: 0px;">
+        <picture style="display: block; width: 100%; height: 100%;"><source media="(max-width: 768px)" srcset="assets/images/hero-home-mobile.webp"><img id="hero-bg" src="assets/images/hero-home-desktop.webp" alt="" width="1600" height="893" fetchpriority="high" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; border: 0px;"></picture>
+        <div style="position: absolute; inset: 0px; background: linear-gradient(100deg, rgba(15, 30, 55, 0.72) 0%, rgba(15, 30, 55, 0.5) 45%, rgba(15, 30, 55, 0.18) 75%);"></div>
+      </div>
+
+      <div id="hero-content" style="position: relative; z-index: 2; padding: 80px 64px; max-width: 640px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(6px); margin-bottom: 24px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: oklch(0.75 0.16 145);"></span>
+          <span style="font-size: 13px; font-weight: 700; color: white; letter-spacing: 0.02em;">Агенція нерухомості</span>
+        </div>
+        <h1 id="hero-title" style="font-family: &quot;Plus Jakarta Sans&quot;, &quot;Plus Jakarta Sans Fallback&quot;, sans-serif; font-size: 52px; line-height: 1.08; font-weight: 800; color: white; margin: 0px 0px 20px; letter-spacing: -0.02em; text-wrap: pretty;">
+          Знайдіть місце, яке шукаєте
+        </h1>
+        <p id="hero-subtitle" style="font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); margin: 0px 0px 32px; max-width: 480px; text-wrap: pretty;">
+          Переглядайте актуальні пропозиції продажу й оренди та скористайтеся підтримкою досвідчених консультантів. Ми допоможемо знайти простір для життя, розвитку бізнесу або надійної інвестиції.
+        </p>
+        <div style="display: flex; align-items: center; gap: 28px;">
+          <a href="/uk/#categories" class="me-cta me-cta-light">Переглянути пропозиції</a>
+        </div>
+      </div>
+
+      
+      <div id="hero-stat-chip" style="position: absolute; top: 44px; right: 44px; z-index: 2; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; gap: 2px; box-shadow: rgba(15, 30, 55, 0.2) 0px 12px 32px;">
+        <span style="font-family: &quot;Plus Jakarta Sans&quot;, &quot;Plus Jakarta Sans Fallback&quot;, sans-serif; font-size: 26px; font-weight: 800; color: oklch(0.32 0.03 250);">500+</span>
+        <span style="font-size: 12.5px; font-weight: 600; color: oklch(0.5 0.02 250);">задоволених клієнтів</span>
+      </div>
+    </div>
+
+    
+    <div id="hero-search-card" style="position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); z-index: 3; width: calc(100% - 80px); max-width: 1160px; background: white; border-radius: 24px; box-shadow: rgba(20, 35, 65, 0.16) 0px 20px 50px; border: 1px solid oklch(0.94 0.01 250); padding: 8px;">
+
+      <div id="search-tabs-row" style="display: flex; gap: 4px; padding: 6px 8px 0px;">
+        
+          <button data-tab="mieszkania" style="padding: 11px 20px; border-radius: 14px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: 14px; font-weight: 700; color: oklch(0.5 0.02 250); cursor: pointer; display: flex; align-items: center; gap: 7px;">
+            
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(0.5 0.14 250);"></span>
+            
+            <span class="sc-interp">Квартири</span>
+          </button>
+        
+          <button data-tab="domy" style="padding: 11px 20px; border-radius: 14px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: 14px; font-weight: 700; color: oklch(0.5 0.02 250); cursor: pointer; display: flex; align-items: center; gap: 7px;">
+            
+            <span class="sc-interp">Будинки</span>
+          </button>
+        
+          <button data-tab="dzialki" style="padding: 11px 20px; border-radius: 14px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: 14px; font-weight: 700; color: oklch(0.5 0.02 250); cursor: pointer; display: flex; align-items: center; gap: 7px;">
+            
+            <span class="sc-interp">Земельні ділянки</span>
+          </button>
+        
+          <button data-tab="lokale" style="padding: 11px 20px; border-radius: 14px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: 14px; font-weight: 700; color: oklch(0.5 0.02 250); cursor: pointer; display: flex; align-items: center; gap: 7px;">
+            
+            <span class="sc-interp">Комерційні приміщення</span>
+          </button>
+        
+      </div>
+
+      <div id="search-fields-row" style="display: flex; align-items: stretch; gap: 4px; padding: 10px;">
+        <div class="location-combobox">
+          <div class="location-field">
+            <span style="font-size: 11.5px; font-weight: 700; color: oklch(0.55 0.02 250); text-transform: uppercase; letter-spacing: 0.04em;">Локація</span>
+            <input id="location-input" class="location-input" type="text" placeholder="Введіть місто або район" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="location-options" aria-expanded="false" value="">
+            <button class="location-chevron" type="button" aria-label="Показати локації" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+          
+        </div>
+        <div data-search-divider="true" style="width: 1px; background: oklch(0.93 0.01 250); margin: 8px 0px;"></div>
+        <div class="transaction-combobox">
+          <span style="font-size: 11.5px; font-weight: 700; color: oklch(0.55 0.02 250); text-transform: uppercase; letter-spacing: 0.04em;">Операція</span>
+          <button id="search-transaction" class="transaction-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="sc-interp">Продаж</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+          
+        </div>
+        <div data-search-divider="true" style="width: 1px; background: oklch(0.93 0.01 250); margin: 8px 0px;"></div>
+        <div class="scp1" style="flex: 0.9 1 0%; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; border-radius: 16px;">
+          <span style="font-size: 11.5px; font-weight: 700; color: oklch(0.55 0.02 250); text-transform: uppercase; letter-spacing: 0.04em;">Макс. ціна</span>
+          <input id="search-price" type="text" placeholder="np. 1 000 000 PLN" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; font-size: 15px; font-weight: 600; color: oklch(0.28 0.02 250); background: none; font-family: inherit;">
+        </div>
+        <div data-search-divider="true" style="width: 1px; background: oklch(0.93 0.01 250); margin: 8px 0px;"></div>
+        <div class="scp1" style="flex: 0.8 1 0%; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; border-radius: 16px;">
+          <span style="font-size: 11.5px; font-weight: 700; color: oklch(0.55 0.02 250); text-transform: uppercase; letter-spacing: 0.04em;">Площа</span>
+          <input id="search-area" type="text" placeholder="min m²" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; font-size: 15px; font-weight: 600; color: oklch(0.28 0.02 250); background: none; font-family: inherit;">
+        </div>
+        <button class="me-cta me-cta-primary" style="align-self: center; flex-shrink: 0; height: 46px; min-height: 46px; padding: 0px 24px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"></circle><path d="M21 21L16.5 16.5" stroke="white" stroke-width="2" stroke-linecap="round"></path></svg>
+          Шукати
+        </button>
+      </div>
+    </div>
+  </section></main></div></div>
+<x-dc>
+<helmet>
+  <style id="__om-edit-overrides"></style>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Manrope', 'Manrope Fallback', sans-serif; background: oklch(0.98 0.005 250); }
+    #categories, #why-us, #faq, #testimonials { scroll-margin-top: 112px; }
+    a { color: oklch(0.5 0.14 250); text-decoration: none; }
+    a:hover { color: oklch(0.4 0.16 250); }
+    * { box-sizing: border-box; }
+    #page-root { user-select: text; -webkit-user-select: text; }
+    #page-root button, #page-root svg, #page-root img { user-select: none; -webkit-user-select: none; }
+    .me-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14.5px; line-height: 1; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+    .me-cta:hover { transform: translateY(-1px); }
+    .me-cta-primary { background: oklch(0.5 0.14 250); color: white; }
+    .me-cta-primary:hover { background: oklch(0.44 0.15 250); color: white; }
+    .me-cta-light { background: white; color: oklch(0.3 0.03 250); }
+    .me-cta-light:hover { background: oklch(0.94 0.01 250); color: oklch(0.3 0.03 250); }
+    .me-cta-outline { background: white; border-color: oklch(0.88 0.01 250); color: oklch(0.3 0.03 250); }
+    .me-cta-outline:hover { background: oklch(0.96 0.01 250); border-color: oklch(0.82 0.03 250); color: oklch(0.3 0.03 250); }
+    .me-cta-compact { min-height: 38px; padding: 0 16px; font-size: 12.5px; }
+    .me-cta-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; font-weight: 700; color: oklch(0.5 0.14 250); }
+    .me-cta-link:hover { color: oklch(0.4 0.16 250); }
+    .testimonial-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background-image: url('assets/images/testimonial-portraits-grid-480.webp'); background-size: 400% 200%; background-position: var(--avatar-position); box-shadow: inset 0 0 0 1px rgba(20,35,65,0.08); }
+    .location-combobox { position: relative; flex: 1.3; min-width: 0; }
+    .location-field { display: flex; flex-direction: column; gap: 4px; padding: 10px 42px 10px 18px; border-radius: 16px; transition: background 0.18s ease; }
+    .location-field:focus-within { background: oklch(0.97 0.008 250); }
+    .location-input { width: 100%; min-width: 0; border: none; outline: none; padding: 0; font: 600 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; color: oklch(0.28 0.02 250); background: transparent; }
+    .location-input::placeholder { color: oklch(0.58 0.018 250); opacity: 1; }
+    .location-chevron { position: absolute; right: 15px; bottom: 14px; width: 20px; height: 20px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: oklch(0.5 0.025 250); cursor: pointer; }
+    .location-menu { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 30; max-height: 290px; overflow-y: auto; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: rgba(255,255,255,0.98); box-shadow: 0 18px 44px rgba(20,35,65,0.18); backdrop-filter: blur(14px); scrollbar-width: thin; scrollbar-color: oklch(0.82 0.02 250) transparent; }
+    .location-option { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 11px 12px; background: transparent; color: oklch(0.31 0.025 250); font: 650 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
+    .location-option:hover, .location-option:focus-visible { outline: none; background: oklch(0.95 0.02 250); color: oklch(0.43 0.14 250); }
+    .location-option svg { flex-shrink: 0; }
+    .transaction-combobox { position: relative; flex: .9; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; border-radius: 16px; }
+    .transaction-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: oklch(0.28 0.02 250); font: 700 15px/1.4 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
+    .transaction-trigger svg { flex-shrink: 0; transition: transform .18s ease; }
+    .transaction-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .transaction-menu { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 31; min-width: 170px; padding: 8px; border: 1px solid oklch(0.9 0.012 250); border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(20,35,65,.18); }
+    .transaction-menu button { width: 100%; padding: 12px 14px; border: 0; border-radius: 11px; background: transparent; color: oklch(0.28 0.02 250); font: 700 14px/1.3 'Manrope', 'Manrope Fallback', sans-serif; text-align: left; cursor: pointer; }
     .transaction-menu button:hover, .transaction-menu button[aria-selected="true"] { background: #e8f3fb; color: #0866a9; }
     /* The off-canvas navigation must never cover the desktop header. */
     #mobile-menu-panel { display: none !important; }
@@ -148,13 +554,13 @@
     <div id="header-bar" style="width: 100%; max-width: 1360px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-radius: 999px; padding: 6px 12px 6px 20px; box-shadow: 0 4px 24px rgba(30,50,90,0.08); border: 1px solid oklch(0.93 0.01 250);">
 
       <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; background: transparent; border-radius: 12px; padding: 0px 4px;">
-        <a href="/uk/#top" aria-label="MazurEstate — strona główna" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
+        <a href="#top" aria-label="MazurEstate — strona główna" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
           <img src="assets/images/mazur-estate-logo-288.webp" alt="MazurEstate" width="72" height="72" style="height: 72px; width: auto; object-fit: contain; background: transparent; mix-blend-mode: normal;" onerror="this.style.display='none'; this.nextSibling.style.display='flex';" decoding="async">
           <div style="display: none; align-items: center; gap: 8px;">
             <div style="width: 34px; height: 34px; border-radius: 10px; background: oklch(0.5 0.14 250); display: flex; align-items: center; justify-content: center;">
               <div style="width: 14px; height: 14px; border-radius: 3px; background: white;"></div>
             </div>
-            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px; color: oklch(0.28 0.03 250); letter-spacing: -0.01em;">MazurEstate</span>
+            <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-weight: 800; font-size: 19px; color: oklch(0.28 0.03 250); letter-spacing: -0.01em;">MazurEstate</span>
           </div>
         </a>
       </div>
@@ -164,13 +570,13 @@
       </button>
 
       <nav id="main-nav" style="display: flex; align-items: center; gap: 0px;">
-        <a href="/uk/#categories" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Обрати нерухомість</a>
-        <a href="/uk/doradztwo/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Консультації</a>
+        <a href="#categories" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Обрати нерухомість</a>
+        <a href="doradztwo/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Консультації</a>
 
-        <a href="/uk/#why-us" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Чому ми</a>
+        <a href="#why-us" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Чому ми</a>
 
-        <a href="/uk/dla-deweloperow/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Для забудовників</a>
-        <a href="/uk/kim-jestesmy/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Хто ми</a>
+        <a href="dla-deweloperow/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Для забудовників</a>
+        <a href="kim-jestesmy/" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Хто ми</a>
         <a href="tel:+48503937749" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="padding: 9px 7px; border-radius: 999px; font-size: 15px; font-weight: 650; color: oklch(0.35 0.03 250); white-space: nowrap;" style-hover="background: oklch(0.95 0.01 250);">Контакти</a>
       </nav>
 
@@ -199,16 +605,16 @@
   <div id="mobile-menu-panel" style="display: {{ mobileMenuDisplay }}; position: fixed; inset: 0; z-index: 100; background: rgba(15,25,50,0.4); flex-direction: column;" onclick="{{ closeMobileMenu }}">
     <div style="background: white; margin: 12px; border-radius: 24px; padding: 20px; max-height: calc(100dvh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 20px 50px rgba(15,25,50,0.25);" onclick="{{ stopPropagation }}">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: oklch(0.26 0.03 250);">Меню</span>
+        <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-weight: 800; font-size: 16px; color: oklch(0.26 0.03 250);">Меню</span>
         <button type="button" aria-label="Zamknij menu" onclick="{{ toggleMobileMenu }}" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: oklch(0.95 0.01 250); display: flex; align-items: center; justify-content: center; cursor: pointer;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round"></path></svg>
         </button>
       </div>
-      <a href="/uk/#categories" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Обрати нерухомість</a>
-      <a href="/uk/doradztwo/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Консультації</a>
-      <a href="/uk/#why-us" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Чому ми</a>
-      <a href="/uk/dla-deweloperow/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Для забудовників</a>
-      <a href="/uk/kim-jestesmy/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Хто ми</a>
+      <a href="#categories" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Обрати нерухомість</a>
+      <a href="doradztwo/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Консультації</a>
+      <a href="#why-us" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Чому ми</a>
+      <a href="dla-deweloperow/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Для забудовників</a>
+      <a href="kim-jestesmy/" onclick="{{ toggleMobileMenu }}" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250); border-bottom: 1px solid oklch(0.95 0.01 250);">Хто ми</a>
       <a class="mobile-menu-contact-link" href="tel:+48503937749" onclick="{{ toggleMobileMenu }}" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="padding: 12px 8px; font-size: 15px; font-weight: 600; color: oklch(0.3 0.03 250);">Контакти</a>
       <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
         <a class="mobile-menu-direct-call" href="tel:+48503937749" style="flex: 1; text-align: center; padding: 12px; border-radius: 999px; border: 1px solid oklch(0.9 0.01 250); font-size: 13px; font-weight: 700; color: oklch(0.32 0.02 250);">+48 503 937 749</a>
@@ -232,20 +638,20 @@
           <span style="width: 7px; height: 7px; border-radius: 50%; background: oklch(0.75 0.16 145);"></span>
           <span style="font-size: 13px; font-weight: 700; color: white; letter-spacing: 0.02em;">Агенція нерухомості</span>
         </div>
-        <h1 id="hero-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 52px; line-height: 1.08; font-weight: 800; color: white; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: pretty;">
+        <h1 id="hero-title" style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 52px; line-height: 1.08; font-weight: 800; color: white; margin: 0 0 20px; letter-spacing: -0.02em; text-wrap: pretty;">
           Знайдіть місце, яке шукаєте
         </h1>
         <p id="hero-subtitle" style="font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.85); margin: 0 0 32px; max-width: 480px; text-wrap: pretty;">
           Переглядайте актуальні пропозиції продажу й оренди та скористайтеся підтримкою досвідчених консультантів. Ми допоможемо знайти простір для життя, розвитку бізнесу або надійної інвестиції.
         </p>
         <div style="display: flex; align-items: center; gap: 28px;">
-          <a href="/uk/#categories" class="me-cta me-cta-light">Переглянути пропозиції</a>
+          <a href="#categories" class="me-cta me-cta-light">Переглянути пропозиції</a>
         </div>
       </div>
 
       <!-- floating stat chip -->
       <div id="hero-stat-chip" style="position: absolute; top: 44px; right: 44px; z-index: 2; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(15,30,55,0.2);">
-        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: oklch(0.32 0.03 250);">500+</span>
+        <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 26px; font-weight: 800; color: oklch(0.32 0.03 250);">500+</span>
         <span style="font-size: 12.5px; font-weight: 600; color: oklch(0.5 0.02 250);">задоволених клієнтів</span>
       </div>
     </div>
@@ -318,7 +724,7 @@
             <button id="featured-prev" type="button" aria-label="Poprzednie oferty" disabled="">←</button>
             <button id="featured-next" type="button" aria-label="Następne oferty">→</button>
           </div>
-          <a id="featured-all" class="me-cta me-cta-outline" href="/uk/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz">Zobacz wszystkie oferty →</a>
+          <a id="featured-all" class="me-cta me-cta-outline" href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz">Zobacz wszystkie oferty →</a>
         </div>
       </div>
       <div id="featured-grid" class="featured-grid" role="region" aria-label="Wybrane oferty" tabindex="0"></div>
@@ -331,7 +737,7 @@
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap;">
         <div>
           <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Оберіть тип нерухомості</span>
-          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
+          <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 38px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
             Знайдіть нерухомість<br>відповідно до <span style="color: oklch(0.5 0.14 250);">Ваших потреб</span>
           </h2>
         </div>
@@ -345,10 +751,10 @@
         <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
           <a href="{{ cat.href }}" aria-label="{{ cat.title }} — zobacz oferty" style="display: flex; flex-direction: column; color: inherit; transition: transform .2s ease;" style-hover="transform: translateY(-4px);">
             <div style="position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3;">
-              <img src="{{ cat.src }}" alt="{{ cat.title }}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover;" decoding="async">
+              <img src="{{ cat.src }}" srcset="{{ cat.srcset }}" sizes="(max-width: 650px) min(82vw, 310px), (max-width: 1050px) 46vw, 320px" alt="{{ cat.title }}" width="638" height="478" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover;" decoding="async">
             </div>
             <div style="padding: 24px 4px 0; display: flex; flex-direction: column; flex: 1;">
-              <h3 style="min-height: 28px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 6px; letter-spacing: -0.01em;">{{ cat.title }}</h3>
+              <h3 style="min-height: 28px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 19px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 6px; letter-spacing: -0.01em;">{{ cat.title }}</h3>
               <p style="min-height: 44px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.55; color: oklch(0.52 0.02 250); margin: 0;">{{ cat.subtitle }}</p>
             </div>
           </a>
@@ -366,7 +772,7 @@
       <div id="why-header-grid" style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; margin-bottom: 56px; padding-bottom: 48px; border-bottom: 1px solid oklch(0.9 0.01 250);">
         <div>
           <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 16px;">Чому ми</span>
-          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; line-height: 1.14; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
+          <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 40px; line-height: 1.14; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em; text-wrap: pretty;">
             Чому MazurEstate?
           </h2>
         </div>
@@ -377,42 +783,42 @@
 
       <div id="why-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, minmax(200px, auto)); gap: 20px;">
         <div id="why-tile-big" style="position: relative; grid-column: span 2; grid-row: span 2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 36px;">
-          <img id="why-us-photo-v2" src="assets/images/individual-approach-v2.webp" alt="Doradca MazurEstate rozmawia z klientem" loading="lazy" decoding="async" width="1536" height="1024" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+          <img id="why-us-photo-v2" src="assets/images/individual-approach-v2.webp" srcset="assets/images/individual-approach-v2-800.webp 800w, assets/images/individual-approach-v2.webp 1536w" sizes="(max-width: 1050px) 94vw, 670px" alt="Doradca MazurEstate rozmawia z klientem" loading="lazy" decoding="async" width="1536" height="1024" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,25,50,0.35) 0%, rgba(15,25,50,0.82) 100%); z-index: 1; pointer-events: none;"></div>
           <div style="position: relative; z-index: 2;">
-            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: pretty;">{{ why1.title }}</h3>
+            <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: pretty;">{{ why1.title }}</h3>
             <p style="font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.85); margin: 0; max-width: 420px;">{{ why1.text }}</p>
           </div>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V11C19 15.6 16.1 19.2 12 21C7.9 19.2 5 15.6 5 11V6L12 3Z M8.8 12L11 14.2L15.5 9.7" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Підтримка на кожному етапі</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Підтримка на кожному етапі</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Ми супроводжуємо Вас від першої розмови, вибору або підготовки нерухомості, показів і переговорів до завершення угоди.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 19V13 M10 19V9 M16 19V5 M3 19H21 M5 9L10 5L14 8L20 3" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Знання ринку</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Знання ринку</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Ми аналізуємо актуальні пропозиції, ціни та потенціал нерухомості, допомагаючи приймати рішення на основі реальних даних і ринкової ситуації.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 5H16V14H9L5 18V14H4V5Z M9 9H12 M18 8H20V17H17L14 20V17H12" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Зрозуміла комунікація</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Зрозуміла комунікація</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Ми забезпечуємо прозору співпрацю: пояснюємо наступні кроки, відповідаємо на запитання та залишаємося на зв’язку протягом усього процесу.</p>
         </div>
 
         <div style="background: white; border: 1px solid oklch(0.91 0.01 250); border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: flex-start;">
           <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: oklch(0.95 0.03 250); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21Z M3.5 9H20.5 M3.5 15H20.5 M12 3C14.2 5.45 15.4 8.45 15.4 12C15.4 15.55 14.2 18.55 12 21 M12 3C9.8 5.45 8.6 8.45 8.6 12C8.6 15.55 9.8 18.55 12 21" stroke="oklch(0.5 0.14 250)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Обслуговування багатьма мовами</h3>
+          <h3 style="min-height: 44px; font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 15.5px; line-height: 1.35; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0 0 8px; letter-spacing: -0.01em;">Обслуговування багатьма мовами</h3>
           <p style="font-size: 13px; line-height: 1.48; color: oklch(0.5 0.02 250); margin: 0;">Ми працюємо з клієнтами з Польщі та з-за кордону, забезпечуючи зрозумілу комунікацію й допомогу в процесі купівлі, продажу або оренди.</p>
         </div>
       </div>
 
       <div id="services" style="scroll-margin-top:112px; margin-top: 48px; background: oklch(0.2 0.035 255); border-radius: 28px; padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
         <div>
-          <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 8px; letter-spacing: -0.01em; text-wrap: pretty;">Поговорімо про Вашу нерухомість</h3>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 24px; font-weight: 800; color: white; margin: 0 0 8px; letter-spacing: -0.01em; text-wrap: pretty;">Поговорімо про Вашу нерухомість</h3>
           <p style="font-size: 15px; color: rgba(255,255,255,0.66); margin: 0; text-wrap: pretty;">Незалежно від того, чи хочете Ви купити, продати, орендувати або інвестувати — почнімо з розмови.</p>
         </div>
         <a href="tel:+48503937749" class="me-cta me-cta-primary" style="flex-shrink: 0;" aria-label="Zadzwoń do MazurEstate: +48 503 937 749">Зв’язатися з нами</a>
@@ -425,14 +831,14 @@
     <div style="width: 100%; max-width: 900px;">
       <div style="text-align: center; margin-bottom: 48px;">
         <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Є запитання?</span>
-        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Найчастіші запитання</h2>
+        <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Найчастіші запитання</h2>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <sc-for list="{{ faqs }}" as="faq" hint-placeholder-count="5">
           <div style="border: 1px solid oklch(0.91 0.01 250); border-radius: 18px; background: white; overflow: hidden;">
             <button onclick="{{ toggleFaq }}" data-faq-id="{{ faq.id }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; background: none; border: none; cursor: pointer; text-align: left;">
-              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: oklch(0.26 0.03 250);">{{ faq.q }}</span>
+              <span style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 16.5px; font-weight: 700; color: oklch(0.26 0.03 250);">{{ faq.q }}</span>
               <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: oklch(0.96 0.012 250); display: flex; align-items: center; justify-content: center; transform: {{ faq.rotate }}; transition: transform 0.2s;">
                 <svg width="12" height="12" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="oklch(0.4 0.03 250)" stroke-width="1.6" stroke-linecap="round"></path></svg>
               </span>
@@ -451,14 +857,14 @@
     <div style="width: 100%; max-width: 1360px;">
       <div style="text-align: center; margin-bottom: 48px;">
         <span style="display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.5 0.14 250); margin-bottom: 14px;">Відгуки клієнтів</span>
-        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Що про нас говорять клієнти</h2>
+        <h2 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 800; color: oklch(0.26 0.03 250); margin: 0; letter-spacing: -0.02em;">Що про нас говорять клієнти</h2>
       </div>
 
       <div style="position: relative;">
-        <button id="testi-arrow-left" onclick="{{ scrollLeftBtn }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
+        <button id="testi-arrow-left" type="button" aria-label="Poprzednia opinia" onclick="{{ scrollLeftBtn }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button id="testi-arrow-right" onclick="{{ scrollRightBtn }}" style="position: absolute; right: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
+        <button id="testi-arrow-right" type="button" aria-label="Następna opinia" onclick="{{ scrollRightBtn }}" style="position: absolute; right: -22px; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(0.9 0.01 250); background: white; box-shadow: 0 8px 20px rgba(20,35,65,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: oklch(0.96 0.01 250);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="oklch(0.3 0.03 250)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
         <div id="testimonials-track" style="display: flex; gap: 24px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; cursor: auto; user-select: text; -webkit-user-select: text; -webkit-overflow-scrolling: touch;">
@@ -531,40 +937,40 @@
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Навігація</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Навігація</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a href="/uk/#categories" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Обрати нерухомість</a>
-            <a href="/uk/doradztwo/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Консультації</a>
-            <a href="/uk/kim-jestesmy/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Хто ми</a>
-            <a href="/uk/dla-deweloperow/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Для забудовників</a>
+            <a href="#categories" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Обрати нерухомість</a>
+            <a href="doradztwo/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Консультації</a>
+            <a href="kim-jestesmy/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Хто ми</a>
+            <a href="dla-deweloperow/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Для забудовників</a>
             <a href="tel:+48503937749" aria-label="Zadzwoń do MazurEstate: +48 503 937 749" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Контакти</a>
           </div>
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Пропозиції</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Пропозиції</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a href="/uk/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Квартири</a>
-            <a href="/uk/wyniki-wyszukiwania/?type=domy&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Будинки</a>
-            <a href="/uk/wyniki-wyszukiwania/?type=dzialki&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Земельні ділянки</a>
-            <a href="/uk/wyniki-wyszukiwania/?type=lokale&amp;transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Комерційні приміщення</a>
+            <a href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Квартири</a>
+            <a href="wyniki-wyszukiwania/?type=domy&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Будинки</a>
+            <a href="wyniki-wyszukiwania/?type=dzialki&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Земельні ділянки</a>
+            <a href="wyniki-wyszukiwania/?type=lokale&amp;transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Комерційні приміщення</a>
           </div>
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Проєкти</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Проєкти</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
-            <a data-seo-service="mieszkanie-pod-wynajem/" href="/uk/mieszkanie-pod-wynajem/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Купівля квартири для оренди у Варшаві</a>
-            <a href="/uk/wyniki-wyszukiwania/?transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Оренда</a>
-            <a href="/uk/wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Продаж квартир</a>
-            <a data-seo-service="lokal-medyczny/" href="/uk/lokal-medyczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Приміщення для медичного кабінету у Варшаві</a>
-            <a data-seo-service="lokal-gastronomiczny/" href="/uk/lokal-gastronomiczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Приміщення для ресторану, кафе та бару у Варшаві</a>
-            <a data-seo-service="grunt-pod-budowe/" href="/uk/grunt-pod-budowe/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Купівля та перевірка землі під забудову</a>
+            <a data-seo-service="mieszkanie-pod-wynajem/" href="mieszkanie-pod-wynajem/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Купівля квартири для оренди у Варшаві</a>
+            <a href="wyniki-wyszukiwania/?transaction=wynajem" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Оренда</a>
+            <a href="wyniki-wyszukiwania/?type=mieszkania&amp;transaction=sprzedaz" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Продаж квартир</a>
+            <a data-seo-service="lokal-medyczny/" href="lokal-medyczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Приміщення для медичного кабінету у Варшаві</a>
+            <a data-seo-service="lokal-gastronomiczny/" href="lokal-gastronomiczny/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Приміщення для ресторану, кафе та бару у Варшаві</a>
+            <a data-seo-service="grunt-pod-budowe/" href="grunt-pod-budowe/" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">Купівля та перевірка землі під забудову</a>
           </div>
         </div>
 
         <div>
-          <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Контакти</h4>
+          <h3 style="font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif; font-size: 14px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 20px;">Контакти</h3>
           <div style="display: flex; flex-direction: column; gap: 13px;">
             <span style="font-size: 14.5px; color: rgba(255,255,255,0.65); text-wrap: pretty;">ul. Franciszka Klimczaka 10A, lok. 5<br>02-797 Warszawa</span>
             <a href="tel:+48503937749" style="font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.65);" style-hover="color: white;">+48 503 937 749</a>
@@ -574,11 +980,11 @@
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px;">
-        <span style="font-size: 13px; color: rgba(255,255,255,0.45);">© 2026 MazurEstate. Усі права захищені.</span>
+        <span style="font-size: 13px; color: rgba(255,255,255,0.7);">© 2026 MazurEstate. Усі права захищені.</span>
         <div style="display: flex; gap: 24px;">
-          <a href="/uk/polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Політика конфіденційності</a>
-          <a href="/uk/polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Файли cookie</a>
-          <a href="/uk/regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.45);" style-hover="color: white;">Умови використання</a>
+          <a href="polityka-prywatnosci/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Політика конфіденційності</a>
+          <a href="polityka-cookies/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Файли cookie</a>
+          <a href="regulamin/" style="font-size: 13px; color: rgba(255,255,255,0.7);" style-hover="color: white;">Умови використання</a>
         </div>
       </div>
     </div>
@@ -592,6 +998,8 @@ class Component extends DCLogic {
   state = { activeTab: 'mieszkania', transaction: 'sprzedaz', transactionOpen: false, locationQuery: '', locationOpen: false, availableLocations: [], langOpen: false, lang: (() => { const params = new URLSearchParams(window.location.search); const code = window.MAZUR_LANG || params.get('lang') || 'pl'; return ({ pl: 'PL', uk: 'UKR', en: 'ENG', ru: 'RU' }[code] || 'PL'); })(), openFaq: -1, mobileMenuOpen: false };
 
   componentDidMount() {
+    // The build puts a static copy of the header and hero in the page for a fast first paint.
+    document.getElementById('home-shell')?.remove();
     this._locationsAbort = new AbortController();
     fetch('https://api.mazurestate.pl/api/mls-locations.php', { signal: this._locationsAbort.signal })
       .then(response => response.ok ? response.json() : Promise.reject(new Error('MLS locations unavailable')))
@@ -680,10 +1088,10 @@ class Component extends DCLogic {
     ];
     const categoryLang = ({ PL: 'pl', UKR: 'uk', ENG: 'en', RU: 'ru' }[this.state.lang] || 'pl');
     const categories = [
-      { src: 'assets/images/category-apartments.webp', title: 'Mieszkania', subtitle: 'Nowoczesne mieszkania', href: `wyniki-wyszukiwania/?type=mieszkania&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-houses.webp', title: 'Domy', subtitle: 'Komfortowe domy rodzinne', href: `wyniki-wyszukiwania/?type=domy&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-land.webp', title: 'Działki', subtitle: 'Grunty pod inwestycje', href: `wyniki-wyszukiwania/?type=dzialki&transaction=sprzedaz&lang=${categoryLang}` },
-      { src: 'assets/images/category-commercial.webp', title: 'Lokale komercyjne', subtitle: 'Przestrzeń dla biznesu', href: `wyniki-wyszukiwania/?type=lokale&transaction=wynajem&lang=${categoryLang}` },
+      { src: 'assets/images/category-apartments-638.webp', srcset: 'assets/images/category-apartments-420.webp 420w, assets/images/category-apartments-638.webp 638w', title: 'Mieszkania', subtitle: 'Nowoczesne mieszkania', href: `wyniki-wyszukiwania/?type=mieszkania&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-houses-638.webp', srcset: 'assets/images/category-houses-420.webp 420w, assets/images/category-houses-638.webp 638w', title: 'Domy', subtitle: 'Komfortowe domy rodzinne', href: `wyniki-wyszukiwania/?type=domy&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-land-638.webp', srcset: 'assets/images/category-land-420.webp 420w, assets/images/category-land-638.webp 638w', title: 'Działki', subtitle: 'Grunty pod inwestycje', href: `wyniki-wyszukiwania/?type=dzialki&transaction=sprzedaz&lang=${categoryLang}` },
+      { src: 'assets/images/category-commercial-638.webp', srcset: 'assets/images/category-commercial-420.webp 420w, assets/images/category-commercial-638.webp 638w', title: 'Lokale komercyjne', subtitle: 'Przestrzeń dla biznesu', href: `wyniki-wyszukiwania/?type=lokale&transaction=wynajem&lang=${categoryLang}` },
     ];
     const languageParams = new URLSearchParams(window.location.search);
     const detectedLanguage = window.MAZUR_LANG || languageParams.get('lang') || 'pl';
@@ -831,12 +1239,14 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="assets/js/homepage-i18n.js?v=20261003-titles"></script>
-<script async="" src="assets/js/featured-offers.js?v=20261008-static-i18n"></script>
-<script src="assets/js/residual-i18n.js?v=20261003-titles"></script>
-<script async="" src="assets/js/enquiry.js?v=6"></script>
-<script async="" src="assets/js/contact-options.js?v=7"></script>
-<script async="" src="assets/js/cookie-consent.js?v=ga4-events-20261220b"></script>
+<!-- Deferred scripts run in this order. support.js must be last: it renders the page from the translated template. -->
+<script defer="" src="assets/js/homepage-i18n.js?v=20261003-titles"></script>
+<script defer="" src="assets/js/residual-i18n.js?v=20261003-titles"></script>
+<script defer="" src="assets/js/featured-offers.js?v=20261222-image-sizes"></script>
+<script defer="" src="assets/js/enquiry.js?v=7"></script>
+<script defer="" src="assets/js/contact-options.js?v=7"></script>
+<script defer="" src="assets/js/cookie-consent.js?v=20261222-dialog"></script>
+<script defer="" src="assets/js/support.js?v=20261222-home-shell"></script>
 
 
 </body></html>
