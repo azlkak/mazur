@@ -106,6 +106,7 @@ Poniższy kontrakt wynika z `server/mls/public/api/` w `main@b365b4e`. Hostinger
 | Metoda i ścieżka | Cel / parametry | Odpowiedź i ograniczenia |
 | --- | --- | --- |
 | `GET /api/mls-test.php` | Lista kandydatów `publishable=1`; bez parametrów | `{demo:false,count,offers:[…]}`; każde `images` ma najwyżej 5 URL, `imageCount` podaje liczbę wszystkich. Ukryte i zduplikowane `companyId:number` pomijane; błąd DB → 500. Brak uwierzytelnienia. |
+| `GET /api/offers.php` | Parametry strony wyników (`type`, `transaction`, `location`, `priceMin`…`photos`) oraz `sort`, `page`, `perPage` (5/10/20/50) | `{demo:false,count,page,pages,perPage,offers:[…]}`; jedna strona wyników w kształcie jak w `mls-test.php`. Wyszukiwarka używa go zamiast pełnej listy; gdy zwraca błąd, wraca do `mls-test.php` i filtruje w przeglądarce. Logika: `offer-list.php`, test: `scripts/test-offer-list.php`. |
 | `GET /api/mls-offer.php?id=<id>` | Szczegół, MLS numeryczny lub `esti-<id>` | `{demo:false,offer:{…}}` z ceną, parametrami, pełną tablicą zdjęć, `description`, `descriptionDocument`, `descriptionLanguage:'pl'`; zły ID → 400, brak/ukryta → 404, błąd serwera → 500. Publiczny. |
 | `GET /api/mls-image.php?name=<sha256>.jpg|png` | Obraz z prywatnego magazynu | JPEG/PNG, cache 7 dni; nieprawidłowa nazwa lub brak pliku → 404. Publiczny; nazwa jest ściśle walidowana. |
 | `GET /api/mls-locations.php` | Dostępne miasto/dzielnica | `{count,locations:[{city,district}]}` z aktywnych, nieukrytych ofert; błąd → 500. Publiczny. |

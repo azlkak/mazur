@@ -24,6 +24,7 @@ jobs:
           find server/mls/public -name '*.php' -print0 | xargs -0 -n1 php -l
           find server/mls/private -name '*.php' -print0 | xargs -0 -n1 php -l
           php scripts/test-offer-translation-core.php
+          php scripts/test-offer-list.php
           php scripts/test-offer-ssr.php
           php scripts/test-integration-alerts.php
           php scripts/test-search-results-seo.php --preview
