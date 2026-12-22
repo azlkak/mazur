@@ -90,25 +90,33 @@
   let fullCatalogue=null,requestSerial=0;
   async function loadOffers(sortValue,count,page){
     const serial=++requestSerial;
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),12000);
+    // Each request gets its own 12 s limit, so a stalled offers.php still leaves time for the fallback.
+    const timed=()=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);return {signal:controller.signal,done:()=>clearTimeout(timer)}};
     try{
       if(!fullCatalogue){
         try{
           const query=new URLSearchParams({lang,type,transaction,sort:sortValue,perPage:String(count),page:String(page)});
           filterKeys.forEach(key=>{const value=params.get(key);if(value)query.set(key,value)});
-          const response=await fetch(`${pageApiUrl}?${query}`,{headers:{Accept:'application/json'},signal:controller.signal});
-          if(!response.ok)throw new Error('Paged API unavailable');
-          const payload=await response.json();
+          const limit=timed();
+          let payload;
+          try{
+            const response=await fetch(`${pageApiUrl}?${query}`,{headers:{Accept:'application/json'},signal:limit.signal});
+            if(!response.ok)throw new Error('Paged API unavailable');
+            payload=await response.json();
+          }finally{limit.done()}
           if(!Array.isArray(payload.offers)||!Number.isInteger(payload.count))throw new Error('Paged API invalid');
           if(serial!==requestSerial)return false;
           serverPaging=true;total=payload.count;serverPages=payload.pages;currentPage=payload.page||1;
           offers=payload.offers.map(toOffer);loadError=false;
           return true;
-        }catch(error){if(serial!==requestSerial)return false;if(error.name==='AbortError')throw error}
-        const response=await fetch(`${apiUrl}?lang=${encodeURIComponent(lang)}`,{headers:{Accept:'application/json'},signal:controller.signal});
-        if(!response.ok)throw new Error('MLS API unavailable');
-        const payload=await response.json();
+        }catch(error){if(serial!==requestSerial)return false}
+        const limit=timed();
+        let payload;
+        try{
+          const response=await fetch(`${apiUrl}?lang=${encodeURIComponent(lang)}`,{headers:{Accept:'application/json'},signal:limit.signal});
+          if(!response.ok)throw new Error('MLS API unavailable');
+          payload=await response.json();
+        }finally{limit.done()}
         if(!availableLocations.length)setLocations(payload.offers);
         fullCatalogue=payload.offers.map(toOffer).filter(matchesFilters);
       }
@@ -119,7 +127,7 @@
       if(serial!==requestSerial)return false;
       loadError=true;offers=[];total=0;
       return true;
-    }finally{clearTimeout(timeout)}
+    }
   }
   const initialPage=Number(params.get('page'));
   let currentPage=Number.isInteger(initialPage)&&initialPage>0?initialPage:1;
@@ -252,11 +260,12 @@
   window.addEventListener('popstate',()=>{const p=Number(new URLSearchParams(location.search).get('page'));currentPage=Number.isInteger(p)&&p>0?p:1;void refresh()});
   perPage.addEventListener('change',()=>{currentPage=1;void refresh()});sort.addEventListener('change',()=>{currentPage=1;void refresh()});
   // Server paging asks for the new page; the full-list fallback only re-renders.
-  async function refresh(){if(serverPaging){list.setAttribute('aria-busy','true');const applied=await loadOffers(sort.value,Number(perPage.value),currentPage);list.removeAttribute('aria-busy');if(!applied)return;updateSummary()}render()}
+  // Before the first response (loading) a control change starts a new request; an older response is then ignored.
+  async function refresh(){if(serverPaging||loading){list.setAttribute('aria-busy','true');const applied=await loadOffers(sort.value,Number(perPage.value),currentPage);if(!applied)return;list.removeAttribute('aria-busy');if(loadError&&serverRendered)return;loading=false;updateSummary()}render()}
   const picker=document.getElementById('language-picker');
   if(picker){const trigger=picker.querySelector('.language-trigger');trigger.addEventListener('click',()=>{const open=picker.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open))});picker.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{params.delete('lang');location.href=window.mazurLocalizedUrl(`../wyniki-wyszukiwania/?${params.toString()}`,button.dataset.lang)}));document.addEventListener('click',e=>{if(!picker.contains(e.target)){picker.classList.remove('open');trigger.setAttribute('aria-expanded','false')}})}
   render();
-  void loadOffers(sort.value,Number(perPage.value),currentPage).then(()=>{if(loadError&&serverRendered)return;loading=false;updateSummary();render()});
+  void refresh();
   void galleryPromise.then(()=>{if(!loading)render()});
 })();
 
