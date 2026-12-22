@@ -10,7 +10,7 @@
     uk: { rooms: 'Кімнати', plot: 'ділянка', month: ' / міс.', all: 'Переглянути всі пропозиції', empty: 'Зараз немає пропозицій у цій категорії. Зателефонуйте, і ми пошукаємо для Вас.', error: 'Не вдалося завантажити пропозиції. Скористайтеся пошуком або спробуйте ще раз за мить.' },
     ru: { rooms: 'Комнаты', plot: 'участок', month: ' / мес.', all: 'Смотреть все предложения', empty: 'Сейчас нет предложений в этой категории. Позвоните, и мы поищем для вас.', error: 'Не удалось загрузить предложения. Воспользуйтесь поиском или попробуйте ещё раз чуть позже.' }
   }[lang];
-  const SHOWN = 9;
+  const SHOWN = 6; // Hostinger answers 429 after about ten quick requests, photos included
   const type = section.dataset.type;
   const grid = section.querySelector('.category-offers-grid');
   const all = section.querySelector('.category-offers-all');
@@ -29,7 +29,11 @@
     image.decoding = 'async';
     image.width = 600;
     image.height = 450;
-    image.onerror = () => { image.onerror = null; image.removeAttribute('srcset'); image.src = fallback; };
+    // A refused photo gets one more try before the category picture takes its place.
+    image.onerror = () => {
+      image.onerror = () => { image.onerror = null; image.removeAttribute('srcset'); image.src = fallback; };
+      setTimeout(() => { if (image.srcset) image.srcset = image.srcset; else image.src = image.src; }, 4000);
+    };
     if (photo && /\/mls-image\.php\?name=[^&]+$/.test(photo)) {
       image.sizes = '(max-width: 600px) 92vw, (max-width: 960px) 46vw, 440px';
       image.srcset = [600, 1000].map(width => `${photo}&w=${width} ${width}w`).join(', ');
@@ -60,7 +64,13 @@
     let content;
     try {
       const query = new URLSearchParams({ lang, type, transaction, sort: 'newest', perPage: '10' });
-      const response = await fetch(`https://api.mazurestate.pl/api/offers.php?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(12000) });
+      const load = () => fetch(`https://api.mazurestate.pl/api/offers.php?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(12000) });
+      let response = await load();
+      if (response.status === 429) {
+        await new Promise(resolve => setTimeout(resolve, 4000));
+        if (request !== serial) return;
+        response = await load();
+      }
       if (!response.ok) throw new Error('Offers unavailable');
       const { offers, count } = await response.json();
       if (!Array.isArray(offers)) throw new Error('Offers invalid');
