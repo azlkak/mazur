@@ -25,6 +25,7 @@ jobs:
           find server/mls/private -name '*.php' -print0 | xargs -0 -n1 php -l
           php scripts/test-offer-translation-core.php
           php scripts/test-offer-list.php
+          php scripts/test-mls-image.php
           php scripts/test-offer-ssr.php
           php scripts/test-integration-alerts.php
           php scripts/test-search-results-seo.php --preview
@@ -34,7 +35,7 @@ jobs:
           node --check wyniki-wyszukiwania/script.js
           node --check assets/js/seo.js
           node --check assets/js/language-routing.js
-          node --test scripts/test-polish-offer-routing.mjs scripts/test-prerender-category-pages.mjs
+          node --test scripts/test-polish-offer-routing.mjs scripts/test-prerender-category-pages.mjs scripts/test-prerender-home-shell.mjs
           python3 scripts/check-language-routes.py
       - uses: actions/setup-node@v4
         with:
@@ -49,6 +50,7 @@ jobs:
           node --check scripts/prerender-category-pages.mjs
           node scripts/prerender-category-pages.mjs "$RUNNER_TEMP/mazur-build/public"
           PRERENDER_CHROME_CHANNEL=chrome node scripts/prerender-translations.mjs "$RUNNER_TEMP/mazur-build/public"
+          PRERENDER_CHROME_CHANNEL=chrome node scripts/prerender-home-shell.mjs "$RUNNER_TEMP/mazur-build/public"
           printf '{"source_sha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/mazur-build/public/release.json"
       - uses: actions/upload-artifact@v4
         with:

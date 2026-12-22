@@ -42,6 +42,8 @@
   }
   function initialize(root){
     if(root.dataset.enquiryReady==='1')return;
+    // The homepage template is rendered into new elements; a form built inside it would lose its listeners.
+    if(root.closest('x-dc'))return;
     root.dataset.enquiryReady='1';render(root);if(currentOffer&&root.dataset.context==='offer')updateContext(root,currentOffer);
   }
   function scan(scope=document){
