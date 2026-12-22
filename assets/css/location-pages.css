@@ -1,0 +1,31 @@
+/* Location pages (/mieszkania-na-sprzedaz-…/); cards and buttons come from category-offers.css and property-pages.css. */
+.location-hero .hero-copy { max-width: 760px; }
+.location-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.location-call { border: 1px solid #ffffff80; color: #fff; }
+.location-stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0; }
+.location-stats dl > div { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.location-stats dt { color: var(--muted); font-size: 14px; font-weight: 700; }
+.location-stats dd { margin: 0; font: 800 26px/1.2 'Plus Jakarta Sans', sans-serif; }
+.location-stats > p { margin: 12px 4px 28px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+#oferty { scroll-margin-top: 110px; }
+.location-more { margin: 40px 0 16px; font-size: 22px; }
+.location-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+.location-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; height: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.location-rows a:hover { border-color: var(--blue); }
+.location-row-title { grid-column: 1 / -1; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.location-row-facts { color: #5e6b7c; font-size: 14px; }
+.location-rows strong { font-size: 15px; white-space: nowrap; }
+.location-rest { margin-top: 14px; }
+.location-rest summary { width: fit-content; min-height: 44px; padding: 12px 4px; color: var(--blue); font-weight: 800; cursor: pointer; }
+.location-rest[open] summary { margin-bottom: 8px; }
+.location-about .eyebrow { color: var(--blue); }
+.location-texts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.location-texts article { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+.location-texts h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+.location-texts p { margin: 0; color: #4d596a; font-size: 16px; line-height: 1.7; }
+.location-others { padding: 48px 0; }
+.location-others h2 { margin: 0 0 20px; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+@media (max-width: 960px) { .location-texts, .location-rows { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .location-stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .location-stats dl > div { justify-content: space-between; padding: 16px; } .location-stats dd { font-size: 19px; } }
+/* On phones the text lies across the whole photo, so the photo is darker. */
+@media (max-width: 820px) { .location-hero .hero-card::after { background: linear-gradient(180deg, rgba(10,24,43,.62) 0%, rgba(10,24,43,.82) 45%, rgba(10,24,43,.7) 100%); } .location-hero .lead { color: #fff; } }

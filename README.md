@@ -17,6 +17,7 @@ no package manager; a small Python script prepares a public-only deployment.
 - `wyniki-wyszukiwania/` — search results page
 - `oferta/` — property details template and client-side interactions
 - `mieszkania/`, `domy/`, `dzialki/`, `lokale-komercyjne/` — property category pages, with a search preset to the category and its newest offers (`compact-search.js`, `category-offers.js`)
+- `mieszkania-na-sprzedaz-<district>/` — location pages with current offers, rendered by PHP (`server/mls/public/lokalizacje/index.php`, texts in `api/location-content.php`); listed in `sitemap-lokalizacje.xml`
 - `polityka-prywatnosci/`, `polityka-cookies/`, `regulamin/` — legal pages
 - `assets/css/` — shared styles
 - `assets/js/` — shared scripts and translations

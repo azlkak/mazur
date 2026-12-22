@@ -31,3 +31,9 @@
 }
 /* responsive.css loads later and would put the category name under the back link. */
 @media (max-width: 1100px) { .hero-card .hero-copy { padding-top: 82px; } }
+/* Links to the location pages, on /mieszkania/ and between districts. */
+.location-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.location-links a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 700; }
+.location-links a:hover { border-color: var(--blue); color: var(--blue); }
+.category-locations { padding: 8px 0 40px; }
+.category-locations h2 { margin: 0 0 18px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; }
