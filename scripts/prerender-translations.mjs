@@ -28,8 +28,11 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 const LANGS = ['en', 'uk', 'ru'];
-// Offer and search pages are noindex templates filled from the API.
-const SKIP = new Set(['oferta', 'wyniki-wyszukiwania']);
+// Offer and search pages are noindex templates filled from the API. Category pages
+// are written in their own language by prerender-category-pages.mjs (run first);
+// here the only changes would come from the shared header script, which must stay
+// in JavaScript because property-page.js looks for its own header.
+const SKIP = new Set(['oferta', 'wyniki-wyszukiwania', 'domy', 'dzialki', 'lokale-komercyjne', 'mieszkania']);
 const SETTLE_MS = 4500; // translation scripts re-run at 1.5 s and 3 s
 const ATTRS = ['aria-label', 'placeholder', 'title', 'alt', 'href'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',

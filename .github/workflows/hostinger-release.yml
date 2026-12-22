@@ -33,7 +33,7 @@ jobs:
           node --check wyniki-wyszukiwania/script.js
           node --check assets/js/seo.js
           node --check assets/js/language-routing.js
-          node --test scripts/test-polish-offer-routing.mjs
+          node --test scripts/test-polish-offer-routing.mjs scripts/test-prerender-category-pages.mjs
           python3 scripts/check-language-routes.py
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +45,8 @@ jobs:
         run: |
           python3 scripts/build-hostinger-site.py "$RUNNER_TEMP/mazur-build"
           node --check scripts/prerender-translations.mjs
+          node --check scripts/prerender-category-pages.mjs
+          node scripts/prerender-category-pages.mjs "$RUNNER_TEMP/mazur-build/public"
           PRERENDER_CHROME_CHANNEL=chrome node scripts/prerender-translations.mjs "$RUNNER_TEMP/mazur-build/public"
           printf '{"source_sha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/mazur-build/public/release.json"
       - uses: actions/upload-artifact@v4
