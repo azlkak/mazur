@@ -1,0 +1,66 @@
+/* Guide articles (poradniki). */
+:root{--navy:#172536;--blue:#0870bb;--muted:#52606f;--line:#dfe5eb;--bg:#f7fafd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1360px,calc(100% - 80px));margin-inline:auto}
+.guide{padding:56px 0 64px}
+.guide h1,.guide h2{font-family:'Plus Jakarta Sans',sans-serif;text-wrap:balance}
+.guide-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-bottom:56px}
+.guide-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.eyebrow{margin:0 0 14px;color:var(--blue);font-size:14px;font-weight:800}
+.guide-hero h1{margin:0 0 22px;font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.08;letter-spacing:-.035em}
+.guide-lead{max-width:640px;margin:0;color:var(--muted);font-size:18px;line-height:1.7}
+.guide-meta{margin:22px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.guide-layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:72px;align-items:start}
+.guide-toc{position:sticky;top:130px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.guide-toc strong{display:block;margin-bottom:8px;font-size:15px}
+.guide-toc a{display:block;padding:8px 0;color:var(--muted);font-size:14px;line-height:1.4}
+.guide-toc a:hover{color:var(--blue)}
+.guide-content section{scroll-margin-top:130px}
+.guide-content section+section{margin-top:52px}
+.guide-content h2{margin:0 0 18px;font-size:clamp(25px,2.6vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.guide-content p,.guide-content li{font-size:17px;line-height:1.75}
+.guide-content p{margin:0 0 18px}
+.guide-content ul,.guide-content ol{margin:0 0 18px;padding-left:22px}
+.guide-content li+li{margin-top:9px}
+.guide-content a{color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.guide-answer{padding:32px 36px;border-radius:24px;background:#e8f3fb}
+.guide-answer :last-child{margin-bottom:0}
+.guide-table{margin:26px 0;overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+.guide-table table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.guide-table caption{padding:18px 20px 12px;text-align:left;font-weight:750}
+.guide-table th,.guide-table td{padding:13px 20px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
+.guide-table th:first-child{text-align:left}
+.guide-table thead th{color:var(--muted);font-size:14px;font-weight:700}
+.guide-table tbody th{font-weight:550}
+.guide-table td{font-weight:650}
+.guide-total th,.guide-total td{background:#f2f7fb;font-weight:800!important}
+.guide-scenarios td{white-space:nowrap}
+.is-plus{color:#17693f}
+.is-minus{color:#a5342a}
+.guide-sources p,.guide-sources li{color:var(--muted);font-size:15px}
+.final-cta{margin-top:64px;padding:48px 54px;display:flex;align-items:center;justify-content:space-between;gap:45px;border-radius:28px;background:var(--navy);color:#fff}
+.final-cta h2{margin:0 0 12px;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.025em}
+.final-cta p{max-width:640px;margin:0;color:#ffffffc9;font-size:16px;line-height:1.7}
+.final-cta .button{min-height:52px;padding:0 30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#fff;color:var(--navy);font-size:15px;font-weight:800;white-space:nowrap}
+@media(max-width:1000px){
+  .guide-hero{grid-template-columns:1fr;gap:32px}
+  .guide-layout{grid-template-columns:minmax(0,1fr);gap:36px}
+  .guide-toc{position:static}
+}
+@media(max-width:650px){
+  .shell{width:calc(100% - 32px)}
+  .guide{padding:34px 0 44px}
+  .guide-hero{margin-bottom:34px}
+  .guide-hero img{border-radius:20px}
+  .guide-lead{font-size:17px}
+  .guide-content p,.guide-content li{font-size:16px}
+  .guide-sources p,.guide-sources li{font-size:15px}
+  .guide-answer{padding:24px 20px}
+  .guide-table table{font-size:14.5px}
+  .guide-table th,.guide-table td{padding:11px 12px}
+  .guide-table caption{padding:15px 12px 10px}
+  .final-cta{padding:34px 24px;flex-direction:column;align-items:flex-start;gap:26px}
+}

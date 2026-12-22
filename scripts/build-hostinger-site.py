@@ -16,6 +16,7 @@ PAGE_DIRS = [
     "lokal-gastronomiczny", "grunt-pod-budowe", "mieszkanie-pod-wynajem",
     "kim-jestesmy", "mieszkania", "domy", "dzialki", "lokale-komercyjne",
     "polityka-prywatnosci", "polityka-cookies", "regulamin",
+    "najem-czy-zakup-mieszkania-warszawa",
 ]
 ROOT_FILES = ["index.html", "sitemap.xml", "robots.txt", "favicon.ico"]
 SERVER_FILES = {

@@ -13,8 +13,9 @@
   const candidate = segments.length ? segments[segments.length - 1] + '/' : '';
   const route = config.pages[candidate] ? candidate : '';
   const requested = (window.MAZUR_LANG || new URLSearchParams(location.search).get('lang'));
-  const lang = config.languages.includes(requested) ? requested : 'pl';
   const page = config.pages[route];
+  // Guides may exist in some languages only.
+  const lang = (page.languages || config.languages).includes(requested) ? requested : 'pl';
   const canonical = config.base + (lang === 'pl' ? '' : lang + '/') + route;
   function meta(name, content, property = false) {
     const attr = property ? 'property' : 'name';
@@ -32,7 +33,7 @@
     if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
     link.href = canonical;
     meta('og:title', title, true); meta('og:description', page.descriptions[lang], true);
-    meta('og:url', canonical, true); meta('og:type', 'website', true); meta('og:site_name', 'MazurEstate', true);
+    meta('og:url', canonical, true); meta('og:type', page.article ? 'article' : 'website', true); meta('og:site_name', 'MazurEstate', true);
     meta('og:locale', {pl:'pl_PL',en:'en_GB',uk:'uk_UA',ru:'ru_RU'}[lang], true);
     let schema = document.getElementById('seo-structured-data');
     if (!schema) { schema=document.createElement('script'); schema.id='seo-structured-data'; schema.type='application/ld+json'; document.head.appendChild(schema); }
@@ -44,6 +45,7 @@
       {'@type':'WebSite','@id':config.base+'#website',url:config.base,name:'MazurEstate',publisher:{'@id':businessId},inLanguage:config.languages},
       {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description:page.descriptions[lang],inLanguage:lang,isPartOf:{'@id':config.base+'#website'},about:{'@id':businessId}}];
     if(page.service) graph.push({'@type':'Service','@id':canonical+'#service',name:page.names[lang],description:page.descriptions[lang],url:canonical,provider:{'@id':businessId}});
+    if(page.article) graph.push({'@type':'Article','@id':canonical+'#article',headline:page.article.headline,description:page.descriptions[lang],image:config.base+page.article.image,datePublished:page.article.published,dateModified:page.article.modified,inLanguage:lang,mainEntityOfPage:{'@id':canonical+'#webpage'},author:{'@id':businessId},publisher:{'@id':businessId}});
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});
   }
   apply();
