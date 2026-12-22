@@ -39,6 +39,7 @@ jobs:
           node --check assets/js/language-routing.js
           node --test scripts/test-polish-offer-routing.mjs scripts/test-prerender-category-pages.mjs scripts/test-prerender-home-shell.mjs
           python3 scripts/check-language-routes.py
+          python3 scripts/test-guide-numbers.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22

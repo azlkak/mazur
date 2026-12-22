@@ -14,11 +14,14 @@
     const lang = langFromUrl(), t = copy[lang], current = './';
     const preserved = new URLSearchParams(location.search); preserved.delete('lang');
     const currentBase = `${current}${preserved.toString() ? `?${preserved}` : ''}`;
+    // A guide without a translation sends the other languages to their homepage.
+    const pageLangs = window.MAZUR_SEO?.pages[location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop() + '/']?.languages;
+    const languageBase = code => (pageLangs && !pageLangs.includes(code) ? '../' : currentBase);
     const home = window.mazurLocalizedUrl('../', lang);
     const advisoryUrl = window.mazurLocalizedUrl('../doradztwo/', lang);
     const developersUrl = window.mazurLocalizedUrl('../dla-deweloperow/', lang);
     const aboutUrl = window.mazurLocalizedUrl('../kim-jestesmy/', lang);
-    if (header) header.innerHTML = `<div class="header-bar shell"><a class="brand" href="${home}#top" aria-label="MazurEstate — strona główna"><img src="../assets/images/mazur-estate-logo-transparent.png" alt="MazurEstate"></a><nav class="main-nav"><a href="${home}#categories">${t.choose}</a><a href="${advisoryUrl}">${t.advisory}</a><a href="${home}#why-us">${t.why}</a><a href="${developersUrl}">${t.developers}</a><a href="${aboutUrl}">${t.about}</a><a href="tel:+48503937749">${t.contact}</a></nav><div class="header-actions"><div class="chrome-language"><button type="button" aria-expanded="false">🌐 <span>${lang==='en'?'ENG':lang==='uk'?'UKR':lang.toUpperCase()}</span><b>⌄</b></button><div>${[['pl','PL'],['uk','UKR'],['en','ENG'],['ru','RU']].map(([code,label])=>`<a href="${withLang(currentBase,code)}">${label}</a>`).join('')}</div></div><a class="phone" href="tel:+48503937749">+48 503 937 749</a><a class="button chrome-primary" href="tel:+48503937749">${t.contactUs}</a></div></div>`;
+    if (header) header.innerHTML = `<div class="header-bar shell"><a class="brand" href="${home}#top" aria-label="MazurEstate — strona główna"><img src="../assets/images/mazur-estate-logo-transparent.png" alt="MazurEstate"></a><nav class="main-nav"><a href="${home}#categories">${t.choose}</a><a href="${advisoryUrl}">${t.advisory}</a><a href="${home}#why-us">${t.why}</a><a href="${developersUrl}">${t.developers}</a><a href="${aboutUrl}">${t.about}</a><a href="tel:+48503937749">${t.contact}</a></nav><div class="header-actions"><div class="chrome-language"><button type="button" aria-expanded="false">🌐 <span>${lang==='en'?'ENG':lang==='uk'?'UKR':lang.toUpperCase()}</span><b>⌄</b></button><div>${[['pl','PL'],['uk','UKR'],['en','ENG'],['ru','RU']].map(([code,label])=>`<a href="${withLang(languageBase(code),code)}">${label}</a>`).join('')}</div></div><a class="phone" href="tel:+48503937749">+48 503 937 749</a><a class="button chrome-primary" href="tel:+48503937749">${t.contactUs}</a></div></div>`;
     if (header) {
       const bar = header.querySelector('.header-bar');
       header.querySelector('.brand')?.setAttribute('aria-label', `MazurEstate — ${{pl:'strona główna',en:'home',uk:'головна',ru:'главная'}[lang]}`);
@@ -82,6 +85,12 @@
         link.textContent = window.MAZUR_SEO.pages[route].names[lang];
         serviceColumn.appendChild(link);
       });
+      if (lang === 'pl') {
+        const guide = document.createElement('a');
+        guide.href = '../najem-czy-zakup-mieszkania-warszawa/';
+        guide.textContent = 'Poradnik: najem czy zakup';
+        serviceColumn.appendChild(guide);
+      }
     }
     const legalBar=footer?.querySelector('.copyright span:last-child');
     if(legalBar){legalBar.className='legal-links';legalBar.innerHTML=`<a href="../polityka-prywatnosci/?lang=${lang}">${t.privacy}</a><a href="../polityka-cookies/?lang=${lang}">${t.cookies}</a><a href="../regulamin/?lang=${lang}">${t.terms}</a>`;}

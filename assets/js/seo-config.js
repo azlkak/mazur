@@ -279,6 +279,25 @@ window.MAZUR_SEO = {
       },
       "index": false,
       "service": false
+    },
+    "najem-czy-zakup-mieszkania-warszawa/": {
+      "names": {
+        "pl": "Najem czy zakup mieszkania w Warszawie? Koszty 2026"
+      },
+      "descriptions": {
+        "pl": "Co się bardziej opłaca w Warszawie: najem czy zakup mieszkania? Porównujemy ratę, czynsz i koszty transakcji dla 50 m² na danych z końca 2026 roku."
+      },
+      "index": true,
+      "service": false,
+      "languages": [
+        "pl"
+      ],
+      "article": {
+        "headline": "Najem czy zakup mieszkania w Warszawie?",
+        "image": "assets/images/advisory/rental-apartment.webp",
+        "published": "2026-12-22",
+        "modified": "2026-12-22"
+      }
     }
   }
 };
