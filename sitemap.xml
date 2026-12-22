@@ -257,6 +257,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/kim-jestesmy/" />
   </url>
   <url>
+    <loc>https://mazurestate.pl/mieszkania/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mazurestate.pl/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mazurestate.pl/en/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/mieszkania/" />
+  </url>
+  <url>
+    <loc>https://mazurestate.pl/en/mieszkania/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mazurestate.pl/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mazurestate.pl/en/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/mieszkania/" />
+  </url>
+  <url>
+    <loc>https://mazurestate.pl/uk/mieszkania/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mazurestate.pl/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mazurestate.pl/en/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/mieszkania/" />
+  </url>
+  <url>
+    <loc>https://mazurestate.pl/ru/mieszkania/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mazurestate.pl/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mazurestate.pl/en/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mazurestate.pl/uk/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mazurestate.pl/ru/mieszkania/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazurestate.pl/mieszkania/" />
+  </url>
+  <url>
     <loc>https://mazurestate.pl/domy/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://mazurestate.pl/domy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mazurestate.pl/en/domy/" />

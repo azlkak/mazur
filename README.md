@@ -16,7 +16,7 @@ no package manager; a small Python script prepares a public-only deployment.
 - `kim-jestesmy/` — about page
 - `wyniki-wyszukiwania/` — search results page
 - `oferta/` — property details template and client-side interactions
-- `domy/`, `dzialki/`, `lokale-komercyjne/` — property category pages
+- `mieszkania/`, `domy/`, `dzialki/`, `lokale-komercyjne/` — property category pages
 - `polityka-prywatnosci/`, `polityka-cookies/`, `regulamin/` — legal pages
 - `assets/css/` — shared styles
 - `assets/js/` — shared scripts and translations

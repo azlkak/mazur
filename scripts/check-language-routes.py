@@ -9,7 +9,7 @@ LANGS = ('pl', 'en', 'uk', 'ru')
 NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
 root = ET.parse(ROOT / 'sitemap.xml').getroot()
 urls = root.findall('s:url', NS)
-assert len(urls) == 56, f'Expected 56 indexable URLs, got {len(urls)}'
+assert len(urls) == 60, f'Expected 60 indexable URLs, got {len(urls)}'
 for entry in urls:
     url = entry.find('s:loc', NS).text
     parsed = urlparse(url)
