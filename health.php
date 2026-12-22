@@ -29,6 +29,13 @@ try {
         $run = (int)($status['last_run_at'] ?? 0);
         if ($run < time() - 8100 || !in_array($status['result'] ?? '', ['success', 'running'], true)) $ok = false;
         if (($status['result'] ?? '') === 'running' && $run < time() - 5400) $ok = false;
+        if ($source === 'mls') {
+            // The importer reports success when no package arrives, so check data freshness too.
+            $latest = $db->query("SELECT UNIX_TIMESTAMP(MAX(imported_at)) FROM mls_batches WHERE source = 'mls'");
+            $importedAt = (int)$latest->fetchColumn();
+            $latest->closeCursor();
+            if ($importedAt < time() - max(10800, (int)($config['mls_max_quiet_seconds'] ?? 86400))) $ok = false;
+        }
         $feedRoot = $source === 'mls' ? $root : $root . '/esticrm';
         if (count(glob($feedRoot . '/errors/*.zip') ?: []) > 0) $ok = false;
         foreach (['incoming' => 8100, 'processing' => 5400] as $folder => $limit) {
