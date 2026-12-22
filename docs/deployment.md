@@ -5,6 +5,8 @@ natomiast produkcyjny ruch `mazurestate.pl` i `www.mazurestate.pl` obsługuje
 Hostinger. Workflow `Hostinger release` buduje publiczne pliki po pushu do
 `main` i zapisuje je na gałęzi `hostinger-live`. Hostinger jest połączony
 z tą gałęzią i katalogiem `site-live` przez włączony Git auto-deployment.
+Adresy `www.mazurestate.pl/...` dostają 301 na `https://mazurestate.pl/...`
+(reguła w `server/mls/public/.htaccess`, czyli `site-live/.htaccess`).
 GitHub Pages może
 pozostać awaryjną kopią statycznych stron, ale nie wykonuje PHP kart ofert.
 
