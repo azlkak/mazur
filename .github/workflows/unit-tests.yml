@@ -1,0 +1,49 @@
+name: Unit tests (importers and integration monitor)
+
+on:
+  pull_request:
+    paths:
+      - 'server/mls/private/**'
+      - 'tests/**'
+      - '.github/workflows/unit-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'server/mls/private/**'
+      - 'tests/**'
+      - '.github/workflows/unit-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only-password
+          MYSQL_DATABASE: mazur_unit_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHPUnit (development only, never deployed)
+        working-directory: tests
+        run: |
+          php -v
+          composer install --no-interaction --no-progress --prefer-dist
+      - name: Unit tests (no database)
+        run: tests/vendor/bin/phpunit -c tests/phpunit.xml --testsuite unit
+      - name: Database and cron tests (MySQL fixture database)
+        env:
+          MAZUR_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=mazur_unit_test;charset=utf8mb4
+          MAZUR_TEST_DB_USER: root
+          MAZUR_TEST_DB_PASSWORD: fixture-only-password
+        run: tests/vendor/bin/phpunit -c tests/phpunit.xml --testsuite database --fail-on-skipped

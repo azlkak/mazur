@@ -16,7 +16,7 @@ no package manager; a small Python script prepares a public-only deployment.
 - `kim-jestesmy/` — about page
 - `wyniki-wyszukiwania/` — search results page
 - `oferta/` — property details template and client-side interactions
-- `domy/`, `dzialki/`, `lokale-komercyjne/` — property category pages
+- `mieszkania/`, `domy/`, `dzialki/`, `lokale-komercyjne/` — property category pages
 - `polityka-prywatnosci/`, `polityka-cookies/`, `regulamin/` — legal pages
 - `assets/css/` — shared styles
 - `assets/js/` — shared scripts and translations
@@ -26,8 +26,6 @@ no package manager; a small Python script prepares a public-only deployment.
 - `assets/images/medical-premises/` — imagery used by the medical-premises landing page
 - `assets/images/hospitality/` — imagery used by the hospitality-premises landing page
 - `assets/images/development-land/` — imagery used by the development-land landing page
-- `archive/` — archived export files
-- `docs/screenshots/` — development reference screenshots
 
 Each public page folder contains its own `index.html` and, where needed, local
 `styles.css` and `script.js`. Shared files remain in `assets` to avoid
@@ -35,6 +33,8 @@ duplication.
 
 Public service content is available in Polish (`pl`), English (`en`), Ukrainian (`uk`)
 and Russian (`ru`) at separate paths: `/` for Polish and `/en/`, `/uk/`, `/ru/` for translations. The same prefixes apply to service pages. Old `?lang=` links are redirected in the browser to the corresponding path, preserving filters and fragments. MLS/EstiCRM descriptions remain Polish; offer URLs have one Polish canonical regardless of the UI language.
+
+During the release build, `scripts/prerender-translations.mjs` bakes the English, Ukrainian and Russian translations into the static HTML of the `/en/`, `/uk/` and `/ru/` pages, so search engines and other crawlers see translated text without running JavaScript. It loads each page in headless Chrome, records what the translation scripts change, writes those changes into the page and then checks that visitors see exactly the same text with no new script errors; a page that fails the check is left as it was and the build fails. Translations are still edited only in the `i18n.js` files. To try it locally: `python3 scripts/build-hostinger-site.py /tmp/mazur-build`, then `npm install --no-save playwright` and `node scripts/prerender-translations.mjs /tmp/mazur-build/public` (set `PRERENDER_CHROME_CHANNEL=chrome` to use an installed Google Chrome).
 
 The local implementation for translating Polish offer titles and descriptions into English, Ukrainian, and Russian through the OpenAI API is described in [offer translation architecture](docs/translation-architecture.md). It still needs the database migration, a private API key, a cron job, and deployment before it can translate live offers.
 
@@ -44,7 +44,6 @@ The local implementation for translating Polish offer titles and descriptions in
 - Page-specific CSS and JavaScript stay next to the page they support.
 - Page-specific translations stay in the page folder as `i18n.js`; shared navigation and footer translations remain in `assets/js/`.
 - Reusable styles, scripts, translations and images belong in `assets/`.
-- Archived exports and QA references stay outside public page folders.
 - Local editor state, temporary uploads and preview screenshots are ignored.
 - New file names use lowercase kebab-case.
 

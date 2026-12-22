@@ -21,6 +21,7 @@ NAMES = {
     'grunt-pod-budowe/': ['Zakup i analiza gruntu pod budowę', 'Development land purchase and assessment', 'Купівля та перевірка землі під забудову', 'Покупка и проверка земли под застройку'],
     'mieszkanie-pod-wynajem/': ['Zakup mieszkania pod wynajem Warszawa', 'Buy-to-let investment in Warsaw', 'Купівля квартири для оренди у Варшаві', 'Покупка квартиры для аренды в Варшаве'],
     'kim-jestesmy/': ['Poznaj zespół MazurEstate', 'Meet the MazurEstate team', 'Познайомтеся з командою MazurEstate', 'Познакомьтесь с командой MazurEstate'],
+    'mieszkania/': ['Mieszkania na sprzedaż i wynajem Warszawa', 'Apartments for sale and rent in Warsaw', 'Квартири на продаж і в оренду у Варшаві', 'Квартиры на продажу и в аренду в Варшаве'],
     'domy/': ['Zakup i wynajem domu Warszawa i okolice', 'Buy or rent a house in the Warsaw area', 'Купівля та оренда будинку у Варшаві й околицях', 'Покупка и аренда дома в Варшаве и окрестностях'],
     'dzialki/': ['Działki Warszawa i okolice — pomoc w wyborze', 'Land in the Warsaw area — selection support', 'Земельні ділянки у Варшаві й околицях', 'Земельные участки в Варшаве и окрестностях'],
     'lokale-komercyjne/': ['Lokale komercyjne Warszawa — najem i zakup', 'Commercial property in Warsaw — rent and purchase', 'Комерційні приміщення у Варшаві — оренда й купівля', 'Коммерческие помещения в Варшаве — аренда и покупка'],
@@ -38,7 +39,7 @@ DETAILS = {
     'mieszkanie-pod-wynajem/': ['Od wyszukania i zakupu mieszkania po projekt, wykończenie, wynajem i zarządzanie. Zaplanuj inwestycję w Warszawie z MazurEstate.', 'From apartment search and purchase to design, fit-out, rental and management. Plan your Warsaw investment with MazurEstate.', 'Від пошуку й купівлі квартири до проєкту, ремонту, оренди та управління. Сплануйте інвестицію у Варшаві з MazurEstate.', 'От поиска и покупки квартиры до проекта, ремонта, аренды и управления. Спланируйте инвестицию в Варшаве с MazurEstate.'],
 }
 NOINDEX = {'wyniki-wyszukiwania/', 'oferta/'}
-SERVICE = {'doradztwo/', 'dla-deweloperow/', 'lokal-medyczny/', 'lokal-gastronomiczny/', 'grunt-pod-budowe/', 'mieszkanie-pod-wynajem/', 'domy/', 'dzialki/', 'lokale-komercyjne/'}
+SERVICE = {'doradztwo/', 'dla-deweloperow/', 'lokal-medyczny/', 'lokal-gastronomiczny/', 'grunt-pod-budowe/', 'mieszkanie-pod-wynajem/', 'mieszkania/', 'domy/', 'dzialki/', 'lokale-komercyjne/'}
 pages = {}
 for route, names in NAMES.items():
     descriptions = DETAILS.get(route, [

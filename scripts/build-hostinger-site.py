@@ -14,7 +14,7 @@ PAGE_DIRS = [
     "assets", "en", "uk", "ru", "oferta", "wyniki-wyszukiwania",
     "doradztwo", "dla-deweloperow", "lokal-medyczny",
     "lokal-gastronomiczny", "grunt-pod-budowe", "mieszkanie-pod-wynajem",
-    "kim-jestesmy", "domy", "dzialki", "lokale-komercyjne",
+    "kim-jestesmy", "mieszkania", "domy", "dzialki", "lokale-komercyjne",
     "polityka-prywatnosci", "polityka-cookies", "regulamin",
 ]
 ROOT_FILES = ["index.html", "sitemap.xml", "robots.txt", "favicon.ico"]

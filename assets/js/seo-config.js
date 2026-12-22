@@ -136,6 +136,22 @@ window.MAZUR_SEO = {
       "index": true,
       "service": false
     },
+    "mieszkania/": {
+      "names": {
+        "pl": "Mieszkania na sprzedaż i wynajem Warszawa",
+        "en": "Apartments for sale and rent in Warsaw",
+        "uk": "Квартири на продаж і в оренду у Варшаві",
+        "ru": "Квартиры на продажу и в аренду в Варшаве"
+      },
+      "descriptions": {
+        "pl": "Mieszkania na sprzedaż i wynajem Warszawa. Poznaj zakres usług i zasady współpracy z MazurEstate.",
+        "en": "Apartments for sale and rent in Warsaw. Explore services and how to work with MazurEstate.",
+        "uk": "Квартири на продаж і в оренду у Варшаві. Дізнайтеся про послуги й умови співпраці з MazurEstate.",
+        "ru": "Квартиры на продажу и в аренду в Варшаве. Узнайте об услугах и условиях сотрудничества с MazurEstate."
+      },
+      "index": true,
+      "service": true
+    },
     "domy/": {
       "names": {
         "pl": "Zakup i wynajem domu Warszawa i okolice",

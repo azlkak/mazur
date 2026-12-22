@@ -74,7 +74,12 @@ try {
     assertAlert(mazurIntegrationState('mls', true, ['result' => 'running', 'last_run_at' => $now - 5400], $counts, [], $recent, $now)[0] === 'running', 'Import at 90 minutes remains running');
     assertAlert(mazurIntegrationState('mls', true, ['result' => 'running', 'last_run_at' => $now - 5401], $counts, [], $recent, $now) === ['stale', 'run'], 'Stuck import alerts after 90 minutes');
     assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 10800]], $now)[0] === 'ok', 'Quiet threshold is strict');
-    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 10801]], $now)[0] === 'quiet', 'Missing MLS packages alert after three hours');
+    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 10801]], $now)[0] === 'quiet', 'Missing MLS packages warn after three hours');
+    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 172800]], $now)[0] === 'quiet', 'Stalled threshold is strict');
+    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 172801]], $now)[0] === 'stalled', 'Missing MLS packages for 48 hours is stalled');
+    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 10800]], $now, 7200)[0] === 'ok', 'Stalled threshold cannot go below three hours');
+    assertAlert(mazurIntegrationState('mls', true, $health, $counts, [], [['imported_at' => $now - 10801]], $now, 7200)[0] === 'stalled', 'Configured stalled threshold applies from three hours');
+    assertAlert(mazurIntegrationState('esticrm', true, $health, $counts, [], [['imported_at' => $now - 999999]], $now)[0] === 'ok', 'Esti is never stalled by age');
     assertAlert(mazurIntegrationState('esticrm', true, $health, $counts, [], [], $now)[0] === 'ok', 'Esti does not require hourly new packages');
 
     $notify('transitions', ['mls' => $feed('ok')], $now);
@@ -92,11 +97,19 @@ try {
     $notify('transitions', ['mls' => $feed('stale', 'incoming')], $now + 3605);
     $notify('transitions', ['mls' => $feed('stale', 'processing')], $now + 3606);
     assertAlert(count($mail) === 8, 'A different state/reason is a distinct incident');
-    foreach (['quiet', 'unknown'] as $state) {
-        $notify($state, ['mls' => $feed($state)], $now);
-        $notify($state, ['mls' => $feed($state)], $now + 600);
+    $before = count($mail);
+    $notify('quiet-only', ['mls' => $feed('quiet')], $now);
+    assertAlert(count($mail) === $before, 'Three-hour quiet is a panel warning, not an email');
+    $notify('stalled', ['mls' => $feed('stalled') + ['stalled_after' => 172800]], $now);
+    assertAlert(count($mail) === $before + 2 && str_contains($mail[$before][2], 'Od ponad 48 godzin') && str_contains($mail[$before][1], 'MLS'), 'Stalled MLS feed emails both recipients');
+    $notify('stalled', ['mls' => $feed('stalled')], $now + 600);
+    assertAlert(count($mail) === $before + 2, 'Stalled alert deduplicates within a day');
+    $mail = array_slice($mail, 0, $before);
+    foreach (['stalled', 'unknown'] as $state) {
+        $notify($state . '-dedup', ['mls' => $feed($state)], $now);
+        $notify($state . '-dedup', ['mls' => $feed($state)], $now + 600);
     }
-    assertAlert(count($mail) === 12, 'Quiet/unknown alerts deduplicate');
+    assertAlert(count($mail) === 12, 'Stalled/unknown alerts deduplicate');
     $notify('feeds', ['mls' => $feed('error'), 'esticrm' => $feed('error')], $now);
     assertAlert(count($mail) === 16, 'Each source has independent incident');
 
@@ -114,6 +127,16 @@ try {
     assertAlert($attempts === [$recipients[0], $recipients[1], $recipients[1]], 'Only undelivered recipient retries');
     $notify('partial', ['mls' => $feed('error')], $now + 900, $partialSend);
     assertAlert(count($attempts) === 3, 'Successful retry persists dedup across checks');
+    $notify('partial', ['mls' => $feed('error')], $now + 86399, $partialSend);
+    assertAlert(count($attempts) === 3, 'Unresolved incident is not repeated within 24 hours');
+    $reminders = [];
+    $reminderSend = function($to, $subject, $body) use (&$attempts, &$reminders): bool { $attempts[] = $to; $reminders[] = [$subject, $body]; return true; };
+    $notify('partial', ['mls' => $feed('error')], $now + 86400, $reminderSend);
+    assertAlert(count($attempts) === 4 && str_ends_with($reminders[0][0], '(przypomnienie)') && str_starts_with($reminders[0][1], 'Problem trwa od: '), 'Unresolved incident is repeated daily as a reminder');
+    $notify('partial', ['mls' => $feed('error')], $now + 300 + 86400, $reminderSend);
+    assertAlert(count($attempts) === 5, 'Each recipient gets its own daily reminder');
+    $notify('partial', ['mls' => $feed('error')], $now + 300 + 86400 + 600, $reminderSend);
+    assertAlert(count($attempts) === 5, 'Reminder is not repeated right after it was sent');
     $state = json_decode(file_get_contents($root . '/partial.json'), true, 32, JSON_THROW_ON_ERROR);
     assertAlert(count($state['feeds']['mls']['recipients']) === 2 && !str_contains(file_get_contents($root . '/partial.json'), '@'), 'Private state tracks hashed recipient keys');
 
