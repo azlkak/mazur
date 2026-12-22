@@ -151,7 +151,7 @@
   function renderIntegration(data) {
     $('integration-intro').textContent = `Stan z ${dateTime(data.checked_at)} · paczki w archiwum są przechowywane ${data.retention_days} dni. Dane odświeżają się przy wejściu w zakładkę lub kliknięciu „Odśwież”.`;
     const cards = $('integration-cards'); cards.replaceChildren();
-    const labels = {ok: 'Importer działa', running: 'Import trwa', quiet: 'Brak nowych paczek', stale: 'Sprawdź harmonogram', error: 'Wymaga uwagi', unknown: 'Brak telemetrii', disabled: 'Niewłączone'};
+    const labels = {ok: 'Importer działa', running: 'Import trwa', quiet: 'Brak nowych paczek', stalled: 'Brak nowych ofert MLS', stale: 'Sprawdź harmonogram', error: 'Wymaga uwagi', unknown: 'Brak telemetrii', disabled: 'Niewłączone'};
     for (const [source, name] of [['mls', 'MLS'], ['esticrm', 'EstiCRM'], ['vixcrm', 'VixCRM']]) {
       const feed = data.feeds[source];
       if (!feed) continue;
@@ -164,6 +164,7 @@
         ok: 'Ostatnie uruchomienie importera zakończyło się bez błędu.',
         running: 'Importer rozpoczął pracę. Odśwież, aby sprawdzić wynik.',
         quiet: feed.batches.length ? 'Importer działa, ale od ponad trzech godzin nie zaimportował nowej paczki MLS. Sprawdź wysyłkę FTP, jeśli oczekujesz aktualizacji co godzinę.' : 'Importer działa, lecz nie ma jeszcze zaimportowanych paczek MLS.',
+        stalled: `Od ponad ${Math.floor((feed.stalled_after || 172800) / 3600)} godzin nie przyszła żadna paczka MLS. Wysłano powiadomienie e-mail; sprawdź eksport w MLS i konto FTP.`,
         stale: feed.state_reason === 'incoming' ? 'Paczka oczekuje ponad dwie godziny na import.'
           : feed.state_reason === 'processing' ? 'Paczka pozostaje w trakcie przetwarzania ponad 90 minut.'
           : 'Od ponad dwóch godzin nie ma potwierdzenia uruchomienia importera.',

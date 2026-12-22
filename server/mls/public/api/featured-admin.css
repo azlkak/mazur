@@ -65,7 +65,7 @@ hr{border:0;border-top:1px solid #e0e8f0;margin:34px 0}
 .integration-badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;white-space:nowrap}
 .integration-badge.ok{background:#e4f4e9;color:#17643b}
 .integration-badge.running,.integration-badge.unknown{background:#e8f3fb;color:#115b91}
-.integration-badge.stale,.integration-badge.quiet{background:#fff1d6;color:#805000}
+.integration-badge.stale,.integration-badge.quiet,.integration-badge.stalled{background:#fff1d6;color:#805000}
 .integration-badge.error{background:#fff0ed;color:#a6291c}
 .integration-badge.disabled{background:#e9edf2;color:#536276}
 .integration-panel>h3{margin:0 0 8px;font-size:18px}

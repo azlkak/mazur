@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+const MAZUR_INTEGRATION_REMINDER_SECONDS = 86400;
+
 function mazurIntegrationCliMode(array $arguments): string
 {
     if ($arguments === []) return 'monitor';
@@ -33,7 +35,7 @@ function mazurIntegrationAlertMessage(string $source, array $feed): array
     $name = ['mls' => 'MLS', 'esticrm' => 'EstiCRM', 'vixcrm' => 'VixCRM', 'monitor' => 'monitor integracji'][$source];
     $state = (string)$feed['state'];
     $reason = (string)($feed['state_reason'] ?? '');
-    $labels = ['error' => 'Wymaga uwagi', 'stale' => 'Sprawdź harmonogram', 'unknown' => 'Brak telemetrii', 'quiet' => 'Brak nowych paczek'];
+    $labels = ['error' => 'Wymaga uwagi', 'stale' => 'Sprawdź harmonogram', 'unknown' => 'Brak telemetrii', 'quiet' => 'Brak nowych paczek', 'stalled' => 'Brak nowych ofert MLS'];
     $description = match ($state) {
         'stale' => match ($reason) {
             'incoming' => 'Paczka oczekuje ponad 2 godziny i 15 minut na import.',
@@ -41,6 +43,8 @@ function mazurIntegrationAlertMessage(string $source, array $feed): array
             default => 'Brak potwierdzenia uruchomienia importera od ponad 2 godzin i 15 minut albo import trwa ponad 90 minut.',
         },
         'quiet' => 'Importer działa, ale nie zaimportował nowej paczki MLS od ponad trzech godzin.',
+        'stalled' => 'Od ponad ' . intdiv(max(10800, (int)($feed['stalled_after'] ?? 172800)), 3600) . ' godzin nie przyszła żadna nowa paczka z ofertami MLS. '
+            . 'Importer działa, więc problem jest po stronie wysyłki: sprawdź eksport w MLS oraz konto FTP u101822986.mls w hPanelu.',
         'unknown' => 'Brakuje poprawnych danych o uruchomieniu importera.',
         default => $source === 'monitor' ? 'Nie udało się sprawdzić statusu integracji. Sprawdź dostęp do bazy danych i plików monitorowania.'
             : 'Importer zgłosił błąd albo w katalogu błędów pozostały paczki wymagające sprawdzenia. Szczegółowe raporty są dostępne na serwerze.',
@@ -75,7 +79,7 @@ function mazurSaveIntegrationAlerts(string $path, array $state): void
 }
 
 /**
- * One notification per state/reason incident and recipient. Running is not recovery.
+ * One notification per state/reason incident and recipient, repeated daily while unresolved. Running is not recovery.
  * The lock is separate from the import lock, so this cannot delay package imports.
  * Injected mail and lock boundaries let tests run without delivery or an OS flock.
  */
@@ -115,7 +119,7 @@ function mazurNotifyIntegrationStatus(array $snapshot, string $path, array $reci
                 unset($state['feeds'][$source]);
                 continue;
             }
-            $alertable = $source === 'vixcrm' ? $current === 'error' : in_array($current, ['error', 'stale', 'unknown', 'quiet'], true);
+            $alertable = $source === 'vixcrm' ? $current === 'error' : in_array($current, ['error', 'stale', 'unknown', 'stalled'], true);
             if (!$alertable) continue;
             $key = $current . ':' . (string)($feed['state_reason'] ?? '');
             $incident = $state['feeds'][$source] ?? [];
@@ -125,12 +129,19 @@ function mazurNotifyIntegrationStatus(array $snapshot, string $path, array $reci
             foreach ($recipients as $recipient) {
                 $recipientKey = hash('sha256', $recipient);
                 $delivery = $state['feeds'][$source]['recipients'][$recipientKey] ?? [];
-                if (!empty($delivery['sent_at']) || (isset($delivery['attempted_at']) && $now - $delivery['attempted_at'] < 300)) continue;
+                // An unresolved incident is repeated daily, so one missed email cannot hide a long outage.
+                if (!empty($delivery['sent_at']) && $now - (int)$delivery['sent_at'] < MAZUR_INTEGRATION_REMINDER_SECONDS) continue;
+                if (isset($delivery['attempted_at']) && $now - $delivery['attempted_at'] < 300
+                    && (int)$delivery['attempted_at'] > (int)($delivery['sent_at'] ?? 0)) continue;
+                $reminder = !empty($delivery['sent_at']);
                 $delivery['attempted_at'] = $now;
                 $state['feeds'][$source]['recipients'][$recipientKey] = $delivery;
                 // Persist attempts before sending, then each successful recipient separately.
                 mazurSaveIntegrationAlerts($path, $state);
-                try { $sent = $send($recipient, $subject, $body) === true; }
+                $mailSubject = $reminder ? $subject . ' (przypomnienie)' : $subject;
+                $mailBody = $reminder ? 'Problem trwa od: ' . (new DateTimeImmutable('@' . (int)$state['feeds'][$source]['first_seen_at']))
+                    ->setTimezone(new DateTimeZone('Europe/Warsaw'))->format('d.m.Y H:i T') . "\n" . $body : $body;
+                try { $sent = $send($recipient, $mailSubject, $mailBody) === true; }
                 catch (Throwable $error) { $sent = false; }
                 if ($sent) {
                     $state['feeds'][$source]['recipients'][$recipientKey]['sent_at'] = $now;

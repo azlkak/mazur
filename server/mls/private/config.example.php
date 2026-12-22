@@ -18,6 +18,10 @@ return [
     'max_image_bytes' => 20 * 1024 ** 2,
     'min_age_seconds' => 600,
     'min_full_offers' => 1,
+    // health.php reports failure when the newest MLS package is older than this (min. 3 h).
+    'mls_max_quiet_seconds' => 86400,
+    // Email alert when no MLS package arrives for this long (default 48 h, min. 3 h).
+    'mls_stalled_alert_seconds' => 172800,
     'archive_retention_days' => 7,
     // Two attempts per package per cron run: initial attempt + immediate retry.
     'import_retry_attempts' => 2,
