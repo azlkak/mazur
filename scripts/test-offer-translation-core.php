@@ -157,8 +157,18 @@ rejectsTranslation('- Całodobowa ochrona', '€ - 24h security', 'Unexpected nu
 rejectsTranslation('- Całodobowa ochrona', '+ 24h security', 'Unexpected number');
 rejectsTranslation('- Całodobowa ochrona', '- 24h security, - 24h reception', 'Unexpected number');
 
-require_once __DIR__ . '/../server/mls/private/bin/repair-20261014-translations.php';
-foreach (repair24Translations() as [, , $polish, $english]) {
+require_once __DIR__ . '/../server/mls/private/bin/import-vixcrm.php';
+// Manually approved "24h" translations from the October 2026 repair: they must keep passing validation.
+foreach ([
+    ['-całodobowy monitoring i portiernia,', '- 24h monitoring and concierge service,'],
+    ['- Całodobowy dostęp do biura', '- 24h office access'],
+    ['- Całodobowy dostęp do biura', '- 24h office access'],
+    ['- całodobowa ochrona,', '- 24h security,'],
+    ['+całodobowa portiernia', '+ 24h concierge service'],
+    ['- Całodobowa ochrona i portiernia, domofony', '- 24h security and concierge service, intercoms'],
+    ['Bezpieczeństwo i komfort - całodobowy monitoring, ochrona, wideodomofon oraz drzwi antywłamaniowe.', 'Security and comfort - 24h monitoring, security, video intercom and security doors.'],
+    ['- całodobowa ochrona i monitoring,', '- 24h security and monitoring,'],
+] as [$polish, $english]) {
     ensure(validateTranslation($polish, $english)[0]['text'] === $english, 'approved manual 24h repair passes validation');
 }
 ensure(vixCorrectDescription('O-5', 'Domy otoczon3 ogrodem') === 'Domy otoczone ogrodem', 'approved O-5 source typo corrected');

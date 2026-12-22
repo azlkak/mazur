@@ -26,8 +26,6 @@ no package manager; a small Python script prepares a public-only deployment.
 - `assets/images/medical-premises/` — imagery used by the medical-premises landing page
 - `assets/images/hospitality/` — imagery used by the hospitality-premises landing page
 - `assets/images/development-land/` — imagery used by the development-land landing page
-- `archive/` — archived export files
-- `docs/screenshots/` — development reference screenshots
 
 Each public page folder contains its own `index.html` and, where needed, local
 `styles.css` and `script.js`. Shared files remain in `assets` to avoid
@@ -44,7 +42,6 @@ The local implementation for translating Polish offer titles and descriptions in
 - Page-specific CSS and JavaScript stay next to the page they support.
 - Page-specific translations stay in the page folder as `i18n.js`; shared navigation and footer translations remain in `assets/js/`.
 - Reusable styles, scripts, translations and images belong in `assets/`.
-- Archived exports and QA references stay outside public page folders.
 - Local editor state, temporary uploads and preview screenshots are ignored.
 - New file names use lowercase kebab-case.
 
